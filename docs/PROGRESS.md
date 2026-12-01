@@ -25,8 +25,10 @@
 - Google OAuth sign-in is wired through Supabase Auth, with profile-backed roles, safe user-role defaults for new accounts, and bilingual setup/error messaging. The owner has confirmed successful Google sign-in and admin access.
 - The current lint, all 7 tests, and TypeScript/Vite production build checks pass.
 - Secondary pages are lazy-loaded by route so the admin page code is not part of the visitor route bundle. A translated route-loading status is provided, and programmatic route focus has a visible outline.
+- GitHub Pages deployment workflow is added for the public `SarajevoGym.com` repository, including project-site routing, React Router fallback, and build-time Supabase variables; repository settings and variables still need configuring.
 
 ## Next step
+- Add `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` as GitHub Actions repository variables; set GitHub Pages source to GitHub Actions; add the Pages `/login` URL to Supabase Auth's allowed redirects. Push the deployment configuration and verify the published site.
 - Connect this checkout to Supabase by creating `.env.local` with the project URL and anon/public key, then verify Google sign-in and admin gym CRUD with the real admin account. Use and remove a clearly labeled temporary test gym rather than adding unverified listings.
 - Apply `20261104030000_database_only_admin_roles.sql` to the hosted project so role assignment remains owner-only in the database.
 - Do not seed or publish real gym facts; the owner will enter verified listings manually.
@@ -42,5 +44,6 @@
 - Local storage-backed repositories remain available when Supabase is unconfigured.
 - Auth is intentionally implemented behind a small role-based abstraction so the app can evolve cleanly toward Supabase or a custom backend without rewriting UI flows.
 - Supabase schema setup is versioned in `supabase/migrations/`; the browser app must use only the anon/public key and rely on RLS.
+- Hosting direction for the shareable public demo is GitHub Pages on the free public-repository plan; project-site routing uses `/SarajevoGym.com/`.
 - Visual direction: flat, high-contrast, warm-neutral editorial design rather than generic blue gradients or template styling.
 - Data integrity constraint: only publish verified gym information. Any temporary permission-test listing must be clearly labeled and removed after testing.
