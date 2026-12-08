@@ -13,6 +13,7 @@
     "language": "Language",
     "bosnian": "Bosnian",
     "english": "English",
+    "switchLanguage": "Switch to {{language}}",
     "skip": "Skip to content"
   },
   "footer": {
@@ -101,6 +102,7 @@
     "hours": "Opening hours",
     "plans": "Price plans",
     "amenities": "Amenities",
+    "photos": "Gym photos",
     "ourTake": "Our take",
     "bestFor": "Best for",
     "pros": "Pros",
@@ -121,7 +123,16 @@
     "createGym": "Create gym",
     "saveChanges": "Save changes",
     "created": "Gym created successfully.",
-    "updated": "Gym changes saved successfully."
+    "updated": "Gym changes saved successfully.",
+    "photos": "Gym photos",
+    "photoDescription": "Add up to {{count}} photos. JPG, PNG, or WebP up to 5 MB; images are optimized when uploaded.",
+    "addPhotos": "Choose photos",
+    "removePhoto": "Remove photo {{count}} for {{name}}",
+    "removePhotoAction": "Remove photo",
+    "photoLimit": "You can add up to {{count}} photos per gym.",
+    "photoStorageRequired": "Photo uploads require Supabase to be configured.",
+    "uploadingPhotos": "Optimizing and uploading photos…",
+    "photoCleanupWarning": "Changes were saved, but some old photos could not be removed from storage."
   },
   "privacy": {
     "eyebrow": "SarajevoGym · Privacy",

@@ -13,6 +13,7 @@
     "language": "Jezik",
     "bosnian": "Bosanski",
     "english": "Engleski",
+    "switchLanguage": "Prebaci na {{language}}",
     "skip": "Preskoči na sadržaj"
   },
   "footer": {
@@ -101,6 +102,7 @@
     "hours": "Radno vrijeme",
     "plans": "Cjenovnici",
     "amenities": "Usluge",
+    "photos": "Fotografije teretane",
     "ourTake": "Naš utisak",
     "bestFor": "Najbolje za",
     "pros": "Prednosti",
@@ -121,7 +123,16 @@
     "createGym": "Kreiraj teretanu",
     "saveChanges": "Sačuvaj izmjene",
     "created": "Teretana je uspješno dodana.",
-    "updated": "Izmjene teretane su sačuvane."
+    "updated": "Izmjene teretane su sačuvane.",
+    "photos": "Fotografije teretane",
+    "photoDescription": "Dodajte do {{count}} fotografija. JPG, PNG ili WebP do 5 MB; fotografije se optimizuju pri prijenosu.",
+    "addPhotos": "Odaberite fotografije",
+    "removePhoto": "Ukloni fotografiju {{count}} za {{name}}",
+    "removePhotoAction": "Ukloni fotografiju",
+    "photoLimit": "Za jednu teretanu možete dodati najviše {{count}} fotografija.",
+    "photoStorageRequired": "Za prijenos fotografija potrebno je podesiti Supabase bazu.",
+    "uploadingPhotos": "Optimizacija i prijenos fotografija…",
+    "photoCleanupWarning": "Izmjene su sačuvane, ali neke stare fotografije nisu uklonjene iz pohrane."
   },
   "privacy": {
     "eyebrow": "SarajevoGym · Privatnost",

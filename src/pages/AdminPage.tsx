@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { defaultGymValues } from '@/features/gyms/data';
+import { deleteGymPhotos, MAX_GYM_PHOTOS, uploadGymPhotos } from '@/features/gyms/photo-storage';
 import {
   useGymsQuery,
   useRemoveGymMutation,
@@ -59,8 +60,11 @@ export function AdminPage() {
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState<string | null>(null);
   const [selectedSlug, setSelectedSlug] = useState<string | null>(null);
+  const [pendingPhotos, setPendingPhotos] = useState<Array<{ file: File; previewUrl: string }>>([]);
+  const [photoUploadPending, setPhotoUploadPending] = useState(false);
   const gymListHeadingRef = useRef<HTMLHeadingElement>(null);
   const errorSummaryRef = useRef<HTMLParagraphElement>(null);
+  const pendingPhotoUrlsRef = useRef(new Set<string>());
   const gymsQuery = useGymsQuery();
   const saveGymMutation = useSaveGymMutation();
   const removeGymMutation = useRemoveGymMutation();
@@ -78,11 +82,48 @@ export function AdminPage() {
     }
   }, [selectedSlug]);
 
+  useEffect(() => () => {
+    pendingPhotoUrlsRef.current.forEach((url) => URL.revokeObjectURL(url));
+    pendingPhotoUrlsRef.current.clear();
+  }, []);
+
   const updateField = (field: string, value: unknown) => {
     setForm((current) => ({ ...current, [field]: value }));
   };
 
+  const clearPendingPhotos = () => {
+    pendingPhotoUrlsRef.current.forEach((url) => URL.revokeObjectURL(url));
+    pendingPhotoUrlsRef.current.clear();
+    setPendingPhotos([]);
+  };
+
+  const addPhotoFiles = (files: FileList | null) => {
+    const selectedFiles = Array.from(files ?? []);
+    const remainingSlots = Math.max(0, MAX_GYM_PHOTOS - form.photos.length - pendingPhotos.length);
+    const acceptedFiles = selectedFiles.slice(0, remainingSlots);
+
+    if (acceptedFiles.length < selectedFiles.length) {
+      setError(t('admin.photoLimit', { count: MAX_GYM_PHOTOS }));
+    } else {
+      setError(null);
+    }
+
+    const additions = acceptedFiles.map((file) => {
+      const previewUrl = URL.createObjectURL(file);
+      pendingPhotoUrlsRef.current.add(previewUrl);
+      return { file, previewUrl };
+    });
+    setPendingPhotos((current) => [...current, ...additions]);
+  };
+
+  const removePendingPhoto = (previewUrl: string) => {
+    URL.revokeObjectURL(previewUrl);
+    pendingPhotoUrlsRef.current.delete(previewUrl);
+    setPendingPhotos((current) => current.filter((photo) => photo.previewUrl !== previewUrl));
+  };
+
   const loadGym = (gym: Gym) => {
+    clearPendingPhotos();
     setSelectedSlug(gym.slug);
     setForm({
       ...defaultGymValues,
@@ -100,6 +141,7 @@ export function AdminPage() {
   };
 
   const resetForm = () => {
+    clearPendingPhotos();
     setSelectedSlug(null);
     setForm(emptyForm);
   };
@@ -155,12 +197,38 @@ export function AdminPage() {
       return;
     }
 
+    const previousPhotos = selectedSlug
+      ? currentGyms.find((gym) => gym.slug === selectedSlug)?.photos ?? []
+      : [];
+    let uploadedPhotoUrls: string[] = [];
+
     try {
-      await saveGymMutation.mutateAsync(parsed.data);
+      if (pendingPhotos.length > 0) {
+        setPhotoUploadPending(true);
+        uploadedPhotoUrls = await uploadGymPhotos(pendingPhotos.map((photo) => photo.file));
+      }
+
+      const gymToSave = {
+        ...parsed.data,
+        photos: [...parsed.data.photos, ...uploadedPhotoUrls],
+      };
+      await saveGymMutation.mutateAsync(gymToSave);
+
+      const removedPhotos = previousPhotos.filter((photoUrl) => !gymToSave.photos.includes(photoUrl));
+      if (removedPhotos.length > 0) {
+        try {
+          await deleteGymPhotos(removedPhotos);
+        } catch {
+          setError(t('admin.photoCleanupWarning'));
+        }
+      }
       setSuccess(selectedSlug ? t('admin.updated') : t('admin.created'));
       resetForm();
     } catch (saveError) {
+      await deleteGymPhotos(uploadedPhotoUrls).catch(() => undefined);
       setError(saveError instanceof Error ? saveError.message : 'Could not save this gym.');
+    } finally {
+      setPhotoUploadPending(false);
     }
   };
 
@@ -173,6 +241,11 @@ export function AdminPage() {
     setSuccess(null);
     try {
       await removeGymMutation.mutateAsync(gym.slug);
+      try {
+        await deleteGymPhotos(gym.photos);
+      } catch {
+        setError(t('admin.photoCleanupWarning'));
+      }
       if (selectedSlug === gym.slug) {
         resetForm();
       }
@@ -232,8 +305,8 @@ export function AdminPage() {
           <p ref={errorSummaryRef} tabIndex={-1} role="alert" aria-live="assertive" className={error ? 'text-sm text-red-800' : 'sr-only'}>
             {error ?? ''}
           </p>
-          <p role="status" aria-live="polite" aria-atomic="true" className={success || saveGymMutation.isPending || removeGymMutation.isPending ? 'text-sm text-green-800' : 'sr-only'}>
-            {saveGymMutation.isPending ? 'Saving gym…' : removeGymMutation.isPending ? 'Removing gym…' : success ?? ''}
+          <p role="status" aria-live="polite" aria-atomic="true" className={success || saveGymMutation.isPending || removeGymMutation.isPending || photoUploadPending ? 'text-sm text-green-800' : 'sr-only'}>
+            {photoUploadPending ? t('admin.uploadingPhotos') : saveGymMutation.isPending ? 'Saving gym…' : removeGymMutation.isPending ? 'Removing gym…' : success ?? ''}
           </p>
           <label className="flex flex-col gap-2 text-sm text-[var(--muted)]">
             <span>Name</span>
@@ -316,6 +389,41 @@ export function AdminPage() {
             </label>
           </div>
 
+          <section className="space-y-4 border border-[var(--line)] bg-[var(--panel)] p-4">
+            <div>
+              <h3 className="font-semibold text-[var(--ink)]">{t('admin.photos')}</h3>
+              <p className="mt-1 text-sm text-[var(--muted)]">{t('admin.photoDescription', { count: MAX_GYM_PHOTOS })}</p>
+            </div>
+            {form.photos.length + pendingPhotos.length > 0 ? (
+              <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+                {form.photos.map((photoUrl, index) => (
+                  <figure key={photoUrl} className="min-w-0 overflow-hidden border border-[var(--line)] bg-[var(--paper)]">
+                    <img src={photoUrl} alt={`${form.name || t('admin.newGym')} ${index + 1}`} loading="lazy" className="aspect-[4/3] w-full object-cover" />
+                    <button type="button" onClick={() => updateField('photos', form.photos.filter((item) => item !== photoUrl))} aria-label={t('admin.removePhoto', { name: form.name, count: index + 1 })} className="min-h-11 w-full border-t border-[var(--line)] px-2 text-xs font-semibold text-[var(--accent-deep)] hover:bg-[var(--accent-soft)]">
+                      {t('admin.removePhotoAction')}
+                    </button>
+                  </figure>
+                ))}
+                {pendingPhotos.map((photo, index) => (
+                  <figure key={photo.previewUrl} className="min-w-0 overflow-hidden border border-[var(--line)] bg-[var(--paper)]">
+                    <img src={photo.previewUrl} alt={photo.file.name} className="aspect-[4/3] w-full object-cover" />
+                    <button type="button" onClick={() => removePendingPhoto(photo.previewUrl)} aria-label={t('admin.removePhoto', { name: photo.file.name, count: index + 1 })} className="min-h-11 w-full border-t border-[var(--line)] px-2 text-xs font-semibold text-[var(--accent-deep)] hover:bg-[var(--accent-soft)]">
+                      {t('admin.removePhotoAction')}
+                    </button>
+                  </figure>
+                ))}
+              </div>
+            ) : null}
+            {isSupabaseConfigured ? (
+              <label className="flex flex-col gap-2 text-sm text-[var(--muted)]">
+                <span>{t('admin.addPhotos')}</span>
+                <input type="file" accept="image/jpeg,image/png,image/webp" multiple disabled={photoUploadPending || saveGymMutation.isPending || form.photos.length + pendingPhotos.length >= MAX_GYM_PHOTOS} onChange={(event) => { addPhotoFiles(event.currentTarget.files); event.currentTarget.value = ''; }} className="w-full border border-[var(--line)] bg-[var(--paper)] p-2 text-[var(--ink)] file:mr-3 file:min-h-10 file:border-0 file:bg-[var(--ink)] file:px-3 file:text-sm file:font-semibold file:text-[var(--paper)] disabled:opacity-60" />
+              </label>
+            ) : (
+              <p className="border-l-2 border-[var(--accent)] pl-3 text-sm text-[var(--muted)]">{t('admin.photoStorageRequired')}</p>
+            )}
+          </section>
+
           <div className="grid gap-4 md:grid-cols-2">
             <label className="flex flex-col gap-2 text-sm text-[var(--muted)]">
               <span>Pros (BS)</span>
@@ -342,10 +450,10 @@ export function AdminPage() {
           {success ? <p className="text-sm text-green-700">{success}</p> : null}
 
           <div className="flex gap-3">
-            <button type="submit" className="bg-[var(--ink)] px-4 py-3 text-sm uppercase tracking-[0.12em] text-[var(--paper)]">
+            <button type="submit" disabled={photoUploadPending || saveGymMutation.isPending} className="bg-[var(--ink)] px-4 py-3 text-sm uppercase tracking-[0.12em] text-[var(--paper)] disabled:cursor-wait disabled:opacity-60">
               {selectedSlug ? t('admin.saveChanges') : t('admin.createGym')}
             </button>
-            <button type="button" onClick={resetForm} className="border border-[var(--line)] bg-[var(--paper)] px-4 py-3 text-sm uppercase tracking-[0.12em] text-[var(--ink)]">
+            <button type="button" onClick={resetForm} disabled={photoUploadPending || saveGymMutation.isPending} className="border border-[var(--line)] bg-[var(--paper)] px-4 py-3 text-sm uppercase tracking-[0.12em] text-[var(--ink)] disabled:cursor-wait disabled:opacity-60">
               Reset
             </button>
           </div>

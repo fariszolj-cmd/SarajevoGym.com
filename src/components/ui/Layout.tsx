@@ -50,24 +50,17 @@ export function Layout({ children }: { children: React.ReactNode }) {
               </NavLink>
             )}
 
-            <div className="locale-switch" role="group" aria-label={t('nav.language')}>
-              <button
-                type="button"
-                onClick={() => void i18n.changeLanguage('bs')}
-                aria-pressed={i18n.language.startsWith('bs')}
-                aria-label={t('nav.bosnian')}
-              >
-                BS
-              </button>
-              <button
-                type="button"
-                onClick={() => void i18n.changeLanguage('en')}
-                aria-pressed={i18n.language.startsWith('en')}
-                aria-label={t('nav.english')}
-              >
-                EN
-              </button>
-            </div>
+            <button
+              type="button"
+              className="locale-switch"
+              onClick={() => void i18n.changeLanguage(i18n.language.startsWith('bs') ? 'en' : 'bs')}
+              aria-label={t('nav.switchLanguage', { language: t(i18n.language.startsWith('bs') ? 'nav.english' : 'nav.bosnian') })}
+              title={t('nav.switchLanguage', { language: t(i18n.language.startsWith('bs') ? 'nav.english' : 'nav.bosnian') })}
+            >
+              <span className={i18n.language.startsWith('bs') ? 'locale-switch-active' : ''}>BS</span>
+              <span aria-hidden="true">/</span>
+              <span className={i18n.language.startsWith('en') ? 'locale-switch-active' : ''}>EN</span>
+            </button>
           </nav>
         </div>
       </header>
