@@ -111,7 +111,15 @@
     "title": "Admin workspace",
     "description": "Manage gyms, prices, amenities and verified data for Sarajevo.",
     "localWarning": "This is a local demo. Changes are saved only in this browser.",
-    "databaseWarning": "Changes are saved to the configured Supabase project."
+    "databaseWarning": "Changes are saved to the configured Supabase project.",
+    "edit": "Edit",
+    "editing": "Editing:",
+    "newGym": "New gym",
+    "createGym": "Create gym",
+    "saveChanges": "Save changes",
+    "slugLocked": "The URL slug stays the same while editing.",
+    "created": "Gym created successfully.",
+    "updated": "Gym changes saved successfully."
   },
   "privacy": {
     "eyebrow": "SarajevoGym · Privacy",

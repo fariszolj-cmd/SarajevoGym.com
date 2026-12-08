@@ -56,6 +56,12 @@ export function AdminPage() {
     }
   }, [error]);
 
+  useEffect(() => {
+    if (selectedSlug) {
+      document.getElementById('gym-form-heading')?.focus();
+    }
+  }, [selectedSlug]);
+
   const updateField = (field: string, value: unknown) => {
     setForm((current) => ({ ...current, [field]: value }));
   };
@@ -139,7 +145,7 @@ export function AdminPage() {
 
     try {
       await saveGymMutation.mutateAsync(parsed.data);
-      setSuccess('Gym saved successfully.');
+      setSuccess(selectedSlug ? t('admin.updated') : t('admin.created'));
       resetForm();
     } catch (saveError) {
       setError(saveError instanceof Error ? saveError.message : 'Could not save this gym.');
@@ -183,22 +189,30 @@ export function AdminPage() {
           {gymsQuery.isPending ? <p role="status" className="mb-4 text-sm text-[var(--muted)]">Loading gyms…</p> : null}
           <div className="space-y-3">
             {currentGyms.map((gym) => (
-              <div key={gym.slug} className="flex items-center justify-between border border-[var(--line)] bg-[var(--panel)] p-3">
-                <button type="button" onClick={() => loadGym(gym)} aria-pressed={selectedSlug === gym.slug} className="text-left text-sm font-medium text-[var(--ink)]">
+              <div key={gym.slug} className="flex items-center justify-between gap-3 border border-[var(--line)] bg-[var(--panel)] p-3">
+                <span className="text-sm font-medium text-[var(--ink)]">
                   {gym.name}
-                </button>
-                <button type="button" onClick={() => handleDelete(gym.slug)} className="text-xs uppercase tracking-[0.12em] text-red-700">
-                  Delete
-                </button>
+                </span>
+                <div className="flex shrink-0 items-center gap-3">
+                  <button type="button" onClick={() => loadGym(gym)} aria-pressed={selectedSlug === gym.slug} className="min-h-11 px-2 text-xs font-semibold uppercase tracking-[0.12em] text-[var(--ink)] underline underline-offset-4">
+                    {t('admin.edit')}
+                  </button>
+                  <button type="button" onClick={() => handleDelete(gym.slug)} className="min-h-11 px-2 text-xs uppercase tracking-[0.12em] text-red-700">
+                    Delete
+                  </button>
+                </div>
               </div>
             ))}
           </div>
           <button type="button" onClick={resetForm} className="mt-5 border border-[var(--line)] bg-[var(--paper)] px-4 py-2 text-sm uppercase tracking-[0.12em] text-[var(--ink)]">
-            New gym
+            {t('admin.newGym')}
           </button>
         </aside>
 
         <form onSubmit={handleSubmit} className="space-y-6 border border-[var(--line)] bg-[var(--paper)] p-6">
+          <h2 id="gym-form-heading" tabIndex={-1} className="text-xl font-semibold text-[var(--ink)]">
+            {selectedSlug ? `${t('admin.editing')} ${form.name}` : t('admin.newGym')}
+          </h2>
           <p ref={errorSummaryRef} tabIndex={-1} role="alert" aria-live="assertive" className={error ? 'text-sm text-red-800' : 'sr-only'}>
             {error ?? ''}
           </p>
@@ -212,7 +226,8 @@ export function AdminPage() {
             </label>
             <label className="flex flex-col gap-2 text-sm text-[var(--muted)]">
               <span>Slug</span>
-              <input value={form.slug} onChange={(event) => updateField('slug', event.target.value)} className="border border-[var(--line)] bg-[var(--panel)] px-3 py-2 text-[var(--ink)]" />
+              <input value={form.slug} readOnly={Boolean(selectedSlug)} onChange={(event) => updateField('slug', event.target.value)} aria-describedby={selectedSlug ? 'gym-slug-help' : undefined} className="border border-[var(--line)] bg-[var(--panel)] px-3 py-2 text-[var(--ink)] read-only:opacity-70" />
+              {selectedSlug ? <span id="gym-slug-help" className="text-xs text-[var(--muted)]">{t('admin.slugLocked')}</span> : null}
             </label>
           </div>
 
@@ -330,7 +345,7 @@ export function AdminPage() {
 
           <div className="flex gap-3">
             <button type="submit" className="bg-[var(--ink)] px-4 py-3 text-sm uppercase tracking-[0.12em] text-[var(--paper)]">
-              {selectedSlug ? 'Save changes' : 'Create gym'}
+              {selectedSlug ? t('admin.saveChanges') : t('admin.createGym')}
             </button>
             <button type="button" onClick={resetForm} className="border border-[var(--line)] bg-[var(--paper)] px-4 py-3 text-sm uppercase tracking-[0.12em] text-[var(--ink)]">
               Reset

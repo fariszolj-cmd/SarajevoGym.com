@@ -111,7 +111,15 @@
     "title": "Admin prostor",
     "description": "Upravljajte centrima, cijenama, pogodnostima i provjerenim informacijama za Sarajevo.",
     "localWarning": "Ovo je lokalni demo. Izmjene se čuvaju samo u ovom pregledniku.",
-    "databaseWarning": "Izmjene se čuvaju u podešenom Supabase projektu."
+    "databaseWarning": "Izmjene se čuvaju u podešenom Supabase projektu.",
+    "edit": "Uredi",
+    "editing": "Uređivanje:",
+    "newGym": "Nova teretana",
+    "createGym": "Kreiraj teretanu",
+    "saveChanges": "Sačuvaj izmjene",
+    "slugLocked": "URL oznaka ostaje ista tokom uređivanja.",
+    "created": "Teretana je uspješno dodana.",
+    "updated": "Izmjene teretane su sačuvane."
   },
   "privacy": {
     "eyebrow": "SarajevoGym · Privatnost",
