@@ -17,10 +17,6 @@ export const gyms: Gym[] = [
       bs: 'Moderni teretani i funkcionalni trening centar sa fokusom na snagu, kondiciju i grupne treninge.',
       en: 'A modern strength and functional fitness centre focused on performance, conditioning, and group training.',
     },
-    editorNote: {
-      bs: 'Odličan izbor za one koji žele ozbiljan trening i solidan raspon opreme.',
-      en: 'A strong choice for people who want serious training, quality equipment, and structured workouts.',
-    },
     bestFor: ['strength', 'bodybuilding', 'women'],
     amenities: ['weights', 'cardio', 'lockers', 'group-classes'],
     prices: [
@@ -62,10 +58,6 @@ export const gyms: Gym[] = [
       bs: 'Udoban i pristupačan centar sa fokusom na kardio, funkcionalni trening i kondiciju.',
       en: 'A convenient and approachable gym focused on cardio, functional training, and conditioning.',
     },
-    editorNote: {
-      bs: 'Dobar izbor za ljude koji žele biti aktivni uz pristupačnu cijenu i dobar raspored.',
-      en: 'A good fit for people who want an active routine at a fair price with friendly infrastructure.',
-    },
     bestFor: ['beginners', 'students', 'budget'],
     amenities: ['cardio', 'sauna', 'lockers', 'parking'],
     prices: [
@@ -105,10 +97,6 @@ export const gyms: Gym[] = [
     description: {
       bs: 'Premium fitness klub za ljude koji vole jačanje, kondiciju i personalni trening.',
       en: 'A premium fitness club for strength, conditioning and personalised training enthusiasts.',
-    },
-    editorNote: {
-      bs: 'Vrlo dobar izbor ako tražite moderan atribut i veću dozu profesionalnog trenažnog programa.',
-      en: 'A very strong option if you value a premium setup and more structured coaching.',
     },
     bestFor: ['bodybuilding', 'personal-training', 'women'],
     amenities: ['weights', 'cardio', 'sauna', 'personal-training'],
@@ -150,10 +138,6 @@ export const gyms: Gym[] = [
     description: {
       bs: 'Poludnevno fokusiran klub za kardio, hiit trening i fitnes zajednicu.',
       en: 'A community-focused club ideal for cardio, HIIT, and structured training sessions.',
-    },
-    editorNote: {
-      bs: 'Najbolji izbor za ljude koji vole dinamičan trening i motivacijsku atmosferu.',
-      en: 'Best for people who enjoy energetic sessions and a motivating community environment.',
     },
     bestFor: ['beginners', 'students', 'women'],
     amenities: ['cardio', 'group-classes', 'lockers', 'parking'],
@@ -213,7 +197,6 @@ export const defaultGymValues: Gym = {
   recommended: false,
   lastVerified: new Date().toISOString().slice(0, 10),
   description: { bs: '', en: '' },
-  editorNote: { bs: '', en: '' },
   bestFor: [],
   amenities: [],
   prices: [{ plan: 'month', amount: 0, currency: 'BAM', friendlyLabel: 'Mjesečno' }],

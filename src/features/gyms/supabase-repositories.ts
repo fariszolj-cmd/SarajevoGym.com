@@ -20,7 +20,6 @@ const gymRecordSchema = z.object({
   instagram: z.string(),
   recommended: z.boolean(),
   description: z.unknown(),
-  editor_note: z.unknown(),
   best_for: z.array(z.string()),
   opening_hours: z.record(z.string(), z.string()),
   pros: z.unknown(),
@@ -76,7 +75,6 @@ export function mapSupabaseGym(value: unknown): Gym {
     recommended: row.recommended,
     lastVerified: row.last_verified ?? '',
     description: localizedText(row.description),
-    editorNote: localizedText(row.editor_note),
     bestFor: row.best_for,
     amenities: (row.gym_amenities ?? []).map(({ amenity_id }) => amenity_id),
     prices: (row.gym_prices ?? []).map((price) => ({

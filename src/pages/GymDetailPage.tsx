@@ -44,7 +44,6 @@ export function GymDetailPage() {
   }
 
   const dynamicDescription = gym.description[currentLanguage as 'bs' | 'en'];
-  const note = gym.editorNote[currentLanguage as 'bs' | 'en'];
   const pros = gym.pros[currentLanguage as 'bs' | 'en'];
   const cons = gym.cons[currentLanguage as 'bs' | 'en'];
   const isSaved = favoriteSlugs.includes(gym.slug);
@@ -100,8 +99,7 @@ export function GymDetailPage() {
       <div className="grid gap-8 lg:grid-cols-[1.4fr_0.7fr]">
         <section className="space-y-8">
           <div className="border border-stone-300 bg-white p-6">
-            <h2 className="mb-4 text-2xl font-semibold text-stone-900">{t('gym.ourTake')}</h2>
-            <p className="text-stone-700">{note}</p>
+            <h2 className="mb-4 text-2xl font-semibold text-stone-900">{t('gym.bestFor')}</h2>
             <div className="mt-5 flex flex-wrap gap-2">
               {gym.bestFor.map((tag) => (
                 <span key={tag} className="border border-stone-300 px-2 py-1 text-xs uppercase tracking-[0.12em] text-stone-700">

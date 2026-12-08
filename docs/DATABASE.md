@@ -16,9 +16,10 @@ The app's gym and favorite repositories use Supabase when both environment value
 2. Then run `20261104010000_atomic_gym_upsert.sql`. The admin form needs this migration to save a gym and its related records atomically.
 3. Run `20261104020000_admin_user_management.sql` to apply the historical migration.
 4. Run `20261104030000_database_only_admin_roles.sql` to remove website-side role promotion. Only the owner should change profile roles directly in the database.
-5. Confirm the schema and `save_gym` function are present. New Google accounts receive the `user` role from the profile trigger.
-6. The project URL and publishable/anon key belong in the ignored `.env.local` file as `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY`. Use the project root URL (`https://<project-ref>.supabase.co`), not the REST endpoint path ending in `/rest/v1`.
-7. Restart the Vite development server after changing environment variables.
+5. Run `20261208000000_remove_editor_notes.sql` to remove editor notes and update the atomic gym save function.
+6. Confirm the schema and `save_gym` function are present. New Google accounts receive the `user` role from the profile trigger.
+7. The project URL and publishable/anon key belong in the ignored `.env.local` file as `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY`. Use the project root URL (`https://<project-ref>.supabase.co`), not the REST endpoint path ending in `/rest/v1`.
+8. Restart the Vite development server after changing environment variables.
 
 The anon/public key is expected in a browser app. Never put a Supabase service-role key in a `VITE_` variable or ship it to the browser. RLS is the security boundary for browser requests.
 

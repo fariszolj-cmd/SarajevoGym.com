@@ -19,6 +19,7 @@
 - Earlier anonymous browser verification preceded the owner's confirmation that the remaining migrations were applied; do not treat it as verification of the authenticated save or promotion flows.
 - Privacy and prototype-use pages, translated route metadata, a branded favicon, and install metadata are in place. These pages describe the current demo and are not legal advice.
 - Admin now has explicit Edit/Delete actions with hover feedback and deletion confirmation. Gym URLs are generated from names, editor notes appear only when editing, and the 1200x630 favicon-branded Open Graph/Twitter share image and metadata are in place; live preview behavior still depends on the domain serving the new image.
+- Editor notes have been removed from the gym model, validation, admin form, seed data, detail page, and Supabase mapper. Migration `20261208000000_remove_editor_notes.sql` drops the database column and updates the save function; apply it to the hosted project before using the latest admin UI there.
 - CI is configured to run lint, tests, and a production build. Repository tests cover the local gym and favorites adapters.
 - The discovery page now pairs a sticky map with a single-column results panel on wide screens, stacks them on mobile, and uses locally generated abstract card artwork without adding gym facts or image services.
 - Keyboard, focus, form, contrast, and live-status improvements have been applied across the main flows. A 320px browser check confirmed no horizontal overflow.

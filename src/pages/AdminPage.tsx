@@ -140,10 +140,6 @@ export function AdminPage() {
         bs: form.description.bs,
         en: form.description.en,
       },
-      editorNote: {
-        bs: form.editorNote.bs,
-        en: form.editorNote.en,
-      },
       photos: form.photos,
       openingHours: form.openingHours,
       recommended: form.recommended,
@@ -319,19 +315,6 @@ export function AdminPage() {
               <textarea value={form.description.en} onChange={(event) => updateField('description', { ...form.description, en: event.target.value })} className="min-h-28 border border-[var(--line)] bg-[var(--panel)] px-3 py-2 text-[var(--ink)]" />
             </label>
           </div>
-
-          {selectedSlug ? (
-            <div className="grid gap-4 md:grid-cols-2">
-              <label className="flex flex-col gap-2 text-sm text-[var(--muted)]">
-                <span>BS editor note</span>
-                <textarea value={form.editorNote.bs} onChange={(event) => updateField('editorNote', { ...form.editorNote, bs: event.target.value })} className="min-h-24 border border-[var(--line)] bg-[var(--panel)] px-3 py-2 text-[var(--ink)]" />
-              </label>
-              <label className="flex flex-col gap-2 text-sm text-[var(--muted)]">
-                <span>EN editor note</span>
-                <textarea value={form.editorNote.en} onChange={(event) => updateField('editorNote', { ...form.editorNote, en: event.target.value })} className="min-h-24 border border-[var(--line)] bg-[var(--panel)] px-3 py-2 text-[var(--ink)]" />
-              </label>
-            </div>
-          ) : null}
 
           <div className="grid gap-4 md:grid-cols-2">
             <label className="flex flex-col gap-2 text-sm text-[var(--muted)]">

@@ -23,10 +23,6 @@ export const gymSchema = z.object({
     bs: z.string().min(3, 'Bosnian description is required'),
     en: z.string().min(3, 'English description is required'),
   }),
-  editorNote: z.object({
-    bs: z.string().min(3, 'Bosnian editor note is required'),
-    en: z.string().min(3, 'English editor note is required'),
-  }),
   bestFor: z.array(z.string()).default([]),
   amenities: z.array(z.string()).default([]),
   prices: z.array(gymPriceSchema).min(1, 'Add at least one price plan'),

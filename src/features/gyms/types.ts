@@ -21,10 +21,6 @@ export type Gym = {
     bs: string;
     en: string;
   };
-  editorNote: {
-    bs: string;
-    en: string;
-  };
   bestFor: string[];
   amenities: string[];
   prices: GymPrice[];
