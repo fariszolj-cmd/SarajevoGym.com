@@ -10,7 +10,7 @@ export const gyms: Gym[] = [
     phone: '+387 33 641 190',
     website: 'https://example.com/iron-rhythm',
     instagram: '@ironrhythm',
-    photos: ['https://images.unsplash.com/...'],
+    photos: [],
     recommended: true,
     lastVerified: '2026-11-01',
     description: {
@@ -51,7 +51,7 @@ export const gyms: Gym[] = [
     phone: '+387 33 275 212',
     website: 'https://example.com/city-fit',
     instagram: '@cityfit.ba',
-    photos: ['https://images.unsplash.com/...'],
+    photos: [],
     recommended: false,
     lastVerified: '2026-10-25',
     description: {
@@ -91,7 +91,7 @@ export const gyms: Gym[] = [
     phone: '+387 33 226 444',
     website: 'https://example.com/harbor-strength',
     instagram: '@harborstrength',
-    photos: ['https://images.unsplash.com/...'],
+    photos: [],
     recommended: true,
     lastVerified: '2026-10-31',
     description: {
@@ -132,7 +132,7 @@ export const gyms: Gym[] = [
     phone: '+387 33 198 004',
     website: 'https://example.com/sundae-athletic',
     instagram: '@sundaeathletic',
-    photos: ['https://images.unsplash.com/...'],
+    photos: [],
     recommended: true,
     lastVerified: '2026-11-02',
     description: {
