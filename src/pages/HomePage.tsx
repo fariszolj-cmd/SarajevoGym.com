@@ -365,7 +365,6 @@ export function HomePage() {
               <p className="mb-3 text-sm text-[var(--muted)]">{gym.address}</p>
 
               <div className="mb-4 flex flex-wrap gap-2 text-[10px] uppercase tracking-[0.12em] text-[var(--ink)]">
-                {gym.amenities.slice(0, 4).map((amenity) => (
                 {gym.amenities.slice(0, 4).map((amenity) => {
                   const option = amenities[amenity as keyof typeof amenities];
                   return (

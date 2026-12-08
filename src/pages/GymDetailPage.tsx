@@ -116,7 +116,6 @@ export function GymDetailPage() {
           <div className="border border-stone-300 bg-white p-6">
             <h2 className="mb-4 text-2xl font-semibold text-stone-900">{t('gym.bestFor')}</h2>
             <div className="mt-5 flex flex-wrap gap-2">
-              {gym.bestFor.map((tag) => (
               {gym.bestFor.map((tag) => {
                 const option = bestForOptions[tag as keyof typeof bestForOptions];
                 return (
