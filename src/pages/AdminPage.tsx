@@ -32,9 +32,25 @@ function parseList(value: string): string[] {
 function slugify(value: string): string {
   return value
     .toLowerCase()
+    .normalize('NFKD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/đ/g, 'd')
     .trim()
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/(^-|-$)+/g, '');
+}
+
+function uniqueSlug(name: string, gyms: Gym[]): string {
+  const baseSlug = slugify(name);
+  let candidate = baseSlug;
+  let suffix = 2;
+
+  while (gyms.some((gym) => gym.slug === candidate)) {
+    candidate = `${baseSlug}-${suffix}`;
+    suffix += 1;
+  }
+
+  return candidate;
 }
 
 export function AdminPage() {
@@ -96,7 +112,7 @@ export function AdminPage() {
     const nextGym: Gym = {
       ...defaultGymValues,
       ...form,
-      slug: form.slug || slugify(form.name),
+      slug: selectedSlug ?? uniqueSlug(form.name, currentGyms),
       latitude: Number(form.latitude),
       longitude: Number(form.longitude),
       phone: form.phone,
@@ -152,15 +168,19 @@ export function AdminPage() {
     }
   };
 
-  const handleDelete = async (slug: string) => {
+  const handleDelete = async (gym: Gym) => {
+    if (!window.confirm(t('admin.confirmDelete', { name: gym.name }))) {
+      return;
+    }
+
     setError(null);
     setSuccess(null);
     try {
-      await removeGymMutation.mutateAsync(slug);
-      if (selectedSlug === slug) {
+      await removeGymMutation.mutateAsync(gym.slug);
+      if (selectedSlug === gym.slug) {
         resetForm();
       }
-      setSuccess('Gym removed.');
+      setSuccess(t('admin.removed'));
       gymListHeadingRef.current?.focus();
     } catch (deleteError) {
       setError(deleteError instanceof Error ? deleteError.message : 'Could not remove this gym.');
@@ -194,11 +214,11 @@ export function AdminPage() {
                   {gym.name}
                 </span>
                 <div className="flex shrink-0 items-center gap-3">
-                  <button type="button" onClick={() => loadGym(gym)} aria-pressed={selectedSlug === gym.slug} className="min-h-11 px-2 text-xs font-semibold uppercase tracking-[0.12em] text-[var(--ink)] underline underline-offset-4">
+                  <button type="button" onClick={() => loadGym(gym)} aria-pressed={selectedSlug === gym.slug} className="min-h-11 px-2 text-xs font-semibold uppercase tracking-[0.12em] text-[var(--ink)] underline underline-offset-4 transition-[box-shadow,transform] duration-200 hover:-translate-y-0.5 hover:shadow-[0_6px_18px_rgba(23,23,23,0.14)] active:translate-y-0 active:shadow-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] motion-reduce:transition-none">
                     {t('admin.edit')}
                   </button>
-                  <button type="button" onClick={() => handleDelete(gym.slug)} className="min-h-11 px-2 text-xs uppercase tracking-[0.12em] text-red-700">
-                    Delete
+                  <button type="button" onClick={() => handleDelete(gym)} disabled={removeGymMutation.isPending} className="min-h-11 px-2 text-xs uppercase tracking-[0.12em] text-red-700 transition-[box-shadow,transform] duration-200 hover:-translate-y-0.5 hover:shadow-[0_6px_18px_rgba(153,27,27,0.16)] active:translate-y-0 active:shadow-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-700 disabled:cursor-wait disabled:opacity-60 motion-reduce:transition-none">
+                    {t('admin.delete')}
                   </button>
                 </div>
               </div>
@@ -219,17 +239,10 @@ export function AdminPage() {
           <p role="status" aria-live="polite" aria-atomic="true" className={success || saveGymMutation.isPending || removeGymMutation.isPending ? 'text-sm text-green-800' : 'sr-only'}>
             {saveGymMutation.isPending ? 'Saving gym…' : removeGymMutation.isPending ? 'Removing gym…' : success ?? ''}
           </p>
-          <div className="grid gap-4 md:grid-cols-2">
-            <label className="flex flex-col gap-2 text-sm text-[var(--muted)]">
-              <span>Name</span>
-              <input required value={form.name} onChange={(event) => updateField('name', event.target.value)} className="border border-[var(--line)] bg-[var(--panel)] px-3 py-2 text-[var(--ink)]" />
-            </label>
-            <label className="flex flex-col gap-2 text-sm text-[var(--muted)]">
-              <span>Slug</span>
-              <input value={form.slug} readOnly={Boolean(selectedSlug)} onChange={(event) => updateField('slug', event.target.value)} aria-describedby={selectedSlug ? 'gym-slug-help' : undefined} className="border border-[var(--line)] bg-[var(--panel)] px-3 py-2 text-[var(--ink)] read-only:opacity-70" />
-              {selectedSlug ? <span id="gym-slug-help" className="text-xs text-[var(--muted)]">{t('admin.slugLocked')}</span> : null}
-            </label>
-          </div>
+          <label className="flex flex-col gap-2 text-sm text-[var(--muted)]">
+            <span>Name</span>
+            <input required value={form.name} onChange={(event) => updateField('name', event.target.value)} className="border border-[var(--line)] bg-[var(--panel)] px-3 py-2 text-[var(--ink)]" />
+          </label>
 
           <label className="flex flex-col gap-2 text-sm text-[var(--muted)]">
             <span>Address</span>
@@ -307,16 +320,18 @@ export function AdminPage() {
             </label>
           </div>
 
-          <div className="grid gap-4 md:grid-cols-2">
-            <label className="flex flex-col gap-2 text-sm text-[var(--muted)]">
-              <span>BS editor note</span>
-              <textarea value={form.editorNote.bs} onChange={(event) => updateField('editorNote', { ...form.editorNote, bs: event.target.value })} className="min-h-24 border border-[var(--line)] bg-[var(--panel)] px-3 py-2 text-[var(--ink)]" />
-            </label>
-            <label className="flex flex-col gap-2 text-sm text-[var(--muted)]">
-              <span>EN editor note</span>
-              <textarea value={form.editorNote.en} onChange={(event) => updateField('editorNote', { ...form.editorNote, en: event.target.value })} className="min-h-24 border border-[var(--line)] bg-[var(--panel)] px-3 py-2 text-[var(--ink)]" />
-            </label>
-          </div>
+          {selectedSlug ? (
+            <div className="grid gap-4 md:grid-cols-2">
+              <label className="flex flex-col gap-2 text-sm text-[var(--muted)]">
+                <span>BS editor note</span>
+                <textarea value={form.editorNote.bs} onChange={(event) => updateField('editorNote', { ...form.editorNote, bs: event.target.value })} className="min-h-24 border border-[var(--line)] bg-[var(--panel)] px-3 py-2 text-[var(--ink)]" />
+              </label>
+              <label className="flex flex-col gap-2 text-sm text-[var(--muted)]">
+                <span>EN editor note</span>
+                <textarea value={form.editorNote.en} onChange={(event) => updateField('editorNote', { ...form.editorNote, en: event.target.value })} className="min-h-24 border border-[var(--line)] bg-[var(--panel)] px-3 py-2 text-[var(--ink)]" />
+              </label>
+            </div>
+          ) : null}
 
           <div className="grid gap-4 md:grid-cols-2">
             <label className="flex flex-col gap-2 text-sm text-[var(--muted)]">
