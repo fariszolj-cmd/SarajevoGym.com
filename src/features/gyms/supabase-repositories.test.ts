@@ -41,6 +41,31 @@ describe('Supabase gym mapping', () => {
     });
   });
 
+  it('defaults the cover photo for rows from databases without the cover-photo migration', () => {
+    const gym = mapSupabaseGym({
+      slug: 'older-gym',
+      name: 'Older Gym',
+      address: 'Example address',
+      latitude: 43.85,
+      longitude: 18.41,
+      phone: '',
+      website: '',
+      instagram: '',
+      recommended: false,
+      description: { bs: 'Opis', en: 'Description' },
+      best_for: [],
+      opening_hours: {},
+      pros: { bs: [], en: [] },
+      cons: { bs: [], en: [] },
+      last_verified: null,
+      gym_photos: [],
+      gym_amenities: [],
+      gym_prices: [],
+    });
+
+    expect(gym.coverPhoto).toBeNull();
+  });
+
   it('rejects malformed rows rather than returning an incomplete listing', () => {
     expect(() => mapSupabaseGym({ slug: 'broken' })).toThrow();
   });
