@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { amenities } from '@/features/gyms/data';
+import { amenities, bestForOptions } from '@/features/gyms/data';
 import {
   useFavoriteSlugsQuery,
   useGymQuery,
@@ -59,8 +60,8 @@ export function GymDetailPage() {
       <p className="sr-only" role="status" aria-live="polite" aria-atomic="true">{announcement}</p>
       <div className="hero-panel mb-8 overflow-hidden rounded-[28px]">
         <div className="relative flex h-72 items-center justify-center bg-[linear-gradient(135deg,#f5eee5,#f0e5dc)] text-4xl font-semibold text-stone-700">
-          {gym.photos[0] ? (
-            <img src={gym.photos[0]} alt={gym.name} className="absolute inset-0 h-full w-full object-cover" />
+          {gym.coverPhoto ? (
+            <img src={gym.coverPhoto} alt={gym.name} className="absolute inset-0 h-full w-full object-cover" />
           ) : (
             <>
               <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(184,98,29,0.12),transparent_35%)]" />
@@ -102,10 +103,10 @@ export function GymDetailPage() {
         </div>
       </div>
 
-      {gym.photos.length > 1 ? (
+      {gym.photos.length > 0 ? (
         <section aria-label={t('gym.photos')} className="mb-8 grid grid-cols-2 gap-3 sm:grid-cols-3">
-          {gym.photos.slice(1).map((photoUrl, index) => (
-            <img key={photoUrl} src={photoUrl} alt={`${gym.name} ${index + 2}`} loading="lazy" className="aspect-[4/3] w-full border border-stone-300 object-cover shadow-[0_8px_24px_rgba(23,23,23,0.08)]" />
+          {gym.photos.map((photoUrl, index) => (
+            <img key={photoUrl} src={photoUrl} alt={`${gym.name} ${t('gym.photos')} ${index + 1}`} loading="lazy" className="aspect-[4/3] w-full border border-stone-300 object-cover shadow-[0_8px_24px_rgba(23,23,23,0.08)]" />
           ))}
         </section>
       ) : null}
@@ -116,10 +117,14 @@ export function GymDetailPage() {
             <h2 className="mb-4 text-2xl font-semibold text-stone-900">{t('gym.bestFor')}</h2>
             <div className="mt-5 flex flex-wrap gap-2">
               {gym.bestFor.map((tag) => (
-                <span key={tag} className="border border-stone-300 px-2 py-1 text-xs uppercase tracking-[0.12em] text-stone-700">
-                  {tag}
-                </span>
-              ))}
+              {gym.bestFor.map((tag) => {
+                const option = bestForOptions[tag as keyof typeof bestForOptions];
+                return (
+                  <span key={tag} className="border border-stone-300 px-2 py-1 text-xs uppercase tracking-[0.12em] text-stone-700">
+                    {option?.label[currentLanguage as 'bs' | 'en'] ?? tag}
+                  </span>
+                );
+              })}
             </div>
           </div>
 

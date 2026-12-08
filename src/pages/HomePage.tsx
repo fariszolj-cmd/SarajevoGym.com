@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { MapPanel } from '@/features/map/MapPanel';
-import { getMonthlyPrice } from '@/features/gyms/data';
+import { amenities, bestForOptions, getMonthlyPrice } from '@/features/gyms/data';
 import {
   useFavoriteSlugsQuery,
   useGymsQuery,
@@ -23,16 +23,19 @@ function isGymMatch(gym: Gym, query: string): boolean {
   return (
     gym.name.toLowerCase().includes(normalized) ||
     gym.address.toLowerCase().includes(normalized) ||
-    gym.bestFor.some((entry) => entry.toLowerCase().includes(normalized))
+    gym.bestFor.some((entry) => entry.toLowerCase().includes(normalized)) ||
+    gym.amenities.some((entry) => entry.toLowerCase().includes(normalized))
   );
 }
 
 export function HomePage() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const language = i18n.language.startsWith('bs') ? 'bs' : 'en';
   const [query, setQuery] = useState('');
   const [recommendedOnly, setRecommendedOnly] = useState(false);
   const [favoritesOnly, setFavoritesOnly] = useState(false);
   const [priceLimit, setPriceLimit] = useState(150);
+  const [selectedFeatures, setSelectedFeatures] = useState<string[]>([]);
   const [hasLocation, setHasLocation] = useState<boolean | null>(() =>
     typeof navigator !== 'undefined' && 'geolocation' in navigator ? null : false,
   );
@@ -80,10 +83,13 @@ export function HomePage() {
       const matchesQuery = isGymMatch(gym, query);
       const matchesRecommended = recommendedOnly ? gym.recommended : true;
       const matchesFavorites = favoritesOnly ? favoriteSlugs.includes(gym.slug) : true;
+      const matchesFeatures = selectedFeatures.every((feature) => (
+        gym.amenities.includes(feature) || gym.bestFor.includes(feature)
+      ));
       const monthlyPrice = getMonthlyPrice(gym);
       const matchesPrice = monthlyPrice <= priceLimit;
 
-      return matchesQuery && matchesRecommended && matchesFavorites && matchesPrice;
+      return matchesQuery && matchesRecommended && matchesFavorites && matchesFeatures && matchesPrice;
     });
 
     const withDistance = visibleGyms.map((gym) => ({
@@ -111,7 +117,7 @@ export function HomePage() {
 
       return left.distanceKm - right.distanceKm;
     });
-  }, [activeSortBy, favoritesOnly, favoriteSlugs, gyms, hasLocation, priceLimit, query, recommendedOnly, userLocation]);
+  }, [activeSortBy, favoritesOnly, favoriteSlugs, gyms, hasLocation, priceLimit, query, recommendedOnly, selectedFeatures, userLocation]);
 
   const handleToggleFavorite = (slug: string) => {
     const removing = favoriteSlugs.includes(slug);
@@ -269,7 +275,51 @@ export function HomePage() {
               setQuery('');
               setRecommendedOnly(false);
               setFavoritesOnly(false);
+              setSelectedFeatures([]);
               setPriceLimit(150);
+
+                  <details className="relative z-20 mb-6 w-fit max-w-full">
+                    <summary className="flex min-h-11 cursor-pointer list-none items-center gap-3 border border-[var(--line)] bg-[var(--paper)] px-4 py-2 text-sm font-semibold text-[var(--ink)] shadow-[0_4px_14px_rgba(23,23,23,0.06)] transition hover:border-[var(--accent)] hover:shadow-[0_8px_20px_rgba(23,23,23,0.1)]">
+                      <span>{t('home.featureFilters')}</span>
+                      {selectedFeatures.length > 0 ? (
+                        <span className="bg-[var(--accent-soft)] px-2 py-1 text-xs text-[var(--accent-deep)]">
+                          {t('home.featureFilterCount', { count: selectedFeatures.length })}
+                        </span>
+                      ) : null}
+                      <span aria-hidden="true" className="text-[var(--accent-deep)]">⌄</span>
+                    </summary>
+                    <div className="absolute left-0 top-full mt-2 max-h-[65vh] w-[min(30rem,calc(100vw-2rem))] overflow-auto border border-[var(--line)] bg-[var(--paper)] p-4 shadow-[0_16px_34px_rgba(23,23,23,0.16)]">
+                      <div className="mb-3 flex items-start justify-between gap-4">
+                        <p className="max-w-xs text-xs leading-5 text-[var(--muted)]">{t('home.featureFilterHint')}</p>
+                        <button type="button" disabled={selectedFeatures.length === 0} onClick={() => setSelectedFeatures([])} className="min-h-11 shrink-0 px-2 text-xs font-semibold text-[var(--accent-deep)] underline underline-offset-4 disabled:opacity-50">
+                          {t('home.clearFeatureFilters')}
+                        </button>
+                      </div>
+                      <fieldset>
+                        <legend className="mb-2 text-xs font-bold uppercase text-[var(--ink)]">{t('home.offeringsGroup')}</legend>
+                        <div className="grid gap-1 sm:grid-cols-2">
+                          {Object.entries(amenities).map(([key, option]) => (
+                            <label key={key} className="flex min-h-11 items-center gap-3 px-2 text-sm text-[var(--muted)] hover:bg-[var(--accent-soft)]">
+                              <input type="checkbox" checked={selectedFeatures.includes(key)} onChange={(event) => setSelectedFeatures((current) => event.target.checked ? [...current, key] : current.filter((feature) => feature !== key))} className="h-4 w-4 accent-[var(--accent)]" />
+                              <span aria-hidden="true">{option.icon}</span>
+                              <span>{option.label[language]}</span>
+                            </label>
+                          ))}
+                        </div>
+                      </fieldset>
+                      <fieldset className="mt-4 border-t border-[var(--line)] pt-4">
+                        <legend className="mb-2 text-xs font-bold uppercase text-[var(--ink)]">{t('home.focusGroup')}</legend>
+                        <div className="grid gap-1 sm:grid-cols-2">
+                          {Object.entries(bestForOptions).map(([key, option]) => (
+                            <label key={key} className="flex min-h-11 items-center gap-3 px-2 text-sm text-[var(--muted)] hover:bg-[var(--accent-soft)]">
+                              <input type="checkbox" checked={selectedFeatures.includes(key)} onChange={(event) => setSelectedFeatures((current) => event.target.checked ? [...current, key] : current.filter((feature) => feature !== key))} className="h-4 w-4 accent-[var(--accent)]" />
+                              <span>{option.label[language]}</span>
+                            </label>
+                          ))}
+                        </div>
+                      </fieldset>
+                    </div>
+                  </details>
             }}
             className="soft-button mt-5 rounded-full bg-[var(--ink)] px-5 py-3 text-sm font-semibold text-[var(--paper)] hover:bg-[var(--accent-deep)]"
           >
@@ -282,8 +332,8 @@ export function HomePage() {
         {filteredGyms.map((gym) => (
           <article key={gym.slug} className="result-card rounded-[24px]">
             <div className="relative flex h-40 items-center justify-center border-b border-[var(--line)] bg-[linear-gradient(135deg,#f5eee5,#f0e5dc)] text-3xl font-semibold text-[var(--ink)]">
-              {gym.photos[0] ? (
-                <img src={gym.photos[0]} alt={gym.name} loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
+              {gym.coverPhoto ? (
+                <img src={gym.coverPhoto} alt={gym.name} loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
               ) : (
                 <>
                   <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(184,98,29,0.08),transparent_45%)]" />
@@ -316,10 +366,14 @@ export function HomePage() {
 
               <div className="mb-4 flex flex-wrap gap-2 text-[10px] uppercase tracking-[0.12em] text-[var(--ink)]">
                 {gym.amenities.slice(0, 4).map((amenity) => (
-                  <span key={amenity} className="border border-[var(--line)] bg-[var(--panel)] px-2 py-1">
-                    {amenity}
-                  </span>
-                ))}
+                {gym.amenities.slice(0, 4).map((amenity) => {
+                  const option = amenities[amenity as keyof typeof amenities];
+                  return (
+                    <span key={amenity} className="border border-[var(--line)] bg-[var(--panel)] px-2 py-1">
+                      {option?.label[language] ?? amenity}
+                    </span>
+                  );
+                })}
               </div>
 
               <div className="mb-4 flex items-center justify-between text-sm text-[var(--muted)]">

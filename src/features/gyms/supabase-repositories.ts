@@ -18,6 +18,7 @@ const gymRecordSchema = z.object({
   phone: z.string(),
   website: z.string(),
   instagram: z.string(),
+  cover_photo: z.string().nullable(),
   recommended: z.boolean(),
   description: z.unknown(),
   best_for: z.array(z.string()),
@@ -69,6 +70,7 @@ export function mapSupabaseGym(value: unknown): Gym {
     phone: row.phone,
     website: row.website,
     instagram: row.instagram,
+    coverPhoto: row.cover_photo,
     photos: (row.gym_photos ?? [])
       .sort((first, second) => first.sort_order - second.sort_order)
       .map((photo) => photo.storage_path),
@@ -125,7 +127,11 @@ export const supabaseGymRepository: GymRepository = {
   },
 
   async upsert(gym) {
-    const { error } = await getSupabaseClient().rpc('save_gym', { p_gym: gym });
+    const { coverPhoto, ...gymData } = gym;
+    const { error } = await getSupabaseClient().rpc('save_gym_with_cover_photo', {
+      p_gym: gymData,
+      p_cover_photo: coverPhoto,
+    });
     throwIfError(error);
   },
 

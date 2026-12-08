@@ -10,6 +10,7 @@ export const gyms: Gym[] = [
     phone: '+387 33 641 190',
     website: 'https://example.com/iron-rhythm',
     instagram: '@ironrhythm',
+    coverPhoto: null,
     photos: [],
     recommended: true,
     lastVerified: '2026-11-01',
@@ -51,6 +52,7 @@ export const gyms: Gym[] = [
     phone: '+387 33 275 212',
     website: 'https://example.com/city-fit',
     instagram: '@cityfit.ba',
+    coverPhoto: null,
     photos: [],
     recommended: false,
     lastVerified: '2026-10-25',
@@ -91,6 +93,7 @@ export const gyms: Gym[] = [
     phone: '+387 33 226 444',
     website: 'https://example.com/harbor-strength',
     instagram: '@harborstrength',
+    coverPhoto: null,
     photos: [],
     recommended: true,
     lastVerified: '2026-10-31',
@@ -132,6 +135,7 @@ export const gyms: Gym[] = [
     phone: '+387 33 198 004',
     website: 'https://example.com/sundae-athletic',
     instagram: '@sundaeathletic',
+    coverPhoto: null,
     photos: [],
     recommended: true,
     lastVerified: '2026-11-02',
@@ -173,6 +177,23 @@ export const amenities = {
   sauna: { label: { bs: 'Sauna', en: 'Sauna' }, icon: '♨️' },
   parking: { label: { bs: 'Parking', en: 'Parking' }, icon: '🚗' },
   'personal-training': { label: { bs: 'Personalni trening', en: 'Personal training' }, icon: '👟' },
+  'free-wifi': { label: { bs: 'Besplatan Wi-Fi', en: 'Free Wi-Fi' }, icon: '📶' },
+  powerlifting: { label: { bs: 'Powerlifting', en: 'Powerlifting' }, icon: '🏋️' },
+  crossfit: { label: { bs: 'CrossFit', en: 'CrossFit' }, icon: '⚡' },
+  pilates: { label: { bs: 'Pilates', en: 'Pilates' }, icon: '🧘' },
+  fitness: { label: { bs: 'Fitness treninzi', en: 'Fitness classes' }, icon: '💪' },
+  showers: { label: { bs: 'Tuševi', en: 'Showers' }, icon: '🚿' },
+  'functional-training': { label: { bs: 'Funkcionalni trening', en: 'Functional training' }, icon: '🏃' },
+};
+
+export const bestForOptions = {
+  strength: { label: { bs: 'Trening snage', en: 'Strength training' } },
+  'personal-training': { label: { bs: 'Personalni trening', en: 'Personal training' } },
+  bodybuilding: { label: { bs: 'Bodybuilding', en: 'Bodybuilding' } },
+  women: { label: { bs: 'Žene', en: 'Women' } },
+  beginners: { label: { bs: 'Početnici', en: 'Beginners' } },
+  students: { label: { bs: 'Studenti', en: 'Students' } },
+  budget: { label: { bs: 'Povoljnije opcije', en: 'Budget-friendly' } },
 };
 
 export function findGymBySlug(slug: string): Gym | undefined {
@@ -193,6 +214,7 @@ export const defaultGymValues: Gym = {
   phone: '',
   website: '',
   instagram: '',
+  coverPhoto: null,
   photos: [],
   recommended: false,
   lastVerified: new Date().toISOString().slice(0, 10),

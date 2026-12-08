@@ -16,6 +16,7 @@ export const gymSchema = z.object({
   phone: z.string().min(6, 'Phone is required'),
   website: z.string().url('Website must be a valid URL').or(z.literal('')),
   instagram: z.string().min(1, 'Instagram handle is required').or(z.literal('')),
+  coverPhoto: z.string().url().nullable().default(null),
   photos: z.array(z.string().url()).max(6, 'A gym can have up to 6 photos').default([]),
   recommended: z.boolean().default(false),
   lastVerified: z.string().min(1, 'Verification date is required'),

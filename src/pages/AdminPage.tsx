@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { defaultGymValues } from '@/features/gyms/data';
+import { amenities, bestForOptions, defaultGymValues } from '@/features/gyms/data';
 import { deleteGymPhotos, MAX_GYM_PHOTOS, uploadGymPhotos } from '@/features/gyms/photo-storage';
 import {
   useGymsQuery,
@@ -13,8 +13,6 @@ import { isSupabaseConfigured } from '@/lib/env';
 
 const emptyForm = {
   ...defaultGymValues,
-  bestForText: '',
-  amenitiesText: '',
   prosBsText: '',
   prosEnText: '',
   consBsText: '',
@@ -55,11 +53,13 @@ function uniqueSlug(name: string, gyms: Gym[]): string {
 }
 
 export function AdminPage() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const language = i18n.language.startsWith('bs') ? 'bs' : 'en';
   const [form, setForm] = useState(emptyForm);
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState<string | null>(null);
   const [selectedSlug, setSelectedSlug] = useState<string | null>(null);
+  const [pendingCoverPhoto, setPendingCoverPhoto] = useState<{ file: File; previewUrl: string } | null>(null);
   const [pendingPhotos, setPendingPhotos] = useState<Array<{ file: File; previewUrl: string }>>([]);
   const [photoUploadPending, setPhotoUploadPending] = useState(false);
   const gymListHeadingRef = useRef<HTMLHeadingElement>(null);
@@ -94,7 +94,31 @@ export function AdminPage() {
   const clearPendingPhotos = () => {
     pendingPhotoUrlsRef.current.forEach((url) => URL.revokeObjectURL(url));
     pendingPhotoUrlsRef.current.clear();
+    setPendingCoverPhoto(null);
     setPendingPhotos([]);
+  };
+
+  const chooseCoverPhoto = (file: File | undefined) => {
+    if (!file) {
+      return;
+    }
+    if (pendingCoverPhoto) {
+      URL.revokeObjectURL(pendingCoverPhoto.previewUrl);
+      pendingPhotoUrlsRef.current.delete(pendingCoverPhoto.previewUrl);
+    }
+    const previewUrl = URL.createObjectURL(file);
+    pendingPhotoUrlsRef.current.add(previewUrl);
+    setPendingCoverPhoto({ file, previewUrl });
+    setError(null);
+  };
+
+  const removeCoverPhoto = () => {
+    if (pendingCoverPhoto) {
+      URL.revokeObjectURL(pendingCoverPhoto.previewUrl);
+      pendingPhotoUrlsRef.current.delete(pendingCoverPhoto.previewUrl);
+      setPendingCoverPhoto(null);
+    }
+    updateField('coverPhoto', null);
   };
 
   const addPhotoFiles = (files: FileList | null) => {
@@ -129,8 +153,8 @@ export function AdminPage() {
       ...defaultGymValues,
       ...gym,
       slug: gym.slug,
-      bestForText: gym.bestFor.join(', '),
-      amenitiesText: gym.amenities.join(', '),
+      bestFor: gym.bestFor,
+      amenities: gym.amenities,
       prosBsText: gym.pros.bs.join(', '),
       prosEnText: gym.pros.en.join(', '),
       consBsText: gym.cons.bs.join(', '),
@@ -160,8 +184,8 @@ export function AdminPage() {
       phone: form.phone,
       website: form.website,
       instagram: form.instagram,
-      bestFor: parseList(form.bestForText),
-      amenities: parseList(form.amenitiesText),
+      bestFor: form.bestFor,
+      amenities: form.amenities,
       prices: [
         {
           plan: 'month',
@@ -197,24 +221,34 @@ export function AdminPage() {
       return;
     }
 
-    const previousPhotos = selectedSlug
-      ? currentGyms.find((gym) => gym.slug === selectedSlug)?.photos ?? []
-      : [];
+    const previousGym = selectedSlug ? currentGyms.find((gym) => gym.slug === selectedSlug) : undefined;
+    const previousPhotos = previousGym?.photos ?? [];
+    const previousCoverPhoto = previousGym?.coverPhoto ?? null;
     let uploadedPhotoUrls: string[] = [];
+    let uploadedCoverPhotoUrls: string[] = [];
 
     try {
-      if (pendingPhotos.length > 0) {
+      if (pendingCoverPhoto || pendingPhotos.length > 0) {
         setPhotoUploadPending(true);
+      }
+      if (pendingCoverPhoto) {
+        uploadedCoverPhotoUrls = await uploadGymPhotos([pendingCoverPhoto.file]);
+      }
+      if (pendingPhotos.length > 0) {
         uploadedPhotoUrls = await uploadGymPhotos(pendingPhotos.map((photo) => photo.file));
       }
 
       const gymToSave = {
         ...parsed.data,
+        coverPhoto: uploadedCoverPhotoUrls[0] ?? parsed.data.coverPhoto,
         photos: [...parsed.data.photos, ...uploadedPhotoUrls],
       };
       await saveGymMutation.mutateAsync(gymToSave);
 
-      const removedPhotos = previousPhotos.filter((photoUrl) => !gymToSave.photos.includes(photoUrl));
+      const removedPhotos = [
+        ...previousPhotos.filter((photoUrl) => !gymToSave.photos.includes(photoUrl)),
+        ...(previousCoverPhoto && previousCoverPhoto !== gymToSave.coverPhoto ? [previousCoverPhoto] : []),
+      ];
       if (removedPhotos.length > 0) {
         try {
           await deleteGymPhotos(removedPhotos);
@@ -225,7 +259,7 @@ export function AdminPage() {
       setSuccess(selectedSlug ? t('admin.updated') : t('admin.created'));
       resetForm();
     } catch (saveError) {
-      await deleteGymPhotos(uploadedPhotoUrls).catch(() => undefined);
+      await deleteGymPhotos([...uploadedPhotoUrls, ...uploadedCoverPhotoUrls]).catch(() => undefined);
       setError(saveError instanceof Error ? saveError.message : 'Could not save this gym.');
     } finally {
       setPhotoUploadPending(false);
@@ -242,7 +276,7 @@ export function AdminPage() {
     try {
       await removeGymMutation.mutateAsync(gym.slug);
       try {
-        await deleteGymPhotos(gym.photos);
+        await deleteGymPhotos([...gym.photos, ...(gym.coverPhoto ? [gym.coverPhoto] : [])]);
       } catch {
         setError(t('admin.photoCleanupWarning'));
       }
@@ -357,14 +391,43 @@ export function AdminPage() {
           </label>
 
           <div className="grid gap-4 md:grid-cols-2">
-            <label className="flex flex-col gap-2 text-sm text-[var(--muted)]">
-              <span>Best for tags</span>
-              <input value={form.bestForText} onChange={(event) => updateField('bestForText', event.target.value)} className="border border-[var(--line)] bg-[var(--panel)] px-3 py-2 text-[var(--ink)]" />
-            </label>
-            <label className="flex flex-col gap-2 text-sm text-[var(--muted)]">
-              <span>Amenities</span>
-              <input value={form.amenitiesText} onChange={(event) => updateField('amenitiesText', event.target.value)} className="border border-[var(--line)] bg-[var(--panel)] px-3 py-2 text-[var(--ink)]" />
-            </label>
+            <fieldset className="border border-[var(--line)] bg-[var(--panel)] p-4">
+              <legend className="px-2 text-sm font-semibold text-[var(--ink)]">{t('admin.offerings')}</legend>
+              <div className="grid gap-1 sm:grid-cols-2">
+                {Object.entries(amenities).map(([key, option]) => (
+                  <label key={key} className="flex min-h-11 items-center gap-3 px-2 text-sm text-[var(--muted)] hover:bg-[var(--paper)]">
+                    <input
+                      type="checkbox"
+                      checked={form.amenities.includes(key)}
+                      onChange={(event) => updateField('amenities', event.target.checked
+                        ? [...form.amenities, key]
+                        : form.amenities.filter((item) => item !== key))}
+                      className="h-4 w-4 accent-[var(--accent)]"
+                    />
+                    <span aria-hidden="true">{option.icon}</span>
+                    <span>{option.label[language]}</span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+            <fieldset className="border border-[var(--line)] bg-[var(--panel)] p-4">
+              <legend className="px-2 text-sm font-semibold text-[var(--ink)]">{t('admin.bestForOptions')}</legend>
+              <div className="grid gap-1 sm:grid-cols-2">
+                {Object.entries(bestForOptions).map(([key, option]) => (
+                  <label key={key} className="flex min-h-11 items-center gap-3 px-2 text-sm text-[var(--muted)] hover:bg-[var(--paper)]">
+                    <input
+                      type="checkbox"
+                      checked={form.bestFor.includes(key)}
+                      onChange={(event) => updateField('bestFor', event.target.checked
+                        ? [...form.bestFor, key]
+                        : form.bestFor.filter((item) => item !== key))}
+                      className="h-4 w-4 accent-[var(--accent)]"
+                    />
+                    <span>{option.label[language]}</span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
           </div>
 
           <div className="grid gap-4 md:grid-cols-2">
@@ -388,6 +451,29 @@ export function AdminPage() {
               <textarea value={form.description.en} onChange={(event) => updateField('description', { ...form.description, en: event.target.value })} className="min-h-28 border border-[var(--line)] bg-[var(--panel)] px-3 py-2 text-[var(--ink)]" />
             </label>
           </div>
+
+          <section className="space-y-4 border border-[var(--line)] bg-[var(--panel)] p-4">
+            <div>
+              <h3 className="font-semibold text-[var(--ink)]">{t('admin.coverPhoto')}</h3>
+              <p className="mt-1 text-sm text-[var(--muted)]">{t('admin.coverPhotoDescription')}</p>
+            </div>
+            {pendingCoverPhoto || form.coverPhoto ? (
+              <figure className="max-w-lg overflow-hidden border border-[var(--line)] bg-[var(--paper)]">
+                <img src={pendingCoverPhoto?.previewUrl ?? form.coverPhoto ?? ''} alt={`${form.name || t('admin.newGym')} ${t('admin.coverPhoto')}`} className="aspect-[16/7] w-full object-cover" />
+                <button type="button" onClick={removeCoverPhoto} className="min-h-11 w-full border-t border-[var(--line)] px-3 text-left text-xs font-semibold text-[var(--accent-deep)] hover:bg-[var(--accent-soft)]">
+                  {t('admin.removeCoverPhoto')}
+                </button>
+              </figure>
+            ) : null}
+            {isSupabaseConfigured ? (
+              <label className="flex flex-col gap-2 text-sm text-[var(--muted)]">
+                <span>{t('admin.chooseCoverPhoto')}</span>
+                <input type="file" accept="image/jpeg,image/png,image/webp" disabled={photoUploadPending || saveGymMutation.isPending} onChange={(event) => { chooseCoverPhoto(event.currentTarget.files?.[0]); event.currentTarget.value = ''; }} className="w-full border border-[var(--line)] bg-[var(--paper)] p-2 text-[var(--ink)] file:mr-3 file:min-h-10 file:border-0 file:bg-[var(--ink)] file:px-3 file:text-sm file:font-semibold file:text-[var(--paper)] disabled:opacity-60" />
+              </label>
+            ) : (
+              <p className="border-l-2 border-[var(--accent)] pl-3 text-sm text-[var(--muted)]">{t('admin.photoStorageRequired')}</p>
+            )}
+          </section>
 
           <section className="space-y-4 border border-[var(--line)] bg-[var(--panel)] p-4">
             <div>

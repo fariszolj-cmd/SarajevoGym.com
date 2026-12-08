@@ -67,8 +67,8 @@ export function SavedPage() {
 
           return (
             <article key={gym.slug} className="result-card rounded-[24px] p-4">
-              {gym.photos[0] ? (
-                <img src={gym.photos[0]} alt={gym.name} loading="lazy" className="mb-4 aspect-[16/7] w-full object-cover" />
+              {gym.coverPhoto ? (
+                <img src={gym.coverPhoto} alt={gym.name} loading="lazy" className="mb-4 aspect-[16/7] w-full object-cover" />
               ) : null}
               <div className="mb-4 flex items-center justify-between gap-3">
                 <div>

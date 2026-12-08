@@ -12,6 +12,7 @@ describe('Supabase gym mapping', () => {
       phone: '',
       website: '',
       instagram: '',
+      cover_photo: 'https://example.com/cover.webp',
       recommended: false,
       description: { bs: 'Opis', en: 'Description' },
       best_for: ['strength'],
@@ -32,6 +33,7 @@ describe('Supabase gym mapping', () => {
     expect(gym).toMatchObject({
       slug: 'example-gym',
       latitude: 43.85,
+      coverPhoto: 'https://example.com/cover.webp',
       description: { bs: 'Opis', en: 'Description' },
       photos: ['https://example.com/gym.jpg'],
       amenities: ['weights'],
