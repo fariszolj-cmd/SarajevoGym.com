@@ -359,26 +359,38 @@ textarea {
 
 .locale-switch {
   display: inline-flex;
+  min-width: 4.75rem;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
   border: 1px solid rgba(255, 253, 251, 0.2);
   border-radius: 999px;
-  padding: 2px;
-}
-
-.locale-switch button {
-  min-width: 2.1rem;
-  min-height: 2rem;
-  border: 0;
-  border-radius: 999px;
+  padding: 0.35rem 0.75rem;
   background: transparent;
   color: var(--muted-light);
   cursor: pointer;
-  font-size: 0.68rem;
+  font-size: 0.72rem;
   font-weight: 700;
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
 }
 
-.locale-switch button[aria-pressed='true'] {
-  background: var(--paper);
-  color: var(--ink);
+.locale-switch:hover {
+  border-color: rgba(255, 253, 251, 0.48);
+  background: rgba(255, 253, 251, 0.1);
+}
+
+.locale-switch-active {
+  color: #f5bb89;
+}
+
+.locale-switch:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.locale-switch:active {
+  background: rgba(255, 253, 251, 0.18);
 }
 
 .role-card {

@@ -59,8 +59,14 @@ export function GymDetailPage() {
       <p className="sr-only" role="status" aria-live="polite" aria-atomic="true">{announcement}</p>
       <div className="hero-panel mb-8 overflow-hidden rounded-[28px]">
         <div className="relative flex h-72 items-center justify-center bg-[linear-gradient(135deg,#f5eee5,#f0e5dc)] text-4xl font-semibold text-stone-700">
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(184,98,29,0.12),transparent_35%)]" />
-          <span className="relative">{gym.name.slice(0, 2).toUpperCase()}</span>
+          {gym.photos[0] ? (
+            <img src={gym.photos[0]} alt={gym.name} className="absolute inset-0 h-full w-full object-cover" />
+          ) : (
+            <>
+              <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(184,98,29,0.12),transparent_35%)]" />
+              <span className="relative">{gym.name.slice(0, 2).toUpperCase()}</span>
+            </>
+          )}
         </div>
         <div className="p-6">
           <div className="mb-4 flex flex-wrap items-center justify-between gap-4">
@@ -95,6 +101,14 @@ export function GymDetailPage() {
           ) : null}
         </div>
       </div>
+
+      {gym.photos.length > 1 ? (
+        <section aria-label={t('gym.photos')} className="mb-8 grid grid-cols-2 gap-3 sm:grid-cols-3">
+          {gym.photos.slice(1).map((photoUrl, index) => (
+            <img key={photoUrl} src={photoUrl} alt={`${gym.name} ${index + 2}`} loading="lazy" className="aspect-[4/3] w-full border border-stone-300 object-cover shadow-[0_8px_24px_rgba(23,23,23,0.08)]" />
+          ))}
+        </section>
+      ) : null}
 
       <div className="grid gap-8 lg:grid-cols-[1.4fr_0.7fr]">
         <section className="space-y-8">
