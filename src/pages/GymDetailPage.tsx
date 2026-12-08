@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { amenities } from '@/features/gyms/data';
 import { amenities, bestForOptions } from '@/features/gyms/data';
 import {
   useFavoriteSlugsQuery,
