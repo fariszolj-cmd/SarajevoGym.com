@@ -4,7 +4,6 @@ import { getSupabaseClient } from '@/lib/supabase';
 import { isSupabaseConfigured } from '@/lib/env';
 
 const STORAGE_KEY = 'sarajevogym-auth-user';
-export const AGE_CONFIRMATION_SESSION_KEY = 'sarajevogym-age-confirmed';
 
 export const demoUsers: Record<UserRole, AppUser> = {
   user: {
@@ -82,33 +81,52 @@ export async function signInWithGoogle(): Promise<void> {
   }
 }
 
+export async function confirmAccountAge(): Promise<string> {
+  if (!isSupabaseConfigured) {
+    return new Date().toISOString();
+  }
+
+  const { data, error } = await getSupabaseClient().rpc('confirm_account_age');
+  if (error) {
+    throw new Error(`Could not save your age confirmation. Apply the age-confirmation migration first. ${error.message}`);
+  }
+
+  return typeof data === 'string' ? data : new Date().toISOString();
+}
+
 export async function getAuthenticatedUser(authUser: User): Promise<AppUser> {
-  const { data: profile, error } = await getSupabaseClient()
+  const client = getSupabaseClient();
+  const result = await client
     .from('profiles')
     .select('display_name, role, created_at, age_confirmed_at')
     .eq('id', authUser.id)
     .single();
+  let profile = result.data as {
+    display_name: string;
+    role: UserRole;
+    created_at: string;
+    age_confirmed_at?: string | null;
+  } | null;
+  let profileError = result.error;
 
-  if (error) {
-    throw new Error(`Could not load your account profile: ${error.message}`);
+  if (profileError?.message.includes('age_confirmed_at')) {
+    const fallbackResult = await client
+      .from('profiles')
+      .select('display_name, role, created_at')
+      .eq('id', authUser.id)
+      .single();
+    profileError = fallbackResult.error;
+    profile = fallbackResult.data
+      ? { ...fallbackResult.data, age_confirmed_at: null } as typeof profile
+      : null;
+  }
+
+  if (profileError || !profile) {
+    throw new Error(`Could not load your account profile: ${profileError?.message ?? 'Profile not found.'}`);
   }
 
   if (profile.role !== 'user' && profile.role !== 'admin') {
     throw new Error('Your account has an unsupported role. Contact the site administrator.');
-  }
-
-  if (profile.age_confirmed_at) {
-    window.sessionStorage.removeItem(AGE_CONFIRMATION_SESSION_KEY);
-  } else {
-    if (window.sessionStorage.getItem(AGE_CONFIRMATION_SESSION_KEY) !== 'confirmed') {
-      throw new Error('Confirm your birth year before signing in.');
-    }
-
-    const { error: confirmationError } = await getSupabaseClient().rpc('confirm_account_age');
-    if (confirmationError) {
-      throw new Error(`Could not save your age confirmation: ${confirmationError.message}`);
-    }
-    window.sessionStorage.removeItem(AGE_CONFIRMATION_SESSION_KEY);
   }
 
   return {
@@ -117,6 +135,7 @@ export async function getAuthenticatedUser(authUser: User): Promise<AppUser> {
     name: profile.display_name || authUser.user_metadata.name || authUser.email || 'SarajevoGym member',
     role: profile.role,
     createdAt: profile.created_at,
+    ageConfirmedAt: profile.age_confirmed_at ?? null,
     isAuthenticated: true,
   };
 }

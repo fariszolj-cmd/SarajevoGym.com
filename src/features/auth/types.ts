@@ -6,5 +6,6 @@ export type AppUser = {
   name: string;
   role: UserRole;
   createdAt?: string;
+  ageConfirmedAt?: string | null;
   isAuthenticated: boolean;
 };

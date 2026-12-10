@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '@/features/auth/useAuth';
@@ -5,11 +6,25 @@ import { useFavoriteSlugsQuery, useGymsQuery } from '@/features/gyms/queries';
 
 export function ProfilePage() {
   const { t } = useTranslation();
-  const { user, isAuthenticated } = useAuth();
+  const { user, isAuthenticated, confirmAccountAge } = useAuth();
+  const [isConfirmingAge, setIsConfirmingAge] = useState(false);
+  const [ageConfirmationError, setAgeConfirmationError] = useState<string | null>(null);
   const favoritesQuery = useFavoriteSlugsQuery();
   const gymsQuery = useGymsQuery();
   const favoriteSlugs = favoritesQuery.data ?? [];
   const favoriteGyms = (gymsQuery.data ?? []).filter((gym) => favoriteSlugs.includes(gym.slug));
+
+  const handleAgeConfirmation = async () => {
+    setIsConfirmingAge(true);
+    setAgeConfirmationError(null);
+    try {
+      await confirmAccountAge();
+    } catch (error) {
+      setAgeConfirmationError(error instanceof Error ? error.message : t('profile.ageConfirmError'));
+    } finally {
+      setIsConfirmingAge(false);
+    }
+  };
 
   if (!isAuthenticated || !user) {
     return (
@@ -53,6 +68,22 @@ export function ProfilePage() {
           <div className="border-t border-[var(--line)] pt-3 sm:col-span-2">
             <dt className="text-xs font-semibold uppercase text-[var(--muted)]">{t('profile.accountId')}</dt>
             <dd className="mt-1 break-all font-mono text-sm text-[var(--ink)]">{user.id}</dd>
+          </div>
+          <div className="border-t border-[var(--line)] pt-3 sm:col-span-2">
+            <dt className="text-xs font-semibold uppercase text-[var(--muted)]">{t('profile.ageConfirmation')}</dt>
+            <dd className="mt-2">
+              {user.ageConfirmedAt ? (
+                <p className="text-sm text-[var(--ink)]">{t('profile.ageConfirmed', { date: new Date(user.ageConfirmedAt).toLocaleDateString() })}</p>
+              ) : (
+                <>
+                  <p className="mb-3 text-sm text-[var(--muted)]">{t('profile.ageNotConfirmed')}</p>
+                  <button type="button" onClick={() => void handleAgeConfirmation()} disabled={isConfirmingAge} className="min-h-11 border border-[var(--line)] bg-[var(--paper)] px-4 py-2 text-sm font-semibold text-[var(--ink)] transition hover:border-[var(--accent)] disabled:cursor-wait disabled:opacity-60">
+                    {isConfirmingAge ? t('profile.confirmingAge') : t('profile.confirmAge')}
+                  </button>
+                  {ageConfirmationError ? <p role="alert" className="mt-3 text-sm text-red-800">{ageConfirmationError}</p> : null}
+                </>
+              )}
+            </dd>
           </div>
         </dl>
       </section>

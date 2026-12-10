@@ -128,7 +128,7 @@ Build the pages and mechanisms. I will have a lawyer review the final texts. Nev
 - Pages: /privacy, /terms, /cookies, linked in the footer on every page, available in bs and en. Draft them from what the app really does (Google sign-in, favorites, email notifications, OpenStreetMap tiles and Nominatim as third parties).
 - Collect no unnecessary data. Google sign-in requests only the basic profile and email scopes. No tracking, no ads, no fingerprinting. If analytics are used, use a cookieless one (for example Cloudflare Web Analytics).
 - Cookie consent banner with equal-weight Accept and Reject buttons. Only non-essential scripts load after consent. Do not add any script before consent. Remember the choice, and let users change it from the footer.
-- Forms and sign-in: a clear consent checkbox (not pre-ticked) for email notifications, separate from sign-in. A confirmation that the user is 16 or older at sign-in, and no data collected from children.
+- Forms and sign-in: a clear consent checkbox (not pre-ticked) for email notifications, separate from sign-in. Age confirmation is optional in the signed-in profile and must not block sign-in. Do not collect or store birth year; store only age_confirmed_at when the user opts in. Do not knowingly collect data from children.
 - Every email has a working one-click unsubscribe link and the business details in the footer.
 - Data deletion: a "Delete my account" button in the profile that removes the profile, favorites and notification settings (database cascade) and confirms by email. Also show a contact email for data requests.
 - Audit third-party SDKs and scripts. Keep a list in docs/THIRD_PARTIES.md (name, purpose, data shared, privacy link). Remove anything not needed.
@@ -162,7 +162,7 @@ Automated checks (add to CI and fix failures before finishing a phase):
 - Lighthouse CI with minimum scores: performance 90, accessibility 100, best practices 100, SEO 100.
 Before launch, create docs/LAUNCH_CHECKLIST.md with every item from sections 13 to 16 as a checkbox, and tick each one only after verifying it.
 ## 17. Legal exposure rules (apply to all code, now and in the future)
-- Age gate: before the Google sign-in redirect, show a neutral age screen asking for birth year, with no hint of the required age. If the user is under 16, block sign-in, explain politely, and let them keep browsing as a visitor. Do NOT store the birth year; store only age_confirmed_at (timestamp) on profiles. Do not let a rejected user retry in the same session.
+
 - Fonts and assets: self-host every font and asset. No requests to fonts.googleapis.com, fonts.gstatic.com, or any other third-party CDN at runtime, and the CSP must not allow them.
 - Session replay, heatmaps, and tracking tools are forbidden. If I ever approve one, it must be off by default, load only after explicit cookie consent, and mask all inputs and text fields.
 - Every email must include a working one-click unsubscribe link and the business name and physical address from src/lib/business.ts. Never hardcode these in a template.

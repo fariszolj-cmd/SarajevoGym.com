@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react
 import { AuthContext, type AuthContextValue } from '@/features/auth/context';
 import {
   getAuthenticatedUser,
+  confirmAccountAge as confirmAccountAgeRecord,
   getStoredUser,
   persistUser,
   signIn as signInUser,
@@ -69,6 +70,17 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
   }, []);
 
+  const confirmAccountAge = useCallback(async () => {
+    setAuthError(null);
+    try {
+      const ageConfirmedAt = await confirmAccountAgeRecord();
+      setUser((currentUser) => currentUser ? { ...currentUser, ageConfirmedAt } : currentUser);
+    } catch (error) {
+      setAuthError(error instanceof Error ? error.message : 'Could not save your age confirmation.');
+      throw error;
+    }
+  }, []);
+
   const signIn = useCallback((role: UserRole) => {
     const nextUser = signInUser(role);
     setUser(nextUser);
@@ -98,10 +110,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       isAuthenticated: Boolean(user),
       isAdmin: user?.role === 'admin',
       signInWithGoogle,
+      confirmAccountAge,
       signIn,
       signOut,
     }),
-    [user, authError, signInWithGoogle, signIn, signOut],
+    [user, authError, signInWithGoogle, confirmAccountAge, signIn, signOut],
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

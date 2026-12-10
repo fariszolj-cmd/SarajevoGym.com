@@ -7,6 +7,7 @@ export type AuthContextValue = {
   isAuthenticated: boolean;
   isAdmin: boolean;
   signInWithGoogle: () => Promise<void>;
+  confirmAccountAge: () => Promise<void>;
   signIn: (role: UserRole) => AppUser;
   signOut: () => Promise<void>;
 };
