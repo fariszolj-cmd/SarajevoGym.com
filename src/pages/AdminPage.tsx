@@ -3,12 +3,15 @@ import { useTranslation } from 'react-i18next';
 import { amenities, bestForOptions, defaultGymValues } from '@/features/gyms/data';
 import { deleteGymPhotos, MAX_GYM_PHOTOS, uploadGymPhotos } from '@/features/gyms/photo-storage';
 import {
+  useGymVerificationRequestsQuery,
   useGymsQuery,
+  useRequestGymVerificationMutation,
   useRemoveGymMutation,
   useSaveGymMutation,
 } from '@/features/gyms/queries';
 import { gymSchema } from '@/features/gyms/schema';
 import type { Gym } from '@/features/gyms/types';
+import { business } from '@/lib/business';
 import { isSupabaseConfigured } from '@/lib/env';
 
 const emptyForm = {
@@ -66,9 +69,12 @@ export function AdminPage() {
   const errorSummaryRef = useRef<HTMLParagraphElement>(null);
   const pendingPhotoUrlsRef = useRef(new Set<string>());
   const gymsQuery = useGymsQuery();
+  const verificationRequestsQuery = useGymVerificationRequestsQuery(isSupabaseConfigured);
+  const requestGymVerificationMutation = useRequestGymVerificationMutation();
   const saveGymMutation = useSaveGymMutation();
   const removeGymMutation = useRemoveGymMutation();
   const currentGyms = gymsQuery.data ?? [];
+  const verificationRequests = verificationRequestsQuery.data ?? [];
 
   useEffect(() => {
     if (error) {
@@ -290,6 +296,30 @@ export function AdminPage() {
     }
   };
 
+  const handleRequestVerification = async (gym: Gym) => {
+    setError(null);
+    setSuccess(null);
+
+    if (!gym.contactEmail) {
+      setError(t('admin.verificationEmailRequired'));
+      return;
+    }
+    if (!business.legal.address.trim()) {
+      setError(t('admin.businessAddressRequired'));
+      return;
+    }
+    if (!window.confirm(t('admin.confirmVerificationRequest', { name: gym.name, email: gym.contactEmail }))) {
+      return;
+    }
+
+    try {
+      await requestGymVerificationMutation.mutateAsync(gym.slug);
+      setSuccess(t('admin.verificationRequested', { email: gym.contactEmail }));
+    } catch (requestError) {
+      setError(requestError instanceof Error ? requestError.message : t('admin.verificationRequestFailed'));
+    }
+  };
+
   return (
     <div className="admin-workspace page-shell mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
       <section className="mb-8 border border-[var(--line)] bg-[var(--panel)] p-8">
@@ -313,9 +343,26 @@ export function AdminPage() {
           <div className="space-y-3">
             {currentGyms.map((gym) => (
               <div key={gym.slug} className="flex items-center justify-between gap-3 border border-[var(--line)] bg-[var(--panel)] p-3">
-                <span className="text-sm font-medium text-[var(--ink)]">
-                  {gym.name}
-                </span>
+                <div className="min-w-0">
+                  <span className="block text-sm font-medium text-[var(--ink)]">{gym.name}</span>
+                  {gym.contactEmail ? <span className="mt-1 block break-all text-xs text-[var(--muted)]">{gym.contactEmail}</span> : null}
+                  {isSupabaseConfigured ? (
+                    <>
+                      <button type="button" onClick={() => void handleRequestVerification(gym)} disabled={requestGymVerificationMutation.isPending} className="mt-2 min-h-11 px-2 text-left text-xs font-semibold text-[var(--accent-deep)] underline underline-offset-4 disabled:opacity-50">
+                        {t('admin.requestVerification')}
+                      </button>
+                      {verificationRequests.find((request) => request.gyms.slug === gym.slug) ? (() => {
+                        const verification = verificationRequests.find((request) => request.gyms.slug === gym.slug);
+                        return verification ? (
+                          <div className="mt-1 text-xs text-[var(--muted)]">
+                            <span>{t(`admin.verificationStatus.${verification.status}`)} · {new Date(verification.created_at).toLocaleDateString()}</span>
+                            {verification.requested_changes ? <p className="mt-1 max-w-xs whitespace-pre-wrap text-red-800">{verification.requested_changes}</p> : null}
+                          </div>
+                        ) : null;
+                      })() : null}
+                    </>
+                  ) : null}
+                </div>
                 <div className="flex shrink-0 items-center gap-3">
                   <button type="button" onClick={() => loadGym(gym)} aria-pressed={selectedSlug === gym.slug} className="min-h-11 px-2 text-xs font-semibold uppercase tracking-[0.12em] text-[var(--ink)] underline underline-offset-4 transition-[box-shadow,transform] duration-200 hover:-translate-y-0.5 hover:shadow-[0_6px_18px_rgba(23,23,23,0.14)] active:translate-y-0 active:shadow-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] motion-reduce:transition-none">
                     {t('admin.edit')}
@@ -362,6 +409,11 @@ export function AdminPage() {
               <input type="number" step="0.0001" value={form.longitude} onChange={(event) => updateField('longitude', Number(event.target.value))} className="border border-[var(--line)] bg-[var(--panel)] px-3 py-2 text-[var(--ink)]" />
             </label>
           </div>
+
+          <label className="flex flex-col gap-2 text-sm text-[var(--muted)]">
+            <span>{t('admin.gymContactEmail')}</span>
+            <input type="email" value={form.contactEmail} onChange={(event) => updateField('contactEmail', event.target.value)} className="border border-[var(--line)] bg-[var(--panel)] px-3 py-2 text-[var(--ink)]" />
+          </label>
 
           <div className="grid gap-4 md:grid-cols-2">
             <label className="flex flex-col gap-2 text-sm text-[var(--muted)]">

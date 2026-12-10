@@ -13,6 +13,7 @@ const PrivacyPage = lazy(() => import('@/pages/PrivacyPage').then(({ PrivacyPage
 const ProfilePage = lazy(() => import('@/pages/ProfilePage').then(({ ProfilePage }) => ({ default: ProfilePage })));
 const SavedPage = lazy(() => import('@/pages/SavedPage').then(({ SavedPage }) => ({ default: SavedPage })));
 const TermsPage = lazy(() => import('@/pages/TermsPage').then(({ TermsPage }) => ({ default: TermsPage })));
+const VerifyGymPage = lazy(() => import('@/pages/VerifyGymPage').then(({ VerifyGymPage }) => ({ default: VerifyGymPage })));
 
 function PageMetadata() {
   const { pathname } = useLocation();
@@ -31,6 +32,8 @@ function PageMetadata() {
             ? 'privacy'
             : pathname === '/terms'
               ? 'terms'
+              : pathname === '/verify-gym'
+                ? 'verification'
               : pathname.startsWith('/gyms/')
                 ? 'gym'
                 : 'home';
@@ -59,6 +62,7 @@ function App() {
             <Route path="/saved" element={<SavedPage />} />
             <Route path="/privacy" element={<PrivacyPage />} />
             <Route path="/terms" element={<TermsPage />} />
+            <Route path="/verify-gym" element={<VerifyGymPage />} />
             <Route path="/login" element={<LoginPage />} />
             <Route path="/gyms/:slug" element={<GymDetailPage />} />
             <Route path="/admin" element={<AdminRoute><AdminPage /></AdminRoute>} />

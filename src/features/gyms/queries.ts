@@ -1,5 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { repositories } from './repositories';
+import { getGymVerificationRequests, requestGymVerification } from './verification';
 
 export const gymQueryKeys = {
   all: ['gyms'] as const,
@@ -8,6 +9,10 @@ export const gymQueryKeys = {
 
 export const favoriteQueryKeys = {
   all: ['favorites'] as const,
+};
+
+export const verificationQueryKeys = {
+  all: ['gym-verification-requests'] as const,
 };
 
 export function useGymsQuery() {
@@ -61,6 +66,25 @@ export function useRemoveGymMutation() {
     mutationFn: (slug: string) => repositories.gyms.remove(slug),
     onSuccess: async () => {
       await queryClient.invalidateQueries({ queryKey: gymQueryKeys.all });
+    },
+  });
+}
+
+export function useGymVerificationRequestsQuery(enabled = true) {
+  return useQuery({
+    queryKey: verificationQueryKeys.all,
+    queryFn: getGymVerificationRequests,
+    enabled,
+  });
+}
+
+export function useRequestGymVerificationMutation() {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: (slug: string) => requestGymVerification(slug),
+    onSuccess: async () => {
+      await queryClient.invalidateQueries({ queryKey: verificationQueryKeys.all });
     },
   });
 }

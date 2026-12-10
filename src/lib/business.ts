@@ -10,6 +10,7 @@ export const business = {
   },
   legal: {
     name: 'SarajevoGym',
+    address: '',
     contactEmail: 'hello@sarajevogym.com',
     phone: '+387 33 123 456',
   },

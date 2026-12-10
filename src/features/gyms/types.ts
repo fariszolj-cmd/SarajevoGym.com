@@ -14,6 +14,7 @@ export type Gym = {
   phone: string;
   website: string;
   instagram: string;
+  contactEmail: string;
   coverPhoto: string | null;
   photos: string[];
   recommended: boolean;

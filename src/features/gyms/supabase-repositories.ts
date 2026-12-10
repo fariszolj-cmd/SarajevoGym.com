@@ -18,6 +18,7 @@ const gymRecordSchema = z.object({
   phone: z.string(),
   website: z.string(),
   instagram: z.string(),
+  contact_email: z.string().optional().default(''),
   cover_photo: z.string().nullable().optional().default(null),
   recommended: z.boolean(),
   description: z.unknown(),
@@ -70,6 +71,7 @@ export function mapSupabaseGym(value: unknown): Gym {
     phone: row.phone,
     website: row.website,
     instagram: row.instagram,
+    contactEmail: row.contact_email,
     coverPhoto: row.cover_photo ?? null,
     photos: (row.gym_photos ?? [])
       .sort((first, second) => first.sort_order - second.sort_order)
@@ -127,15 +129,24 @@ export const supabaseGymRepository: GymRepository = {
   },
 
   async upsert(gym) {
-    const { coverPhoto, ...gymData } = gym;
+    const { coverPhoto, contactEmail, ...gymData } = gym;
     const client = getSupabaseClient();
-    const { error } = await client.rpc('save_gym_with_cover_photo', {
+    const { error } = await client.rpc('save_gym_with_verification_contact', {
       p_gym: gymData,
       p_cover_photo: coverPhoto,
+      p_contact_email: contactEmail,
     });
 
     if (error?.code === 'PGRST202' || error?.code === '42883') {
+      if (contactEmail) {
+        throw new Error('Gym email storage is not enabled yet. Apply the gym verification migration first.');
+      }
       if (coverPhoto) {
+        const coverResult = await client.rpc('save_gym_with_cover_photo', { p_gym: gymData, p_cover_photo: coverPhoto });
+        if (coverResult.error?.code !== 'PGRST202' && coverResult.error?.code !== '42883') {
+          throwIfError(coverResult.error);
+          return;
+        }
         throw new Error('Main photo support is not enabled in the database yet. Apply the gym cover-photo migration before saving a main photo.');
       }
 
