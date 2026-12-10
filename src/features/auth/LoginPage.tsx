@@ -1,14 +1,31 @@
 import { useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '@/features/auth/useAuth';
 import { isSupabaseConfigured } from '@/lib/env';
 
 export function LoginPage() {
   const { isAuthenticated, signIn, signInWithGoogle, user } = useAuth();
+  const location = useLocation();
   const navigate = useNavigate();
   const { t } = useTranslation();
   const [isSigningIn, setIsSigningIn] = useState(false);
+  const [showBannedWarning, setShowBannedWarning] = useState(false);
+
+  useEffect(() => {
+    const callbackParams = new URLSearchParams(
+      [location.search.slice(1), location.hash.slice(1)].filter(Boolean).join('&'),
+    );
+    const callbackError = [
+      callbackParams.get('error'),
+      callbackParams.get('error_code'),
+      callbackParams.get('error_description'),
+    ].filter(Boolean).join(' ');
+
+    if (/banned|user_banned|ban_duration|suspend|disabled/i.test(callbackError)) {
+      setShowBannedWarning(true);
+    }
+  }, [location.hash, location.search]);
 
   useEffect(() => {
     if (isAuthenticated) {
@@ -93,6 +110,18 @@ export function LoginPage() {
           </>
         ) : null}
       </section>
+      {showBannedWarning ? (
+        <div className="fixed inset-0 z-[1200] flex items-center justify-center bg-black/60 p-4">
+          <div role="alertdialog" aria-modal="true" aria-labelledby="banned-warning-title" aria-describedby="banned-warning-message" className="w-full max-w-md border border-[var(--line)] bg-[var(--paper)] p-6 shadow-[0_20px_60px_rgba(0,0,0,0.3)]">
+            <p className="text-xs font-bold uppercase tracking-[0.16em] text-red-800">{t('login.bannedTitle')}</p>
+            <h2 id="banned-warning-title" className="mt-3 text-2xl font-semibold text-[var(--ink)]">{t('login.bannedHeading')}</h2>
+            <p id="banned-warning-message" className="mt-3 text-sm leading-6 text-[var(--muted)]">{t('login.bannedMessage')}</p>
+            <button type="button" autoFocus onClick={() => setShowBannedWarning(false)} className="mt-6 min-h-11 bg-[var(--ink)] px-5 py-3 text-sm font-semibold text-[var(--paper)] transition hover:bg-[var(--accent-deep)]">
+              {t('login.dismiss')}
+            </button>
+          </div>
+        </div>
+      ) : null}
     </div>
   );
 }

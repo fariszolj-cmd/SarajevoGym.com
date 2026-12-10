@@ -53,6 +53,10 @@
     "adminAction": "Nastavi kao administrator",
     "googleAction": "Nastavite putem Googlea",
     "googleLoading": "Povezivanje s Googleom…",
+    "bannedTitle": "Pristup odbijen",
+    "bannedHeading": "Nalog je blokiran",
+    "bannedMessage": "Ovaj nalog se ne može prijaviti na SarajevoGym. Ako mislite da je došlo do greške, kontaktirajte administratora.",
+    "dismiss": "U redu",
     "googleSetup": "URL Supabase projekta je podešen, ali za Google prijavu još su potrebni anon/public ključ projekta i Google Auth podaci. Slijedite upute u docs/DATABASE.md da završite podešavanje."
   },
   "home": {

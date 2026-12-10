@@ -31,6 +31,7 @@
 - Keyboard, focus, form, contrast, and live-status improvements have been applied across the main flows. A 320px browser check confirmed no horizontal overflow.
 - If a visitor denies or cannot provide location, gym discovery continues to show all matching listings; distance sorting is disabled, the sort falls back to recommendations, distance labels are hidden, and an accessible localized status explains the limitation. Browser checks verified this with mocked listings and verified distance sorting/labels still work when location is available.
 - Google OAuth sign-in is wired through Supabase Auth, with profile-backed roles, safe user-role defaults for new accounts, and bilingual setup/error messaging. The owner has confirmed successful Google sign-in and admin access.
+- Login now detects Supabase ban-related OAuth callback errors and shows a localized blocking warning; rejected accounts remain unauthenticated.
 - The current lint, all 7 tests, and TypeScript/Vite production build checks pass.
 - Secondary pages are lazy-loaded by route so the admin page code is not part of the visitor route bundle. A translated route-loading status is provided, and programmatic route focus has a visible outline.
 - GitHub Pages deployment workflow is added for the public `SarajevoGym.com` repository, including project-site routing, React Router fallback, and build-time Supabase variables; repository settings and variables still need configuring.

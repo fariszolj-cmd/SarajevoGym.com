@@ -53,6 +53,10 @@
     "adminAction": "Continue as admin",
     "googleAction": "Continue with Google",
     "googleLoading": "Connecting to Google…",
+    "bannedTitle": "Access denied",
+    "bannedHeading": "This account is blocked",
+    "bannedMessage": "This account cannot sign in to SarajevoGym. If you think this is a mistake, contact the administrator.",
+    "dismiss": "OK",
     "googleSetup": "The Supabase project URL is set, but Google sign-in still needs the project's anon/public key and Google Auth provider credentials. Follow docs/DATABASE.md to finish setup."
   },
   "home": {
