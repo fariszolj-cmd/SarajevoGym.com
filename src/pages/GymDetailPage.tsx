@@ -7,7 +7,7 @@ import {
   useGymQuery,
   useToggleFavoriteMutation,
 } from '@/features/gyms/queries';
-import { formatPrice } from '@/features/gyms/utils';
+import { formatPrice, getDirectionsUrl, getOpenStreetMapUrl } from '@/features/gyms/utils';
 
 export function GymDetailPage() {
   const { slug } = useParams();
@@ -127,7 +127,8 @@ export function GymDetailPage() {
           </div>
 
           <div className="border border-stone-300 bg-white p-6">
-            <h2 className="mb-4 text-2xl font-semibold text-stone-900">{t('gym.plans')}</h2>
+            <h2 className="text-2xl font-semibold text-stone-900">{t('gym.plans')}</h2>
+            <p className="mb-4 mt-2 text-xs text-stone-600">{t('gym.priceVerified', { date: new Date(gym.lastVerified).toLocaleDateString('en-GB') })}</p>
             <div className="grid gap-3">
               {gym.prices.map((price) => (
                 <div key={`${gym.slug}-${price.plan}`} className="flex items-center justify-between border border-stone-200 p-3">
@@ -171,11 +172,15 @@ export function GymDetailPage() {
           <div className="border border-stone-300 bg-white p-6">
             <h2 className="mb-4 text-xl font-semibold text-stone-900">Contact</h2>
             <ul className="space-y-3 text-sm text-stone-700">
-              <li>{t('gym.phone')}: {gym.phone}</li>
-              <li>{t('gym.website')}: <a href={gym.website} className="text-[#7c4a05] underline">{gym.website}</a></li>
+              {gym.phone ? <li>{t('gym.phone')}: <a href={`tel:${gym.phone.replace(/[^\d+]/g, '')}`} className="text-[#7c4a05] underline underline-offset-4">{gym.phone}</a></li> : null}
+              {gym.website ? <li>{t('gym.website')}: <a href={gym.website} target="_blank" rel="noreferrer" className="text-[#7c4a05] underline underline-offset-4">{gym.website}</a></li> : null}
               <li>{t('gym.instagram')}: {gym.instagram}</li>
               <li>{t('gym.verified')}: {new Date(gym.lastVerified).toLocaleDateString('en-GB')}</li>
             </ul>
+            <div className="mt-5 flex flex-wrap gap-2">
+              <a href={getDirectionsUrl(gym)} className="inline-flex min-h-11 items-center border border-stone-300 px-3 text-sm font-medium text-stone-900 underline underline-offset-4 hover:border-[#7c4a05]">{t('gym.directions')}</a>
+              <a href={getOpenStreetMapUrl(gym)} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center bg-stone-900 px-3 text-sm font-medium text-white hover:bg-[#7c4a05]">{t('gym.openMap')}</a>
+            </div>
           </div>
 
           <div className="border border-stone-300 bg-white p-6">

@@ -5,6 +5,18 @@ export type Coordinates = {
   longitude: number;
 };
 
+export function getOpenStreetMapUrl(destination: Coordinates): string {
+  return `https://www.openstreetmap.org/?mlat=${destination.latitude}&mlon=${destination.longitude}#map=16/${destination.latitude}/${destination.longitude}`;
+}
+
+export function getDirectionsUrl(destination: Coordinates, origin?: Coordinates): string {
+  if (!origin) {
+    return `geo:${destination.latitude},${destination.longitude}?q=${destination.latitude},${destination.longitude}`;
+  }
+
+  return `https://www.openstreetmap.org/directions?engine=fossgis_osrm_car&route=${origin.latitude},${origin.longitude};${destination.latitude},${destination.longitude}`;
+}
+
 export function calculateDistanceKm(from: Coordinates, to: Coordinates): number {
   const earthRadiusKm = 6371;
   const dLat = ((to.latitude - from.latitude) * Math.PI) / 180;
