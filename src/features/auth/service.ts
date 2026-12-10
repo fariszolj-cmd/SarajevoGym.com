@@ -4,6 +4,7 @@ import { getSupabaseClient } from '@/lib/supabase';
 import { isSupabaseConfigured } from '@/lib/env';
 
 const STORAGE_KEY = 'sarajevogym-auth-user';
+export const AGE_CONFIRMATION_SESSION_KEY = 'sarajevogym-age-confirmed';
 
 export const demoUsers: Record<UserRole, AppUser> = {
   user: {
@@ -72,6 +73,7 @@ export async function signInWithGoogle(): Promise<void> {
     provider: 'google',
     options: {
       redirectTo: `${window.location.origin}${import.meta.env.BASE_URL}login`,
+      queryParams: { prompt: 'select_account' },
     },
   });
 
@@ -83,7 +85,7 @@ export async function signInWithGoogle(): Promise<void> {
 export async function getAuthenticatedUser(authUser: User): Promise<AppUser> {
   const { data: profile, error } = await getSupabaseClient()
     .from('profiles')
-    .select('display_name, role')
+    .select('display_name, role, created_at, age_confirmed_at')
     .eq('id', authUser.id)
     .single();
 
@@ -95,11 +97,26 @@ export async function getAuthenticatedUser(authUser: User): Promise<AppUser> {
     throw new Error('Your account has an unsupported role. Contact the site administrator.');
   }
 
+  if (profile.age_confirmed_at) {
+    window.sessionStorage.removeItem(AGE_CONFIRMATION_SESSION_KEY);
+  } else {
+    if (window.sessionStorage.getItem(AGE_CONFIRMATION_SESSION_KEY) !== 'confirmed') {
+      throw new Error('Confirm your birth year before signing in.');
+    }
+
+    const { error: confirmationError } = await getSupabaseClient().rpc('confirm_account_age');
+    if (confirmationError) {
+      throw new Error(`Could not save your age confirmation: ${confirmationError.message}`);
+    }
+    window.sessionStorage.removeItem(AGE_CONFIRMATION_SESSION_KEY);
+  }
+
   return {
     id: authUser.id,
     email: authUser.email ?? '',
     name: profile.display_name || authUser.user_metadata.name || authUser.email || 'SarajevoGym member',
     role: profile.role,
+    createdAt: profile.created_at,
     isAuthenticated: true,
   };
 }

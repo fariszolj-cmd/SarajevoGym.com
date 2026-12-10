@@ -19,9 +19,10 @@ The app's gym and favorite repositories use Supabase when both environment value
 5. Run `20261208000000_remove_editor_notes.sql` to remove editor notes and update the atomic gym save function.
 6. Run `20261208010000_gym_photo_storage.sql` to configure the public-read photo bucket with admin-only writes.
 7. Run `20261208020000_gym_cover_photo.sql` to add the separate main-photo column and atomic save RPC.
-8. Confirm the schema, save functions, and `gym-photos` bucket are present. New Google accounts receive the `user` role from the profile trigger.
-9. The project URL and publishable/anon key belong in the ignored `.env.local` file as `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY`. Use the project root URL (`https://<project-ref>.supabase.co`), not the REST endpoint path ending in `/rest/v1`.
-10. Restart the Vite development server after changing environment variables.
+8. Run `20261210000000_age_confirmation.sql` to enable server-side storage of age-confirmation timestamps.
+9. Confirm the schema, save functions, and `gym-photos` bucket are present. New Google accounts receive the `user` role from the profile trigger.
+10. The project URL and publishable/anon key belong in the ignored `.env.local` file as `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY`. Use the project root URL (`https://<project-ref>.supabase.co`), not the REST endpoint path ending in `/rest/v1`.
+11. Restart the Vite development server after changing environment variables.
 
 The anon/public key is expected in a browser app. Never put a Supabase service-role key in a `VITE_` variable or ship it to the browser. RLS is the security boundary for browser requests.
 

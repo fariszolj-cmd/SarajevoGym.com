@@ -10,6 +10,7 @@ const AdminPage = lazy(() => import('@/pages/AdminPage').then(({ AdminPage }) =>
 const GymDetailPage = lazy(() => import('@/pages/GymDetailPage').then(({ GymDetailPage }) => ({ default: GymDetailPage })));
 const LoginPage = lazy(() => import('@/features/auth/LoginPage').then(({ LoginPage }) => ({ default: LoginPage })));
 const PrivacyPage = lazy(() => import('@/pages/PrivacyPage').then(({ PrivacyPage }) => ({ default: PrivacyPage })));
+const ProfilePage = lazy(() => import('@/pages/ProfilePage').then(({ ProfilePage }) => ({ default: ProfilePage })));
 const SavedPage = lazy(() => import('@/pages/SavedPage').then(({ SavedPage }) => ({ default: SavedPage })));
 const TermsPage = lazy(() => import('@/pages/TermsPage').then(({ TermsPage }) => ({ default: TermsPage })));
 
@@ -18,8 +19,10 @@ function PageMetadata() {
   const { t } = useTranslation();
 
   useEffect(() => {
-    const page = pathname === '/saved'
-      ? 'saved'
+    const page = pathname === '/profile'
+      ? 'profile'
+      : pathname === '/saved'
+        ? 'saved'
       : pathname === '/admin'
         ? 'admin'
         : pathname === '/login'
@@ -52,6 +55,7 @@ function App() {
         <Suspense fallback={<p role="status" aria-busy="true" className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">{t('app.loadingPage')}</p>}>
           <Routes>
             <Route path="/" element={<HomePage />} />
+            <Route path="/profile" element={<ProfilePage />} />
             <Route path="/saved" element={<SavedPage />} />
             <Route path="/privacy" element={<PrivacyPage />} />
             <Route path="/terms" element={<TermsPage />} />

@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { Link, NavLink, useLocation } from 'react-router-dom';
+import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useFavoriteSlugsQuery } from '@/features/gyms/queries';
 import { useAuth } from '@/features/auth/useAuth';
@@ -8,10 +8,16 @@ import { business } from '@/lib/business';
 export function Layout({ children }: { children: React.ReactNode }) {
   const { t, i18n } = useTranslation();
   const { pathname } = useLocation();
+  const navigate = useNavigate();
   const mainRef = useRef<HTMLElement>(null);
   const { authError, user, isAuthenticated, isAdmin, signOut } = useAuth();
   const { data: favoriteSlugs } = useFavoriteSlugsQuery();
   const savedCount = favoriteSlugs?.length;
+
+  const handleSwitchAccount = async () => {
+    await signOut();
+    navigate('/login', { replace: true });
+  };
 
   useEffect(() => {
     mainRef.current?.focus();
@@ -42,6 +48,8 @@ export function Layout({ children }: { children: React.ReactNode }) {
             {isAuthenticated ? (
               <>
                 <span className="hidden px-2 text-[var(--muted-light)] sm:inline">{user?.name}</span>
+                <NavLink to="/profile" className={({ isActive }) => `nav-link ${isActive ? 'nav-link-active' : ''}`}>{t('nav.profile')}</NavLink>
+                <button type="button" onClick={() => void handleSwitchAccount()} className="nav-action">{t('nav.switchAccount')}</button>
                 <button type="button" onClick={signOut} className="nav-action">{t('nav.signOut')}</button>
               </>
             ) : (
