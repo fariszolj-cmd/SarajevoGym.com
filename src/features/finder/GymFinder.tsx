@@ -84,7 +84,7 @@ export function GymFinder({ gyms, userLocation, onBrowseAll }: GymFinderProps) {
             <p className="mt-2 text-[var(--muted)]">{t('finder.introText', { count: questions.length })}</p>
           </div>
           <div className="flex shrink-0 flex-col gap-2 sm:items-end">
-            <button type="button" onClick={() => setStage(0)} className="min-h-12 bg-[var(--accent)] px-6 text-base font-semibold text-[var(--ink)] hover:bg-[var(--accent-deep)] hover:text-[var(--paper)] focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-[var(--ink)]">
+            <button type="button" onClick={() => setStage(0)} className="min-h-12 bg-[var(--accent-deep)] px-6 text-base font-semibold text-[var(--paper)] hover:bg-[var(--ink)] focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-[var(--ink)]">
               {t('finder.start')}
             </button>
             <button type="button" onClick={onBrowseAll} className="min-h-11 px-2 text-sm text-[var(--muted)] underline underline-offset-4">
@@ -132,7 +132,7 @@ export function GymFinder({ gyms, userLocation, onBrowseAll }: GymFinderProps) {
               })}
             </div>
             {'multiple' in question ? (
-              <button type="button" onClick={() => goNext(stage)} className="mt-6 min-h-12 w-full bg-[var(--accent)] px-6 text-base font-semibold text-[var(--ink)] hover:bg-[var(--accent-deep)] hover:text-[var(--paper)] sm:w-auto">
+              <button type="button" onClick={() => goNext(stage)} className="mt-6 min-h-12 w-full bg-[var(--accent-deep)] px-6 text-base font-semibold text-[var(--paper)] hover:bg-[var(--ink)] sm:w-auto">
                 {(answers.extras ?? []).length > 0 ? t('finder.showMatches') : t('finder.noExtras')}
               </button>
             ) : null}
