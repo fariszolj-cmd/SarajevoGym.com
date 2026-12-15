@@ -208,7 +208,12 @@
     "osmImportAction": "Import gyms",
     "osmImporting": "Importing…",
     "osmImportDone": "OpenStreetMap listed {{found}} gyms. {{added}} new drafts were added.",
-    "osmImportFailed": "Could not import gyms from OpenStreetMap."
+    "osmImportFailed": "Could not import gyms from OpenStreetMap.",
+    "geocodeAction": "Find location from address",
+    "geocodeSearching": "Searching OpenStreetMap…",
+    "geocodeFound": "Location set: {{label}}. Check the pin before saving.",
+    "geocodeNotFound": "No match in Sarajevo. Try the street and number only, or enter coordinates.",
+    "geocodeNeedAddress": "Enter an address first."
   },
   "privacy": {
     "eyebrow": "SarajevoGym · Privacy",

@@ -208,7 +208,12 @@
     "osmImportAction": "Uvezi teretane",
     "osmImporting": "Uvoz…",
     "osmImportDone": "OpenStreetMap ima {{found}} teretana. Dodano je {{added}} novih nacrta.",
-    "osmImportFailed": "Uvoz teretana s OpenStreetMapa nije uspio."
+    "osmImportFailed": "Uvoz teretana s OpenStreetMapa nije uspio.",
+    "geocodeAction": "Pronađi lokaciju po adresi",
+    "geocodeSearching": "Pretraga OpenStreetMapa…",
+    "geocodeFound": "Lokacija postavljena: {{label}}. Provjerite pin prije spremanja.",
+    "geocodeNotFound": "Nema rezultata u Sarajevu. Pokušajte samo ulicu i broj ili unesite koordinate.",
+    "geocodeNeedAddress": "Prvo unesite adresu."
   },
   "privacy": {
     "eyebrow": "SarajevoGym · Privatnost",

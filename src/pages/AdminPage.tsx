@@ -43,6 +43,7 @@ export function AdminPage() {
   const [pendingCoverPhoto, setPendingCoverPhoto] = useState<{ file: File; previewUrl: string } | null>(null);
   const [pendingPhotos, setPendingPhotos] = useState<Array<{ file: File; previewUrl: string }>>([]);
   const [photoUploadPending, setPhotoUploadPending] = useState(false);
+  const [geocodeState, setGeocodeState] = useState<{ pending: boolean; message: string }>({ pending: false, message: '' });
   const gymListHeadingRef = useRef<HTMLHeadingElement>(null);
   const errorSummaryRef = useRef<HTMLParagraphElement>(null);
   const pendingPhotoUrlsRef = useRef(new Set<string>());
@@ -302,6 +303,27 @@ export function AdminPage() {
     }
   };
 
+  const handleFindLocation = async () => {
+    if (form.address.trim().length < 4) {
+      setGeocodeState({ pending: false, message: t('admin.geocodeNeedAddress') });
+      return;
+    }
+    setGeocodeState({ pending: true, message: t('admin.geocodeSearching') });
+    try {
+      // Loaded on demand so geocoding code stays out of the visitor bundle.
+      const { geocodeAddress } = await import('@/features/gyms/geocode');
+      const result = await geocodeAddress(form.address);
+      if (!result) {
+        setGeocodeState({ pending: false, message: t('admin.geocodeNotFound') });
+        return;
+      }
+      setForm((current) => ({ ...current, latitude: result.latitude, longitude: result.longitude }));
+      setGeocodeState({ pending: false, message: t('admin.geocodeFound', { label: result.label }) });
+    } catch (geocodeError) {
+      setGeocodeState({ pending: false, message: geocodeError instanceof Error ? geocodeError.message : t('admin.geocodeNotFound') });
+    }
+  };
+
   const handleImportOsm = async () => {
     setError(null);
     setSuccess(null);
@@ -403,6 +425,12 @@ export function AdminPage() {
             <span>Address</span>
             <input required={isPublishing} value={form.address} onChange={(event) => updateField('address', event.target.value)} className="border border-[var(--line)] bg-[var(--panel)] px-3 py-2 text-[var(--ink)]" />
           </label>
+          <div className="-mt-3 flex flex-wrap items-center gap-3">
+            <button type="button" onClick={() => void handleFindLocation()} disabled={geocodeState.pending} className="min-h-11 border-2 border-[var(--ink)] px-3 text-xs font-semibold uppercase tracking-[0.12em] text-[var(--ink)] disabled:cursor-wait disabled:opacity-60">
+              {t('admin.geocodeAction')}
+            </button>
+            <p role="status" aria-live="polite" className="min-w-0 flex-1 text-xs text-[var(--muted)]">{geocodeState.message}</p>
+          </div>
 
           <div className="grid gap-4 md:grid-cols-2">
             <label className="flex flex-col gap-2 text-sm text-[var(--muted)]">

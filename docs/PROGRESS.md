@@ -40,6 +40,7 @@
 - GitHub Pages deployment workflow is added for the public `SarajevoGym.com` repository, including project-site routing, React Router fallback, and build-time Supabase variables; repository settings and variables still need configuring.
 - Gyms can be saved as hidden drafts. Drafts need only a name and location; publishing still requires address, phone, descriptions, a price and a verification date. Visitor pages show only published gyms, the admin list shows drafts first with a badge, and draft detail pages show an admin-only notice. Apply `20261215000000_gym_draft_status.sql` to enable draft saves in Supabase; until then only published manual gyms can be saved.
 - Admin can import Sarajevo gyms from OpenStreetMap (Overpass API, with a mirror fallback) as hidden drafts. Re-imports skip gyms with the same OSM id or an existing gym with the same name. Imported gyms show the required © OpenStreetMap contributors attribution on their detail page. A dry run against live data on 2026-12-15 produced 7 valid drafts (OSM coverage of Sarajevo gyms is thin; most have no address, phone or prices).
+- Admin quick add: a "Find location from address" button fills latitude/longitude via Nominatim (bounded to Sarajevo, cached, at most 1 request per second, lazy-loaded). Combined with drafts, a gym can be saved with just a name and address and completed later.
 
 ## Next step
 - Apply `20261215000000_gym_draft_status.sql` to the hosted Supabase project.
