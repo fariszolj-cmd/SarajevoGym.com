@@ -38,8 +38,10 @@
 - The current lint, all 7 tests, and TypeScript/Vite production build checks pass.
 - Secondary pages are lazy-loaded by route so the admin page code is not part of the visitor route bundle. A translated route-loading status is provided, and programmatic route focus has a visible outline.
 - GitHub Pages deployment workflow is added for the public `SarajevoGym.com` repository, including project-site routing, React Router fallback, and build-time Supabase variables; repository settings and variables still need configuring.
+- Gyms can be saved as hidden drafts. Drafts need only a name and location; publishing still requires address, phone, descriptions, a price and a verification date. Visitor pages show only published gyms, the admin list shows drafts first with a badge, and draft detail pages show an admin-only notice. Apply `20261215000000_gym_draft_status.sql` to enable draft saves in Supabase; until then only published manual gyms can be saved.
 
 ## Next step
+- Apply `20261215000000_gym_draft_status.sql` to the hosted Supabase project.
 - Add `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` as GitHub Actions repository variables; set GitHub Pages source to GitHub Actions; add the Pages `/login` URL to Supabase Auth's allowed redirects. Push the deployment configuration and verify the published site.
 - Connect this checkout to Supabase by creating `.env.local` with the project URL and anon/public key, then verify Google sign-in and admin gym CRUD with the real admin account. Use and remove a clearly labeled temporary test gym rather than adding unverified listings.
 - Apply `20261104030000_database_only_admin_roles.sql` to the hosted project so role assignment remains owner-only in the database.
@@ -49,6 +51,7 @@
 - Continue final form, error-state, and mobile interaction checks without introducing paid services or external gym-image dependencies.
 
 ## Decisions
+- Draft gyms use the existing `gyms.status` column and RLS policy (visitors read only `published`). The `source` column records provenance: `manual` or `osm:<type>/<id>`.
 - Stack selected: Vite + React + TypeScript + React Router + TanStack Query + Tailwind + Leaflet + Zod + i18next.
 - Primary app direction: full long-term gym finder experience with a clean feature-based architecture.
 - Default locale assumptions: Bosnian / English and BAM currency for Sarajevo-focused UX.

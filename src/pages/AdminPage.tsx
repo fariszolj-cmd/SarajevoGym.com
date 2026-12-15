@@ -4,7 +4,7 @@ import { amenities, bestForOptions, defaultGymValues } from '@/features/gyms/dat
 import { deleteGymPhotos, MAX_GYM_PHOTOS, uploadGymPhotos } from '@/features/gyms/photo-storage';
 import {
   useGymVerificationRequestsQuery,
-  useGymsQuery,
+  useAllGymsQuery,
   useRequestGymVerificationMutation,
   useRemoveGymMutation,
   useSaveGymMutation,
@@ -68,12 +68,14 @@ export function AdminPage() {
   const gymListHeadingRef = useRef<HTMLHeadingElement>(null);
   const errorSummaryRef = useRef<HTMLParagraphElement>(null);
   const pendingPhotoUrlsRef = useRef(new Set<string>());
-  const gymsQuery = useGymsQuery();
+  const gymsQuery = useAllGymsQuery();
   const verificationRequestsQuery = useGymVerificationRequestsQuery(isSupabaseConfigured);
   const requestGymVerificationMutation = useRequestGymVerificationMutation();
   const saveGymMutation = useSaveGymMutation();
   const removeGymMutation = useRemoveGymMutation();
   const currentGyms = gymsQuery.data ?? [];
+  const sortedGyms = [...currentGyms].sort((left, right) => Number(left.status === 'published') - Number(right.status === 'published'));
+  const isPublishing = form.status === 'published';
   const verificationRequests = verificationRequestsQuery.data ?? [];
 
   useEffect(() => {
@@ -165,7 +167,7 @@ export function AdminPage() {
       prosEnText: gym.pros.en.join(', '),
       consBsText: gym.cons.bs.join(', '),
       consEnText: gym.cons.en.join(', '),
-      priceAmount: String(gym.prices[0]?.amount ?? 0),
+      priceAmount: gym.prices[0] ? String(gym.prices[0].amount) : '',
       priceLabel: gym.prices[0]?.friendlyLabel ?? 'Mjesečno',
     });
   };
@@ -192,7 +194,8 @@ export function AdminPage() {
       instagram: form.instagram,
       bestFor: form.bestFor,
       amenities: form.amenities,
-      prices: [
+      // An empty price field means "unknown" (allowed for drafts), never a fake 0 KM price.
+      prices: form.priceAmount.trim() === '' ? [] : [
         {
           plan: 'month',
           amount: Number(form.priceAmount) || 0,
@@ -341,10 +344,14 @@ export function AdminPage() {
           ) : null}
           {gymsQuery.isPending ? <p role="status" className="mb-4 text-sm text-[var(--muted)]">Loading gyms…</p> : null}
           <div className="space-y-3">
-            {currentGyms.map((gym) => (
+            {sortedGyms.map((gym) => (
               <div key={gym.slug} className="flex items-center justify-between gap-3 border border-[var(--line)] bg-[var(--panel)] p-3">
                 <div className="min-w-0">
-                  <span className="block text-sm font-medium text-[var(--ink)]">{gym.name}</span>
+                  <span className="block text-sm font-medium text-[var(--ink)]">
+                    {gym.status === 'draft' ? <span className="mr-2 bg-[var(--accent-soft)] px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-[var(--accent-deep)]">{t('admin.draftBadge')}</span> : null}
+                    {gym.name}
+                  </span>
+                  {gym.source.startsWith('osm:') ? <span className="mt-1 block text-xs text-[var(--muted)]">{t('admin.fromOpenStreetMap')}</span> : null}
                   {gym.contactEmail ? <span className="mt-1 block break-all text-xs text-[var(--muted)]">{gym.contactEmail}</span> : null}
                   {isSupabaseConfigured ? (
                     <>
@@ -396,7 +403,7 @@ export function AdminPage() {
 
           <label className="flex flex-col gap-2 text-sm text-[var(--muted)]">
             <span>Address</span>
-            <input required value={form.address} onChange={(event) => updateField('address', event.target.value)} className="border border-[var(--line)] bg-[var(--panel)] px-3 py-2 text-[var(--ink)]" />
+            <input required={isPublishing} value={form.address} onChange={(event) => updateField('address', event.target.value)} className="border border-[var(--line)] bg-[var(--panel)] px-3 py-2 text-[var(--ink)]" />
           </label>
 
           <div className="grid gap-4 md:grid-cols-2">
@@ -418,7 +425,7 @@ export function AdminPage() {
           <div className="grid gap-4 md:grid-cols-2">
             <label className="flex flex-col gap-2 text-sm text-[var(--muted)]">
               <span>Phone</span>
-              <input required value={form.phone} onChange={(event) => updateField('phone', event.target.value)} className="border border-[var(--line)] bg-[var(--panel)] px-3 py-2 text-[var(--ink)]" />
+              <input required={isPublishing} value={form.phone} onChange={(event) => updateField('phone', event.target.value)} className="border border-[var(--line)] bg-[var(--panel)] px-3 py-2 text-[var(--ink)]" />
             </label>
             <label className="flex flex-col gap-2 text-sm text-[var(--muted)]">
               <span>Instagram</span>
@@ -436,6 +443,14 @@ export function AdminPage() {
               <input type="date" value={form.lastVerified} onChange={(event) => updateField('lastVerified', event.target.value)} className="border border-[var(--line)] bg-[var(--panel)] px-3 py-2 text-[var(--ink)]" />
             </label>
           </div>
+
+          <label className="flex min-h-11 items-start gap-3 border border-[var(--line)] bg-[var(--panel)] p-3 text-sm text-[var(--muted)]">
+            <input type="checkbox" checked={isPublishing} onChange={(event) => updateField('status', event.target.checked ? 'published' : 'draft')} className="mt-0.5 h-4 w-4 accent-[var(--accent)]" />
+            <span>
+              <span className="block font-semibold text-[var(--ink)]">{t('admin.publishLabel')}</span>
+              <span className="block">{t('admin.publishHelp')}</span>
+            </span>
+          </label>
 
           <label className="flex items-center gap-3 text-sm text-[var(--muted)]">
             <input type="checkbox" checked={form.recommended} onChange={(event) => updateField('recommended', event.target.checked)} className="h-4 w-4 accent-[var(--accent)]" />

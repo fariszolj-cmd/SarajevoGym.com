@@ -5,8 +5,13 @@ export type GymPrice = {
   friendlyLabel: string;
 };
 
+export type GymStatus = 'draft' | 'published';
+
 export type Gym = {
   slug: string;
+  status: GymStatus;
+  /** 'manual' for admin-entered gyms, 'osm:<type>/<id>' for OpenStreetMap imports. */
+  source: string;
   name: string;
   address: string;
   latitude: number;

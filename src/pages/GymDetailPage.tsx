@@ -57,6 +57,9 @@ export function GymDetailPage() {
   return (
     <div className="detail-page page-shell mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
       <p className="sr-only" role="status" aria-live="polite" aria-atomic="true">{announcement}</p>
+      {gym.status === 'draft' ? (
+        <p className="mb-6 border-l-4 border-[var(--accent)] bg-[var(--accent-soft)] p-4 text-sm text-[var(--ink)]">{t('gym.draftNotice')}</p>
+      ) : null}
       <div className="hero-panel mb-8 overflow-hidden rounded-[28px]">
         <div className="relative flex h-72 items-center justify-center bg-[linear-gradient(135deg,#f5eee5,#f0e5dc)] text-4xl font-semibold text-stone-700">
           {gym.coverPhoto ? (
@@ -175,7 +178,7 @@ export function GymDetailPage() {
               {gym.phone ? <li>{t('gym.phone')}: <a href={`tel:${gym.phone.replace(/[^\d+]/g, '')}`} className="text-[#7c4a05] underline underline-offset-4">{gym.phone}</a></li> : null}
               {gym.website ? <li>{t('gym.website')}: <a href={gym.website} target="_blank" rel="noreferrer" className="text-[#7c4a05] underline underline-offset-4">{gym.website}</a></li> : null}
               <li>{t('gym.instagram')}: {gym.instagram}</li>
-              <li>{t('gym.verified')}: {new Date(gym.lastVerified).toLocaleDateString('en-GB')}</li>
+              {gym.lastVerified ? <li>{t('gym.verified')}: {new Date(gym.lastVerified).toLocaleDateString('en-GB')}</li> : null}
             </ul>
             <div className="mt-5 flex flex-wrap gap-2">
               <a href={getDirectionsUrl(gym)} className="inline-flex min-h-11 items-center border border-stone-300 px-3 text-sm font-medium text-stone-900 underline underline-offset-4 hover:border-[#7c4a05]">{t('gym.directions')}</a>
@@ -196,6 +199,11 @@ export function GymDetailPage() {
           </div>
         </aside>
       </div>
+      {gym.source.startsWith('osm:') ? (
+        <p className="mt-8 text-xs text-[var(--muted)]">
+          <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer" className="underline underline-offset-4">{t('gym.osmAttribution')}</a>
+        </p>
+      ) : null}
     </div>
   );
 }

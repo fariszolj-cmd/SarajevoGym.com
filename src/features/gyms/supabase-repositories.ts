@@ -11,6 +11,9 @@ const localizedTextSchema = z.union([
 
 const gymRecordSchema = z.object({
   slug: z.string(),
+  // 'archived' rows are treated as drafts: neither is visible to visitors.
+  status: z.enum(['draft', 'published', 'archived']).optional().default('published'),
+  source: z.string().optional().default('manual'),
   name: z.string(),
   address: z.string(),
   latitude: z.coerce.number(),
@@ -64,6 +67,8 @@ export function mapSupabaseGym(value: unknown): Gym {
   const row = gymRecordSchema.parse(value);
   return {
     slug: row.slug,
+    status: row.status === 'published' ? 'published' : 'draft',
+    source: row.source,
     name: row.name,
     address: row.address,
     latitude: row.latitude,
@@ -129,8 +134,23 @@ export const supabaseGymRepository: GymRepository = {
   },
 
   async upsert(gym) {
-    const { coverPhoto, contactEmail, ...gymData } = gym;
+    const { coverPhoto, contactEmail, status, source, ...gymData } = gym;
     const client = getSupabaseClient();
+    const statusResult = await client.rpc('save_gym_with_status', {
+      p_gym: gymData,
+      p_cover_photo: coverPhoto,
+      p_contact_email: contactEmail,
+      p_status: status,
+      p_source: source,
+    });
+    if (statusResult.error?.code !== 'PGRST202' && statusResult.error?.code !== '42883') {
+      throwIfError(statusResult.error);
+      return;
+    }
+    if (status !== 'published' || source !== 'manual') {
+      throw new Error('Draft and imported gyms are not enabled in the database yet. Apply the gym draft-status migration first.');
+    }
+
     const { error } = await client.rpc('save_gym_with_verification_contact', {
       p_gym: gymData,
       p_cover_photo: coverPhoto,

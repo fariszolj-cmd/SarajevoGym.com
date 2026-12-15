@@ -1,5 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { repositories } from './repositories';
+import type { Gym } from './types';
 import { getGymVerificationRequests, requestGymVerification } from './verification';
 
 export const gymQueryKeys = {
@@ -15,7 +16,19 @@ export const verificationQueryKeys = {
   all: ['gym-verification-requests'] as const,
 };
 
+const selectPublished = (gyms: Gym[]) => gyms.filter((gym) => gym.status === 'published');
+
+/** Gyms visitors may see. Admins also receive drafts from the database, so filter here too. */
 export function useGymsQuery() {
+  return useQuery({
+    queryKey: gymQueryKeys.all,
+    queryFn: () => repositories.gyms.getAll(),
+    select: selectPublished,
+  });
+}
+
+/** Every gym the current account can read, drafts included (admin workspace). */
+export function useAllGymsQuery() {
   return useQuery({
     queryKey: gymQueryKeys.all,
     queryFn: () => repositories.gyms.getAll(),
