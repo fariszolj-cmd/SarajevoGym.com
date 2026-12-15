@@ -40,7 +40,9 @@
     "privacyTitle": "Privacy | SarajevoGym",
     "privacyDescription": "Learn how SarajevoGym handles data and protects privacy.",
     "termsTitle": "Terms of use | SarajevoGym",
-    "termsDescription": "Information about using the SarajevoGym application."
+    "termsDescription": "Information about using the SarajevoGym application.",
+    "verificationTitle": "Verify gym details | SarajevoGym",
+    "verificationDescription": "Confirm or correct how your gym is listed on SarajevoGym."
   },
   "demo": {
     "noticeTitle": "Local prototype",
@@ -213,7 +215,20 @@
     "geocodeSearching": "Searching OpenStreetMap…",
     "geocodeFound": "Location set: {{label}}. Check the pin before saving.",
     "geocodeNotFound": "No match in Sarajevo. Try the street and number only, or enter coordinates.",
-    "geocodeNeedAddress": "Enter an address first."
+    "geocodeNeedAddress": "Enter an address first.",
+    "gymContactEmail": "Gym contact email (for verification requests)",
+    "requestVerification": "Ask the gym to verify its details",
+    "verificationEmailRequired": "Add the gym's contact email and save before requesting verification.",
+    "businessAddressRequired": "Add your business address in src/lib/business.ts first. Every email must include it.",
+    "confirmVerificationRequest": "Send {{name}} a verification email at {{email}}?",
+    "verificationRequested": "Verification email sent to {{email}}.",
+    "verificationRequestFailed": "Could not send the verification email.",
+    "verificationStatus": {
+      "pending": "Waiting for reply",
+      "validated": "Confirmed by gym",
+      "changes_requested": "Gym requested changes",
+      "unsubscribed": "Gym unsubscribed"
+    }
   },
   "privacy": {
     "eyebrow": "SarajevoGym · Privacy",
@@ -305,5 +320,22 @@
     "viewGym": "View gym",
     "restart": "Start over",
     "browseAll": "Browse all gyms"
+  },
+  "verification": {
+    "eyebrow": "Gym verification",
+    "title": "Are these details correct?",
+    "loading": "Loading the gym details…",
+    "reviewPrompt": "Please check how your gym appears on SarajevoGym. Confirm if everything is correct, or tell us what to change.",
+    "changesLabel": "What should we change?",
+    "sendChanges": "Send changes",
+    "validate": "Everything is correct",
+    "addChanges": "Something needs changing",
+    "sending": "Sending…",
+    "validated": "Thank you! Your gym details are confirmed.",
+    "changesSent": "Thank you! We received your changes and will update the listing.",
+    "unsubscribed": "You will not receive more verification emails for this gym.",
+    "invalidLink": "This verification link is invalid or has expired.",
+    "failed": "Something went wrong. Please try again later.",
+    "backHome": "Go to SarajevoGym"
   }
 }

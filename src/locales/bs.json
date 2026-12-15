@@ -40,7 +40,9 @@
     "privacyTitle": "Privatnost | SarajevoGym",
     "privacyDescription": "Saznajte kako SarajevoGym obrađuje podatke i štiti privatnost.",
     "termsTitle": "Uslovi korištenja | SarajevoGym",
-    "termsDescription": "Informacije o korištenju SarajevoGym aplikacije."
+    "termsDescription": "Informacije o korištenju SarajevoGym aplikacije.",
+    "verificationTitle": "Provjera podataka teretane | SarajevoGym",
+    "verificationDescription": "Potvrdite ili ispravite kako je vaša teretana prikazana na SarajevoGym."
   },
   "demo": {
     "noticeTitle": "Lokalni prototip",
@@ -213,7 +215,20 @@
     "geocodeSearching": "Pretraga OpenStreetMapa…",
     "geocodeFound": "Lokacija postavljena: {{label}}. Provjerite pin prije spremanja.",
     "geocodeNotFound": "Nema rezultata u Sarajevu. Pokušajte samo ulicu i broj ili unesite koordinate.",
-    "geocodeNeedAddress": "Prvo unesite adresu."
+    "geocodeNeedAddress": "Prvo unesite adresu.",
+    "gymContactEmail": "Email teretane (za zahtjeve za provjeru)",
+    "requestVerification": "Zatraži od teretane da provjeri podatke",
+    "verificationEmailRequired": "Dodajte email teretane i spremite prije slanja zahtjeva za provjeru.",
+    "businessAddressRequired": "Prvo dodajte adresu firme u src/lib/business.ts. Svaki email je mora sadržavati.",
+    "confirmVerificationRequest": "Poslati teretani {{name}} email za provjeru na {{email}}?",
+    "verificationRequested": "Email za provjeru poslan na {{email}}.",
+    "verificationRequestFailed": "Slanje emaila za provjeru nije uspjelo.",
+    "verificationStatus": {
+      "pending": "Čeka odgovor",
+      "validated": "Teretana potvrdila",
+      "changes_requested": "Teretana tražila izmjene",
+      "unsubscribed": "Teretana se odjavila"
+    }
   },
   "privacy": {
     "eyebrow": "SarajevoGym · Privatnost",
@@ -305,5 +320,22 @@
     "viewGym": "Pogledaj teretanu",
     "restart": "Počni ispočetka",
     "browseAll": "Pregledaj sve teretane"
+  },
+  "verification": {
+    "eyebrow": "Provjera teretane",
+    "title": "Jesu li ovi podaci tačni?",
+    "loading": "Učitavanje podataka o teretani…",
+    "reviewPrompt": "Provjerite kako se vaša teretana prikazuje na SarajevoGym. Potvrdite ako je sve tačno ili nam javite šta treba promijeniti.",
+    "changesLabel": "Šta trebamo promijeniti?",
+    "sendChanges": "Pošalji izmjene",
+    "validate": "Sve je tačno",
+    "addChanges": "Nešto treba promijeniti",
+    "sending": "Slanje…",
+    "validated": "Hvala! Podaci o vašoj teretani su potvrđeni.",
+    "changesSent": "Hvala! Primili smo vaše izmjene i ažurirat ćemo prikaz.",
+    "unsubscribed": "Više nećete primati emailove za provjeru ove teretane.",
+    "invalidLink": "Ovaj link za provjeru nije ispravan ili je istekao.",
+    "failed": "Nešto nije u redu. Pokušajte ponovo kasnije.",
+    "backHome": "Idi na SarajevoGym"
   }
 }
