@@ -396,6 +396,11 @@ button {
   }
 }
 
+.gym-marker {
+  border: 3px solid var(--ink);
+  background: var(--accent);
+}
+
 .finder-step {
   animation: finder-step-in 220ms ease-out;
 }

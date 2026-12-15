@@ -1,0 +1,19 @@
+# Security headers served by Cloudflare (Pages and Workers static assets read this file).
+# GitHub Pages ignores it. Every origin below is one the app actually calls:
+#   *.supabase.co                  database, auth, storage (gym photos), edge functions
+#   tile.openstreetmap.org         map tiles
+#   nominatim.openstreetmap.org    admin address lookup
+#   overpass-api.de, overpass.kumi.systems   admin OpenStreetMap import
+# Google sign-in is a full-page redirect through Supabase, so it needs no entry.
+# 'unsafe-inline' for styles is required by Leaflet and React style attributes; scripts stay 'self' only.
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://tile.openstreetmap.org https://*.supabase.co; font-src 'self'; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://nominatim.openstreetmap.org https://overpass-api.de https://overpass.kumi.systems; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: geolocation=(self), camera=(), microphone=(), payment=(), usb=()
+  Cross-Origin-Opener-Policy: same-origin
+
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
