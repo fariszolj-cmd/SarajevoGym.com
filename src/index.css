@@ -495,6 +495,21 @@ textarea {
   }
 }
 
+.finder-step {
+  animation: finder-step-in 220ms ease-out;
+}
+
+@keyframes finder-step-in {
+  from {
+    opacity: 0;
+    transform: translateX(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

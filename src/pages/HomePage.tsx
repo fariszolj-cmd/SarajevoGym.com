@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { GymFinder } from '@/features/finder/GymFinder';
 import { MapPanel } from '@/features/map/MapPanel';
 import { amenities, bestForOptions, getMonthlyPrice } from '@/features/gyms/data';
 import {
@@ -181,6 +182,12 @@ export function HomePage() {
           </div>
         </div>
       </section>
+
+      <GymFinder
+        gyms={gyms}
+        userLocation={hasLocation === true ? userLocation : null}
+        onBrowseAll={() => document.getElementById('gym-results-title')?.scrollIntoView({ block: 'start' })}
+      />
 
       <div className="control-panel mb-6 grid gap-4 rounded-[24px] p-4 lg:grid-cols-[1.2fr_0.55fr_0.45fr]">
         <label className="flex flex-col gap-2 text-sm font-medium text-[var(--muted)]">

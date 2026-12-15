@@ -243,5 +243,67 @@
     "launchTitle": "Accuracy and legal review",
     "launchText": "Gym information can change; confirm it directly with a gym before visiting or purchasing. The terms of use should be reviewed by a legal professional.",
     "back": "Back to gym search"
+  },
+  "finder": {
+    "kicker": "Gym finder",
+    "introTitle": "Not sure where to start? Find your gym in a few taps.",
+    "introText": "Answer {{count}} quick questions, no typing, and we will match you with gyms that fit.",
+    "start": "Find my gym",
+    "skip": "Skip, show all gyms",
+    "back": "Back",
+    "progress": "Question {{current}} of {{total}}",
+    "pickAny": "Pick as many as you like, or none.",
+    "showMatches": "Show my matches",
+    "noExtras": "None of these, show my matches",
+    "questions": {
+      "goal": {
+        "title": "What brings you to the gym?",
+        "muscle": "Build muscle and strength",
+        "fitness": "Lose weight and get fit",
+        "classes": "Classes and variety",
+        "coach": "Train with a coach"
+      },
+      "level": {
+        "title": "How much do you train?",
+        "beginner": "I'm just starting",
+        "regular": "I train regularly",
+        "advanced": "I'm a serious lifter or athlete"
+      },
+      "budget": {
+        "title": "What's your monthly budget?",
+        "low": "Up to 60 KM",
+        "mid": "Up to 100 KM",
+        "any": "Price doesn't matter"
+      },
+      "distance": {
+        "title": "Where should it be?",
+        "near": "Close to me",
+        "anywhere": "Anywhere in Sarajevo"
+      },
+      "extras": {
+        "title": "Anything you can't live without?",
+        "sauna": "Sauna",
+        "showers": "Showers",
+        "lockers": "Lockers",
+        "parking": "Parking",
+        "women": "Women-friendly",
+        "students": "Student-friendly"
+      }
+    },
+    "resultsTitle": "Your best matches",
+    "matchPercent": "{{percent}}% match",
+    "whyLabel": "Why it matches",
+    "reason": {
+      "beginner": "Beginner-friendly",
+      "advanced": "Built for serious training",
+      "budget": "{{price}} per month",
+      "distance": "{{distance}} km from you",
+      "recommended": "Our pick"
+    },
+    "overBudget": "Over your budget",
+    "overBudgetNote": "Not enough gyms fit your budget, so some matches cost more than you picked.",
+    "viewGym": "View gym",
+    "restart": "Start over",
+    "browseAll": "Browse all gyms"
   }
 }

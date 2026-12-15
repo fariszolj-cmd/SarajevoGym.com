@@ -243,5 +243,67 @@
     "launchTitle": "Tačnost i pravni pregled",
     "launchText": "Informacije o teretanama mogu se promijeniti; prije posjete ili kupovine provjerite ih direktno s teretanom. Uslove korištenja treba pregledati pravni stručnjak.",
     "back": "Nazad na pretragu teretana"
+  },
+  "finder": {
+    "kicker": "Pronađi teretanu",
+    "introTitle": "Ne znate odakle početi? Pronađite teretanu u par klikova.",
+    "introText": "Odgovorite na {{count}} kratka pitanja, bez kucanja, i predložit ćemo teretane koje vam odgovaraju.",
+    "start": "Pronađi moju teretanu",
+    "skip": "Preskoči, prikaži sve teretane",
+    "back": "Nazad",
+    "progress": "Pitanje {{current}} od {{total}}",
+    "pickAny": "Odaberite koliko želite, ili ništa.",
+    "showMatches": "Prikaži rezultate",
+    "noExtras": "Ništa od ovoga, prikaži rezultate",
+    "questions": {
+      "goal": {
+        "title": "Zašto idete u teretanu?",
+        "muscle": "Mišići i snaga",
+        "fitness": "Mršavljenje i kondicija",
+        "classes": "Grupni treninzi i raznolikost",
+        "coach": "Trening s trenerom"
+      },
+      "level": {
+        "title": "Koliko često trenirate?",
+        "beginner": "Tek počinjem",
+        "regular": "Treniram redovno",
+        "advanced": "Ozbiljno treniram ili se takmičim"
+      },
+      "budget": {
+        "title": "Koliki je vaš mjesečni budžet?",
+        "low": "Do 60 KM",
+        "mid": "Do 100 KM",
+        "any": "Cijena nije bitna"
+      },
+      "distance": {
+        "title": "Gdje bi trebala biti?",
+        "near": "Blizu mene",
+        "anywhere": "Bilo gdje u Sarajevu"
+      },
+      "extras": {
+        "title": "Bez čega ne možete?",
+        "sauna": "Sauna",
+        "showers": "Tuševi",
+        "lockers": "Ormarići",
+        "parking": "Parking",
+        "women": "Prilagođeno ženama",
+        "students": "Za studente"
+      }
+    },
+    "resultsTitle": "Vaši najbolji izbori",
+    "matchPercent": "{{percent}}% podudaranje",
+    "whyLabel": "Zašto odgovara",
+    "reason": {
+      "beginner": "Pogodno za početnike",
+      "advanced": "Za ozbiljan trening",
+      "budget": "{{price}} mjesečno",
+      "distance": "{{distance}} km od vas",
+      "recommended": "Naša preporuka"
+    },
+    "overBudget": "Iznad vašeg budžeta",
+    "overBudgetNote": "Nema dovoljno teretana u vašem budžetu, pa neki prijedlozi koštaju više.",
+    "viewGym": "Pogledaj teretanu",
+    "restart": "Počni ispočetka",
+    "browseAll": "Pregledaj sve teretane"
   }
 }
