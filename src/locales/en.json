@@ -228,6 +228,23 @@
       "validated": "Confirmed by gym",
       "changes_requested": "Gym requested changes",
       "unsubscribed": "Gym unsubscribed"
+    },
+    "pricePlans": "Price plans (KM)",
+    "pricePlansHelp": "Add every plan the gym offers. Leave the amount empty if you don't know it yet. Sorting by price uses the monthly plan.",
+    "pricePlanType": "Plan",
+    "priceAmount": "Amount (KM)",
+    "priceLabel": "Label shown to visitors",
+    "addPricePlan": "Add price plan",
+    "removePriceAction": "Remove",
+    "removePricePlan": "Remove the {{plan}} price",
+    "duplicatePricePlan": "The {{plan}} plan is entered twice. Keep only one.",
+    "pricePlan": {
+      "month": "Monthly",
+      "day": "Day pass",
+      "week": "Weekly",
+      "3month": "3 months",
+      "year": "Yearly",
+      "student_month": "Student monthly"
     }
   },
   "privacy": {

@@ -11,6 +11,7 @@ import {
   useSaveGymMutation,
 } from '@/features/gyms/queries';
 import { gymSchema } from '@/features/gyms/schema';
+import { fromPriceRows, newPriceRow, pricePlanLabels, toPriceRows, type PricePlan, type PriceRow } from '@/features/gyms/price-plans';
 import { uniqueSlug } from '@/features/gyms/slug';
 import type { Gym } from '@/features/gyms/types';
 import { business } from '@/lib/business';
@@ -22,8 +23,7 @@ const emptyForm = {
   prosEnText: '',
   consBsText: '',
   consEnText: '',
-  priceAmount: '120',
-  priceLabel: 'Mjesečno',
+  pricePlans: [{ plan: 'month', amount: '', label: pricePlanLabels.month }] as PriceRow[],
 };
 
 function parseList(value: string): string[] {
@@ -147,8 +147,7 @@ export function AdminPage() {
       prosEnText: gym.pros.en.join(', '),
       consBsText: gym.cons.bs.join(', '),
       consEnText: gym.cons.en.join(', '),
-      priceAmount: gym.prices[0] ? String(gym.prices[0].amount) : '',
-      priceLabel: gym.prices[0]?.friendlyLabel ?? 'Mjesečno',
+      pricePlans: toPriceRows(gym.prices),
     });
   };
 
@@ -163,6 +162,12 @@ export function AdminPage() {
     setError(null);
     setSuccess(null);
 
+    const priceResult = fromPriceRows(form.pricePlans);
+    if ('duplicatePlan' in priceResult) {
+      setError(t('admin.duplicatePricePlan', { plan: t(`admin.pricePlan.${priceResult.duplicatePlan}`) }));
+      return;
+    }
+
     const nextGym: Gym = {
       ...defaultGymValues,
       ...form,
@@ -174,15 +179,8 @@ export function AdminPage() {
       instagram: form.instagram,
       bestFor: form.bestFor,
       amenities: form.amenities,
-      // An empty price field means "unknown" (allowed for drafts), never a fake 0 KM price.
-      prices: form.priceAmount.trim() === '' ? [] : [
-        {
-          plan: 'month',
-          amount: Number(form.priceAmount) || 0,
-          currency: 'BAM',
-          friendlyLabel: form.priceLabel || 'Mjesečno',
-        },
-      ],
+      // An empty amount means "unknown" (allowed for drafts), never a fake 0 KM price.
+      prices: priceResult.prices,
       pros: {
         bs: parseList(form.prosBsText),
         en: parseList(form.prosEnText),
@@ -523,16 +521,43 @@ export function AdminPage() {
             </fieldset>
           </div>
 
-          <div className="grid gap-4 md:grid-cols-2">
-            <label className="flex flex-col gap-2 text-sm text-[var(--muted)]">
-              <span>Monthly price</span>
-              <input type="number" min="0" value={form.priceAmount} onChange={(event) => updateField('priceAmount', event.target.value)} className="border border-[var(--line)] bg-[var(--panel)] px-3 py-2 text-[var(--ink)]" />
-            </label>
-            <label className="flex flex-col gap-2 text-sm text-[var(--muted)]">
-              <span>Price label</span>
-              <input value={form.priceLabel} onChange={(event) => updateField('priceLabel', event.target.value)} className="border border-[var(--line)] bg-[var(--panel)] px-3 py-2 text-[var(--ink)]" />
-            </label>
-          </div>
+          <fieldset className="border border-[var(--line)] bg-[var(--panel)] p-4">
+            <legend className="px-2 text-sm font-semibold text-[var(--ink)]">{t('admin.pricePlans')}</legend>
+            <p className="mb-3 text-xs text-[var(--muted)]">{t('admin.pricePlansHelp')}</p>
+            <div className="space-y-3">
+              {form.pricePlans.map((row, index) => {
+                const updateRow = (changes: Partial<PriceRow>) => updateField('pricePlans', form.pricePlans.map((item, itemIndex) => (itemIndex === index ? { ...item, ...changes } : item)));
+                return (
+                  <div key={index} className="grid gap-2 sm:grid-cols-[1fr_7rem_1fr_auto] sm:items-end">
+                    <label className="flex flex-col gap-1 text-xs text-[var(--muted)]">
+                      <span>{t('admin.pricePlanType')}</span>
+                      <select value={row.plan} onChange={(event) => {
+                        const plan = event.target.value as PricePlan;
+                        // Keep a custom label; replace only the default label of the previous plan.
+                        updateRow({ plan, label: row.label === pricePlanLabels[row.plan] ? pricePlanLabels[plan] : row.label });
+                      }} className="border border-[var(--line)] bg-[var(--paper)] px-3 py-2 text-sm text-[var(--ink)]">
+                        {(Object.keys(pricePlanLabels) as PricePlan[]).map((plan) => <option key={plan} value={plan}>{t(`admin.pricePlan.${plan}`)}</option>)}
+                      </select>
+                    </label>
+                    <label className="flex flex-col gap-1 text-xs text-[var(--muted)]">
+                      <span>{t('admin.priceAmount')}</span>
+                      <input type="number" min="0" step="1" inputMode="numeric" value={row.amount} onChange={(event) => updateRow({ amount: event.target.value })} className="border border-[var(--line)] bg-[var(--paper)] px-3 py-2 text-sm text-[var(--ink)]" />
+                    </label>
+                    <label className="flex flex-col gap-1 text-xs text-[var(--muted)]">
+                      <span>{t('admin.priceLabel')}</span>
+                      <input value={row.label} onChange={(event) => updateRow({ label: event.target.value })} className="border border-[var(--line)] bg-[var(--paper)] px-3 py-2 text-sm text-[var(--ink)]" />
+                    </label>
+                    <button type="button" onClick={() => updateField('pricePlans', form.pricePlans.filter((_, itemIndex) => itemIndex !== index))} aria-label={t('admin.removePricePlan', { plan: t(`admin.pricePlan.${row.plan}`) })} className="min-h-11 px-3 text-xs font-semibold text-red-800 underline underline-offset-4">
+                      {t('admin.removePriceAction')}
+                    </button>
+                  </div>
+                );
+              })}
+            </div>
+            <button type="button" onClick={() => updateField('pricePlans', [...form.pricePlans, newPriceRow(form.pricePlans)])} className="mt-3 min-h-11 border-2 border-[var(--ink)] px-3 text-xs font-semibold uppercase tracking-[0.12em] text-[var(--ink)]">
+              {t('admin.addPricePlan')}
+            </button>
+          </fieldset>
 
           <div className="grid gap-4 md:grid-cols-2">
             <label className="flex flex-col gap-2 text-sm text-[var(--muted)]">

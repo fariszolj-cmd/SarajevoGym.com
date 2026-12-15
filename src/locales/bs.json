@@ -228,6 +228,23 @@
       "validated": "Teretana potvrdila",
       "changes_requested": "Teretana tražila izmjene",
       "unsubscribed": "Teretana se odjavila"
+    },
+    "pricePlans": "Cjenovni paketi (KM)",
+    "pricePlansHelp": "Dodajte sve pakete koje teretana nudi. Ostavite iznos prazan ako ga još ne znate. Sortiranje po cijeni koristi mjesečni paket.",
+    "pricePlanType": "Paket",
+    "priceAmount": "Iznos (KM)",
+    "priceLabel": "Naziv za posjetioce",
+    "addPricePlan": "Dodaj paket",
+    "removePriceAction": "Ukloni",
+    "removePricePlan": "Ukloni cijenu za {{plan}}",
+    "duplicatePricePlan": "Paket {{plan}} je unesen dvaput. Ostavite samo jedan.",
+    "pricePlan": {
+      "month": "Mjesečno",
+      "day": "Dnevna karta",
+      "week": "Sedmično",
+      "3month": "3 mjeseca",
+      "year": "Godišnje",
+      "student_month": "Studentska mjesečna"
     }
   },
   "privacy": {
