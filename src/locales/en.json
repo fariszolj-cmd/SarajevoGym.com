@@ -202,7 +202,13 @@
     "draftBadge": "Draft",
     "fromOpenStreetMap": "Imported from OpenStreetMap, check before publishing",
     "publishLabel": "Published (visible to visitors)",
-    "publishHelp": "Leave unticked to keep this gym as a hidden draft. Publishing requires address, phone, descriptions, a price and a verification date."
+    "publishHelp": "Leave unticked to keep this gym as a hidden draft. Publishing requires address, phone, descriptions, a price and a verification date.",
+    "osmImportTitle": "Import from OpenStreetMap",
+    "osmImportHelp": "Adds Sarajevo gyms listed on OpenStreetMap as hidden drafts with whatever details OpenStreetMap has. Gyms already imported or already added under the same name are skipped. Check each draft and add prices before publishing.",
+    "osmImportAction": "Import gyms",
+    "osmImporting": "Importing…",
+    "osmImportDone": "OpenStreetMap listed {{found}} gyms. {{added}} new drafts were added.",
+    "osmImportFailed": "Could not import gyms from OpenStreetMap."
   },
   "privacy": {
     "eyebrow": "SarajevoGym · Privacy",

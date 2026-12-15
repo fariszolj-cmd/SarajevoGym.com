@@ -202,7 +202,13 @@
     "draftBadge": "Nacrt",
     "fromOpenStreetMap": "Uvezeno iz OpenStreetMapa, provjerite prije objave",
     "publishLabel": "Objavljeno (vidljivo posjetiocima)",
-    "publishHelp": "Ostavite neoznačeno da teretana ostane skriveni nacrt. Za objavu su potrebni adresa, telefon, opisi, cijena i datum provjere."
+    "publishHelp": "Ostavite neoznačeno da teretana ostane skriveni nacrt. Za objavu su potrebni adresa, telefon, opisi, cijena i datum provjere.",
+    "osmImportTitle": "Uvoz iz OpenStreetMapa",
+    "osmImportHelp": "Dodaje sarajevske teretane s OpenStreetMapa kao skrivene nacrte, sa podacima koje OpenStreetMap ima. Već uvezene teretane ili one dodane pod istim imenom se preskaču. Provjerite svaki nacrt i dodajte cijene prije objave.",
+    "osmImportAction": "Uvezi teretane",
+    "osmImporting": "Uvoz…",
+    "osmImportDone": "OpenStreetMap ima {{found}} teretana. Dodano je {{added}} novih nacrta.",
+    "osmImportFailed": "Uvoz teretana s OpenStreetMapa nije uspio."
   },
   "privacy": {
     "eyebrow": "SarajevoGym · Privatnost",

@@ -39,6 +39,7 @@
 - Secondary pages are lazy-loaded by route so the admin page code is not part of the visitor route bundle. A translated route-loading status is provided, and programmatic route focus has a visible outline.
 - GitHub Pages deployment workflow is added for the public `SarajevoGym.com` repository, including project-site routing, React Router fallback, and build-time Supabase variables; repository settings and variables still need configuring.
 - Gyms can be saved as hidden drafts. Drafts need only a name and location; publishing still requires address, phone, descriptions, a price and a verification date. Visitor pages show only published gyms, the admin list shows drafts first with a badge, and draft detail pages show an admin-only notice. Apply `20261215000000_gym_draft_status.sql` to enable draft saves in Supabase; until then only published manual gyms can be saved.
+- Admin can import Sarajevo gyms from OpenStreetMap (Overpass API, with a mirror fallback) as hidden drafts. Re-imports skip gyms with the same OSM id or an existing gym with the same name. Imported gyms show the required © OpenStreetMap contributors attribution on their detail page. A dry run against live data on 2026-12-15 produced 7 valid drafts (OSM coverage of Sarajevo gyms is thin; most have no address, phone or prices).
 
 ## Next step
 - Apply `20261215000000_gym_draft_status.sql` to the hosted Supabase project.
@@ -51,6 +52,7 @@
 - Continue final form, error-state, and mobile interaction checks without introducing paid services or external gym-image dependencies.
 
 ## Decisions
+- Gym data must not be scraped from Google Maps, Apple Maps or other sources whose terms forbid it. OpenStreetMap (ODbL, attribution required) is the only automated source; everything else is entered by the owner after verification.
 - Draft gyms use the existing `gyms.status` column and RLS policy (visitors read only `published`). The `source` column records provenance: `manual` or `osm:<type>/<id>`.
 - Stack selected: Vite + React + TypeScript + React Router + TanStack Query + Tailwind + Leaflet + Zod + i18next.
 - Primary app direction: full long-term gym finder experience with a clean feature-based architecture.

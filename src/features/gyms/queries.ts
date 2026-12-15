@@ -101,3 +101,32 @@ export function useRequestGymVerificationMutation() {
     },
   });
 }
+
+export type OsmImportResult = { found: number; added: number };
+
+export function useImportOsmGymsMutation() {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: async (): Promise<OsmImportResult> => {
+      // Loaded on demand so the importer never ships in the visitor bundle.
+      const { fetchOsmGymElements, planOsmImport } = await import('./osm-import');
+      const [elements, existingGyms] = await Promise.all([fetchOsmGymElements(), repositories.gyms.getAll()]);
+      const drafts = planOsmImport(elements, existingGyms);
+      let added = 0;
+      try {
+        // Sequential saves keep the error message tied to one gym; each save is atomic in the database.
+        for (const draft of drafts) {
+          await repositories.gyms.upsert(draft);
+          added += 1;
+        }
+      } catch (error) {
+        const reason = error instanceof Error ? error.message : String(error);
+        throw new Error(`Imported ${added} of ${drafts.length} new gyms, then stopped: ${reason}`, { cause: error });
+      } finally {
+        await queryClient.invalidateQueries({ queryKey: gymQueryKeys.all });
+      }
+      return { found: elements.length, added };
+    },
+  });
+}

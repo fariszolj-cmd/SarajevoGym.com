@@ -8,6 +8,13 @@ export const business = {
     longitude: 18.4313,
     label: 'Baščaršija',
   },
+  // Greater Sarajevo, used to find gyms in OpenStreetMap.
+  bounds: {
+    south: 43.78,
+    west: 18.2,
+    north: 43.92,
+    east: 18.5,
+  },
   legal: {
     name: 'SarajevoGym',
     address: '',

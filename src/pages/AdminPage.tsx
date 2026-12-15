@@ -4,12 +4,14 @@ import { amenities, bestForOptions, defaultGymValues } from '@/features/gyms/dat
 import { deleteGymPhotos, MAX_GYM_PHOTOS, uploadGymPhotos } from '@/features/gyms/photo-storage';
 import {
   useGymVerificationRequestsQuery,
+  useImportOsmGymsMutation,
   useAllGymsQuery,
   useRequestGymVerificationMutation,
   useRemoveGymMutation,
   useSaveGymMutation,
 } from '@/features/gyms/queries';
 import { gymSchema } from '@/features/gyms/schema';
+import { uniqueSlug } from '@/features/gyms/slug';
 import type { Gym } from '@/features/gyms/types';
 import { business } from '@/lib/business';
 import { isSupabaseConfigured } from '@/lib/env';
@@ -31,30 +33,6 @@ function parseList(value: string): string[] {
     .filter(Boolean);
 }
 
-function slugify(value: string): string {
-  return value
-    .toLowerCase()
-    .normalize('NFKD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .replace(/đ/g, 'd')
-    .trim()
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/(^-|-$)+/g, '');
-}
-
-function uniqueSlug(name: string, gyms: Gym[]): string {
-  const baseSlug = slugify(name);
-  let candidate = baseSlug;
-  let suffix = 2;
-
-  while (gyms.some((gym) => gym.slug === candidate)) {
-    candidate = `${baseSlug}-${suffix}`;
-    suffix += 1;
-  }
-
-  return candidate;
-}
-
 export function AdminPage() {
   const { t, i18n } = useTranslation();
   const language = i18n.language.startsWith('bs') ? 'bs' : 'en';
@@ -73,6 +51,7 @@ export function AdminPage() {
   const requestGymVerificationMutation = useRequestGymVerificationMutation();
   const saveGymMutation = useSaveGymMutation();
   const removeGymMutation = useRemoveGymMutation();
+  const importOsmMutation = useImportOsmGymsMutation();
   const currentGyms = gymsQuery.data ?? [];
   const sortedGyms = [...currentGyms].sort((left, right) => Number(left.status === 'published') - Number(right.status === 'published'));
   const isPublishing = form.status === 'published';
@@ -323,6 +302,18 @@ export function AdminPage() {
     }
   };
 
+  const handleImportOsm = async () => {
+    setError(null);
+    setSuccess(null);
+    try {
+      const result = await importOsmMutation.mutateAsync();
+      setSuccess(t('admin.osmImportDone', { found: result.found, added: result.added }));
+      gymListHeadingRef.current?.focus();
+    } catch (importError) {
+      setError(importError instanceof Error ? importError.message : t('admin.osmImportFailed'));
+    }
+  };
+
   return (
     <div className="admin-workspace page-shell mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
       <section className="mb-8 border border-[var(--line)] bg-[var(--panel)] p-8">
@@ -380,6 +371,13 @@ export function AdminPage() {
                 </div>
               </div>
             ))}
+          </div>
+          <div className="mt-6 border-t border-[var(--line)] pt-5">
+            <h3 className="text-sm font-semibold text-[var(--ink)]">{t('admin.osmImportTitle')}</h3>
+            <p className="mt-1 text-xs text-[var(--muted)]">{t('admin.osmImportHelp')}</p>
+            <button type="button" onClick={() => void handleImportOsm()} disabled={importOsmMutation.isPending} className="mt-3 min-h-11 bg-[var(--ink)] px-4 text-sm font-semibold uppercase tracking-[0.12em] text-[var(--paper)] disabled:cursor-wait disabled:opacity-60">
+              {importOsmMutation.isPending ? t('admin.osmImporting') : t('admin.osmImportAction')}
+            </button>
           </div>
           <button type="button" onClick={resetForm} className="mt-5 border border-[var(--line)] bg-[var(--paper)] px-4 py-2 text-sm uppercase tracking-[0.12em] text-[var(--ink)]">
             {t('admin.newGym')}
