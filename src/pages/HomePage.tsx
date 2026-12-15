@@ -155,27 +155,27 @@ export function HomePage() {
       <p className="sr-only" role="status" aria-live="polite" aria-atomic="true">
         {hasLocation === false ? t('home.locationUnavailable') : ''}
       </p>
-      <section className="hero-panel mb-8 rounded-[28px] p-6 sm:p-8">
+      <section className="hero-panel mb-8 p-6 sm:p-8">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-3xl">
             <p className="mb-3 text-xs font-semibold uppercase tracking-[0.24em] text-[var(--muted)]">
               {business.city} · {business.country}
             </p>
-            <h1 className="text-4xl font-semibold tracking-tight text-[var(--ink)] sm:text-5xl">
+            <h1 className="text-3xl font-semibold text-[var(--ink)] sm:text-4xl">
               {t('app.tagline')}
             </h1>
           </div>
 
           <div className="grid grid-cols-3 gap-3 text-left">
-            <div className="metric-pill rounded-2xl px-3 py-2">
+            <div className="metric-pill px-3 py-2">
               <div className="text-[10px] uppercase tracking-[0.16em] text-[var(--muted)]">{t('home.gymsMetric')}</div>
               <div className="mt-1 text-lg font-semibold text-[var(--ink)]">{gyms.length}</div>
             </div>
-            <div className="metric-pill rounded-2xl px-3 py-2">
+            <div className="metric-pill px-3 py-2">
               <div className="text-[10px] uppercase tracking-[0.16em] text-[var(--muted)]">{t('home.savedMetric')}</div>
               <div className="mt-1 text-lg font-semibold text-[var(--ink)]">{favoriteSlugs.length}</div>
             </div>
-            <div className="metric-pill rounded-2xl px-3 py-2">
+            <div className="metric-pill px-3 py-2">
               <div className="text-[10px] uppercase tracking-[0.16em] text-[var(--muted)]">{t('home.topMetric')}</div>
               <div className="mt-1 text-lg font-semibold text-[var(--ink)]">{filteredGyms.filter((gym) => gym.recommended).length}</div>
             </div>
@@ -189,7 +189,7 @@ export function HomePage() {
         onBrowseAll={() => document.getElementById('gym-results-title')?.scrollIntoView({ block: 'start' })}
       />
 
-      <div className="control-panel mb-6 grid gap-4 rounded-[24px] p-4 lg:grid-cols-[1.2fr_0.55fr_0.45fr]">
+      <div className="control-panel mb-6 grid gap-4 p-4 lg:grid-cols-[1.2fr_0.55fr_0.45fr]">
         <label className="flex flex-col gap-2 text-sm font-medium text-[var(--muted)]">
           <span>{t('home.searchPlaceholder')}</span>
           <input
@@ -245,11 +245,7 @@ export function HomePage() {
             type="button"
             onClick={() => setQuickFilter(filter.value as 'all' | 'recommended' | 'favorites')}
             aria-pressed={filter.active}
-            className={`rounded-full border px-4 py-2 transition ${
-              filter.active
-                ? 'border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent-deep)]'
-                : 'border-[var(--line)] bg-[var(--paper)] text-[var(--muted)] hover:border-[var(--accent)]'
-            }`}
+            className={`border px-4 py-2 transition ${ filter.active ? 'border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent-deep)]' : 'border-[var(--line)] bg-[var(--paper)] text-[var(--muted)] hover:border-[var(--accent)]' }`}
           >
             {filter.label}
           </button>
@@ -276,7 +272,7 @@ export function HomePage() {
       ) : null}
 
       <details className="relative z-20 mb-6 w-fit max-w-full">
-        <summary className="flex min-h-11 cursor-pointer list-none items-center gap-3 border border-[var(--line)] bg-[var(--paper)] px-4 py-2 text-sm font-semibold text-[var(--ink)] shadow-[0_4px_14px_rgba(23,23,23,0.06)] transition hover:border-[var(--accent)] hover:shadow-[0_8px_20px_rgba(23,23,23,0.1)]">
+        <summary className="flex min-h-11 cursor-pointer list-none items-center gap-3 border border-[var(--line)] bg-[var(--paper)] px-4 py-2 text-sm font-semibold text-[var(--ink)] transition hover:border-[var(--accent)]">
           <span>{t('home.featureFilters')}</span>
           {selectedFeatures.length > 0 ? (
             <span className="bg-[var(--accent-soft)] px-2 py-1 text-xs text-[var(--accent-deep)]">
@@ -285,7 +281,7 @@ export function HomePage() {
           ) : null}
           <span aria-hidden="true" className="text-[var(--accent-deep)]">⌄</span>
         </summary>
-        <div className="absolute left-0 top-full mt-2 max-h-[65vh] w-[min(30rem,calc(100vw-2rem))] overflow-auto border border-[var(--line)] bg-[var(--paper)] p-4 shadow-[0_16px_34px_rgba(23,23,23,0.16)]">
+        <div className="absolute left-0 top-full mt-2 max-h-[65vh] w-[min(30rem,calc(100vw-2rem))] overflow-auto border border-[var(--line)] bg-[var(--paper)] p-4">
           <div className="mb-3 flex items-start justify-between gap-4">
             <p className="max-w-xs text-xs leading-5 text-[var(--muted)]">{t('home.featureFilterHint')}</p>
             <button type="button" disabled={selectedFeatures.length === 0} onClick={() => setSelectedFeatures([])} className="min-h-11 shrink-0 px-2 text-xs font-semibold text-[var(--accent-deep)] underline underline-offset-4 disabled:opacity-50">
@@ -319,7 +315,7 @@ export function HomePage() {
       </details>
 
       {selectedCompareSlugs.length > 0 ? (
-        <section className="mb-6 flex flex-wrap items-center justify-between gap-3 border border-[var(--line)] bg-[var(--paper)] p-3 shadow-[0_4px_14px_rgba(23,23,23,0.06)]">
+        <section className="mb-6 flex flex-wrap items-center justify-between gap-3 border border-[var(--line)] bg-[var(--paper)] p-3">
           <p className="text-sm font-medium text-[var(--ink)]">{t('home.compareSelection', { count: compareGyms.length, max: 3 })}</p>
           <div className="flex flex-wrap gap-2">
             <button type="button" onClick={() => setSelectedCompareSlugs([])} className="min-h-11 border border-[var(--line)] px-3 text-sm text-[var(--ink)] hover:border-[var(--accent)]">{t('home.clearCompare')}</button>
@@ -332,7 +328,7 @@ export function HomePage() {
         aria-labelledby="gym-results-title"
         className="discovery-layout mb-8 grid items-start gap-6 xl:grid-cols-[minmax(0,1.15fr)_minmax(360px,0.85fr)]"
       >
-        <div className="map-shell rounded-[24px] xl:sticky xl:top-24">
+        <div className="map-shell xl:sticky xl:top-24">
           <div className="map-caption">
             <h2>{t('home.mapTitle')}</h2>
             <span>{filteredGyms.length} {t('home.mapPins')}</span>
@@ -360,7 +356,7 @@ export function HomePage() {
               setSelectedFeatures([]);
               setPriceLimit(150);
             }}
-            className="soft-button mt-5 rounded-full bg-[var(--ink)] px-5 py-3 text-sm font-semibold text-[var(--paper)] hover:bg-[var(--accent-deep)]"
+            className="soft-button mt-5 bg-[var(--ink)] px-5 py-3 text-sm font-semibold text-[var(--paper)] hover:bg-[var(--accent-deep)]"
           >
             {t('home.clearFilters')}
           </button>
@@ -369,7 +365,7 @@ export function HomePage() {
 
       <div className="grid gap-4">
         {filteredGyms.map((gym) => (
-          <article key={gym.slug} className="result-card rounded-[24px]">
+          <article key={gym.slug} className="result-card">
             <div className="relative flex h-40 items-center justify-center border-b border-[var(--line)] bg-[linear-gradient(135deg,#f5eee5,#f0e5dc)] text-3xl font-semibold text-[var(--ink)]">
               {gym.coverPhoto ? (
                 <img src={gym.coverPhoto} alt={gym.name} loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
@@ -432,7 +428,7 @@ export function HomePage() {
                   {t('home.verifiedOn')} {new Date(gym.lastVerified).toLocaleDateString('en-GB')}
                 </span>
                 <div className="flex flex-wrap items-center gap-2">
-                  <button type="button" aria-pressed={selectedCompareSlugs.includes(gym.slug)} onClick={() => toggleGymComparison(gym.slug)} className="min-h-11 border border-[var(--line)] px-3 text-xs font-semibold text-[var(--ink)] transition hover:border-[var(--accent)] hover:shadow-[0_5px_14px_rgba(23,23,23,0.1)]">
+                  <button type="button" aria-pressed={selectedCompareSlugs.includes(gym.slug)} onClick={() => toggleGymComparison(gym.slug)} className="min-h-11 border border-[var(--line)] px-3 text-xs font-semibold text-[var(--ink)] transition hover:border-[var(--accent)]">
                     {selectedCompareSlugs.includes(gym.slug) ? t('home.removeCompare') : t('home.addCompare')}
                   </button>
                   <Link
@@ -451,7 +447,7 @@ export function HomePage() {
       </section>
       {isCompareOpen ? (
         <div className="fixed inset-0 z-[1200] flex items-center justify-center bg-black/60 p-3 sm:p-6" onMouseDown={(event) => { if (event.target === event.currentTarget) setIsCompareOpen(false); }}>
-          <section role="dialog" aria-modal="true" aria-labelledby="gym-compare-title" className="max-h-[90vh] w-full max-w-6xl overflow-hidden border border-[var(--line)] bg-[var(--paper)] shadow-[0_20px_60px_rgba(0,0,0,0.3)]">
+          <section role="dialog" aria-modal="true" aria-labelledby="gym-compare-title" className="max-h-[90vh] w-full max-w-6xl overflow-hidden border border-[var(--line)] bg-[var(--paper)]">
             <header className="flex items-center justify-between gap-4 border-b border-[var(--line)] p-4 sm:p-6">
               <div>
                 <h2 id="gym-compare-title" className="text-xl font-semibold text-[var(--ink)] sm:text-2xl">{t('home.compareTitle')}</h2>

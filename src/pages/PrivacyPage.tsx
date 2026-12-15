@@ -12,9 +12,9 @@ export function PrivacyPage() {
 
   return (
     <article className="page-shell mx-auto max-w-3xl px-4 py-10 sm:px-6 lg:py-16">
-      <header className="hero-panel rounded-[28px] p-7 sm:p-10">
+      <header className="hero-panel p-7 sm:p-10">
         <p className="eyebrow">{t('privacy.eyebrow')}</p>
-        <h1 className="mt-4 text-4xl font-semibold tracking-tight text-[var(--ink)]">{t('privacy.title')}</h1>
+        <h1 className="mt-4 text-3xl font-semibold text-[var(--ink)]">{t('privacy.title')}</h1>
         <p className="mt-4 max-w-2xl text-[var(--muted)]">{t('privacy.intro')}</p>
       </header>
 
@@ -25,7 +25,7 @@ export function PrivacyPage() {
             <p>{t(`privacy.${description}`)}</p>
           </section>
         ))}
-        <p className="rounded-2xl border border-[var(--line)] bg-[var(--accent-soft)] p-5 text-sm font-medium text-[var(--accent-deep)]">
+        <p className="border border-[var(--line)] bg-[var(--accent-soft)] p-5 text-sm font-medium text-[var(--accent-deep)]">
           {t('privacy.sensitiveText')}
         </p>
       </div>

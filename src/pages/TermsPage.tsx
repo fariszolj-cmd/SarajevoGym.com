@@ -12,9 +12,9 @@ export function TermsPage() {
 
   return (
     <article className="page-shell mx-auto max-w-3xl px-4 py-10 sm:px-6 lg:py-16">
-      <header className="hero-panel rounded-[28px] p-7 sm:p-10">
+      <header className="hero-panel p-7 sm:p-10">
         <p className="eyebrow">{t('terms.eyebrow')}</p>
-        <h1 className="mt-4 text-4xl font-semibold tracking-tight text-[var(--ink)]">{t('terms.title')}</h1>
+        <h1 className="mt-4 text-3xl font-semibold text-[var(--ink)]">{t('terms.title')}</h1>
         <p className="mt-4 max-w-2xl text-[var(--muted)]">{t('terms.intro')}</p>
       </header>
 

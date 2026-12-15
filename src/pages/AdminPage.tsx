@@ -342,7 +342,7 @@ export function AdminPage() {
         <p className="text-xs uppercase tracking-[0.22em] text-[var(--muted)]">Admin</p>
         <h1 className="mt-4 text-4xl font-semibold text-[var(--ink)]">{t('admin.title')}</h1>
         <p className="mt-4 max-w-2xl text-[var(--muted)]">{t('admin.description')}</p>
-        <p className="mt-5 max-w-2xl rounded-2xl border border-[var(--line)] bg-[var(--paper)] p-4 text-sm text-[var(--muted)]">
+        <p className="mt-5 max-w-2xl border border-[var(--line)] bg-[var(--paper)] p-4 text-sm text-[var(--muted)]">
           {isSupabaseConfigured ? t('admin.databaseWarning') : t('admin.localWarning')}
         </p>
       </section>
@@ -384,10 +384,10 @@ export function AdminPage() {
                   ) : null}
                 </div>
                 <div className="flex shrink-0 items-center gap-3">
-                  <button type="button" onClick={() => loadGym(gym)} aria-pressed={selectedSlug === gym.slug} className="min-h-11 px-2 text-xs font-semibold uppercase tracking-[0.12em] text-[var(--ink)] underline underline-offset-4 transition-[box-shadow,transform] duration-200 hover:-translate-y-0.5 hover:shadow-[0_6px_18px_rgba(23,23,23,0.14)] active:translate-y-0 active:shadow-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] motion-reduce:transition-none">
+                  <button type="button" onClick={() => loadGym(gym)} aria-pressed={selectedSlug === gym.slug} className="min-h-11 px-2 text-xs font-semibold uppercase tracking-[0.12em] text-[var(--ink)] underline underline-offset-4 transition-[box-shadow,transform] duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] motion-reduce:transition-none">
                     {t('admin.edit')}
                   </button>
-                  <button type="button" onClick={() => handleDelete(gym)} disabled={removeGymMutation.isPending} className="min-h-11 px-2 text-xs uppercase tracking-[0.12em] text-red-700 transition-[box-shadow,transform] duration-200 hover:-translate-y-0.5 hover:shadow-[0_6px_18px_rgba(153,27,27,0.16)] active:translate-y-0 active:shadow-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-700 disabled:cursor-wait disabled:opacity-60 motion-reduce:transition-none">
+                  <button type="button" onClick={() => handleDelete(gym)} disabled={removeGymMutation.isPending} className="min-h-11 px-2 text-xs uppercase tracking-[0.12em] text-red-700 transition-[box-shadow,transform] duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-700 disabled:cursor-wait disabled:opacity-60 motion-reduce:transition-none">
                     {t('admin.delete')}
                   </button>
                 </div>

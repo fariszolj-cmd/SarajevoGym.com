@@ -16,7 +16,7 @@ export function MapPanel({ gyms }: { gyms: Gym[] }) {
     gyms.length > 0 ? [gyms[0].latitude, gyms[0].longitude] : [43.8598, 18.4313];
 
   return (
-    <div className="h-72 overflow-hidden rounded-none border border-stone-300 bg-stone-100">
+    <div className="h-72 overflow-hidden border border-stone-300 bg-stone-100">
       <MapContainer center={center} zoom={12} scrollWheelZoom={false} className="h-full w-full">
         <TileLayer
           attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'

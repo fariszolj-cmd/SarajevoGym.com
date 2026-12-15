@@ -60,7 +60,7 @@ export function GymDetailPage() {
       {gym.status === 'draft' ? (
         <p className="mb-6 border-l-4 border-[var(--accent)] bg-[var(--accent-soft)] p-4 text-sm text-[var(--ink)]">{t('gym.draftNotice')}</p>
       ) : null}
-      <div className="hero-panel mb-8 overflow-hidden rounded-[28px]">
+      <div className="hero-panel mb-8 overflow-hidden">
         <div className="relative flex h-72 items-center justify-center bg-[linear-gradient(135deg,#f5eee5,#f0e5dc)] text-4xl font-semibold text-stone-700">
           {gym.coverPhoto ? (
             <img src={gym.coverPhoto} alt={gym.name} className="absolute inset-0 h-full w-full object-cover" />
@@ -108,7 +108,7 @@ export function GymDetailPage() {
       {gym.photos.length > 0 ? (
         <section aria-label={t('gym.photos')} className="mb-8 grid grid-cols-2 gap-3 sm:grid-cols-3">
           {gym.photos.map((photoUrl, index) => (
-            <img key={photoUrl} src={photoUrl} alt={`${gym.name} ${t('gym.photos')} ${index + 1}`} loading="lazy" className="aspect-[4/3] w-full border border-stone-300 object-cover shadow-[0_8px_24px_rgba(23,23,23,0.08)]" />
+            <img key={photoUrl} src={photoUrl} alt={`${gym.name} ${t('gym.photos')} ${index + 1}`} loading="lazy" className="aspect-[4/3] w-full border border-stone-300 object-cover" />
           ))}
         </section>
       ) : null}

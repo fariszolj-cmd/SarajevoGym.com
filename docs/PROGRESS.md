@@ -42,8 +42,10 @@
 - Admin can import Sarajevo gyms from OpenStreetMap (Overpass API, with a mirror fallback) as hidden drafts. Re-imports skip gyms with the same OSM id or an existing gym with the same name. Imported gyms show the required © OpenStreetMap contributors attribution on their detail page. A dry run against live data on 2026-12-15 produced 7 valid drafts (OSM coverage of Sarajevo gyms is thin; most have no address, phone or prices).
 - Admin quick add: a "Find location from address" button fills latitude/longitude via Nominatim (bounded to Sarajevo, cached, at most 1 request per second, lazy-loaded). Combined with drafts, a gym can be saved with just a name and address and completed later.
 - The home page starts with a click-only Gym Finder (`src/features/finder/`): 4–5 questions (goal, level, budget, distance when location is shared, must-have extras) and a ranked top 3 with match percentages and "why it matches" reasons. Scoring uses only admin-entered amenities, best-for tags, monthly price, distance and the recommended flag; gyms within budget always rank above over-budget ones, which are labeled. Unit tests cover the ranking. Not yet checked in a real browser at 360px and 1280px.
+- Visual redesign applied with the owner-approved "Kazandžiluk" palette (slate #1C1B19, copper #C2581B with deep copper #8A3A0E for text and buttons, stone #F4EFE6): global zero border radius via Tailwind theme tokens, no shadows, gradients, blur or hover lifts, flat card headers with a copper rule, self-hosted Barlow Semi Condensed (headings) and Source Sans 3 (body), and a smaller heading scale. Unused Vite template files (App.css, template images) were removed. Not yet reviewed in a real browser.
 
 ## Next step
+- Review the redesign in a browser at 360px and 1280px and check contrast on remaining hard-coded Tailwind stone colors in the detail and login pages.
 - Check the Gym Finder in a browser at 360px and 1280px (keyboard, focus and screen reader flow included).
 - Apply `20261215000000_gym_draft_status.sql` to the hosted Supabase project.
 - Add `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` as GitHub Actions repository variables; set GitHub Pages source to GitHub Actions; add the Pages `/login` URL to Supabase Auth's allowed redirects. Push the deployment configuration and verify the published site.
@@ -55,6 +57,7 @@
 - Continue final form, error-state, and mobile interaction checks without introducing paid services or external gym-image dependencies.
 
 ## Decisions
+- Design palette approved by the owner on 2026-12-15: slate #1C1B19, copper #C2581B (fills and large elements only), deep copper #8A3A0E (text and buttons), stone #F4EFE6, defined as CSS variables in `src/index.css`. Fonts: Barlow Semi Condensed 600 and Source Sans 3 400/600 via Fontsource.
 - Gym data must not be scraped from Google Maps, Apple Maps or other sources whose terms forbid it. OpenStreetMap (ODbL, attribution required) is the only automated source; everything else is entered by the owner after verification.
 - Draft gyms use the existing `gyms.status` column and RLS policy (visitors read only `published`). The `source` column records provenance: `manual` or `osm:<type>/<id>`.
 - Stack selected: Vite + React + TypeScript + React Router + TanStack Query + Tailwind + Leaflet + Zod + i18next.

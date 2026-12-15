@@ -34,7 +34,7 @@ export function SavedPage() {
   if (savedGyms.length === 0) {
     return (
       <div className="page-shell mx-auto max-w-3xl px-4 py-16">
-        <div className="hero-panel rounded-[28px] p-8 text-center">
+        <div className="hero-panel p-8 text-center">
           <p className="eyebrow">{t('saved.eyebrow')}</p>
           <h1 className="mt-4 text-4xl font-semibold text-[var(--ink)]">{t('saved.emptyTitle')}</h1>
           <p className="mt-4 text-[var(--muted)]">{t('saved.emptyText')}</p>
@@ -52,7 +52,7 @@ export function SavedPage() {
   return (
     <div className="page-shell mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
       <p className="sr-only" role="status" aria-live="polite" aria-atomic="true">{announcement}</p>
-      <section className="hero-panel mb-8 rounded-[28px] p-6 sm:p-8">
+      <section className="hero-panel mb-8 p-6 sm:p-8">
         <p className="eyebrow">{t('saved.eyebrow')}</p>
         <h1 className="mt-4 text-4xl font-semibold text-[var(--ink)]">{t('saved.title')}</h1>
       </section>
@@ -66,7 +66,7 @@ export function SavedPage() {
           }));
 
           return (
-            <article key={gym.slug} className="result-card rounded-[24px] p-4">
+            <article key={gym.slug} className="result-card p-4">
               {gym.coverPhoto ? (
                 <img src={gym.coverPhoto} alt={gym.name} loading="lazy" className="mb-4 aspect-[16/7] w-full object-cover" />
               ) : null}
@@ -99,13 +99,13 @@ export function SavedPage() {
                       onSuccess: () => setAnnouncement(t('demo.removed')),
                     })}
                     aria-label={`${t('home.removeFavorite')}: ${gym.name}`}
-                    className="soft-button rounded-full border border-[var(--line)] px-3 py-2 text-sm font-medium text-[var(--ink)] hover:border-[var(--accent)]"
+                    className="soft-button border border-[var(--line)] px-3 py-2 text-sm font-medium text-[var(--ink)] hover:border-[var(--accent)]"
                   >
                     {t('saved.remove')}
                   </button>
                   <Link
                     to={`/gyms/${gym.slug}`}
-                    className="soft-button rounded-full bg-[var(--ink)] px-4 py-2 text-sm font-medium text-[var(--paper)] transition hover:bg-[var(--accent-deep)]"
+                    className="soft-button bg-[var(--ink)] px-4 py-2 text-sm font-medium text-[var(--paper)] transition hover:bg-[var(--accent-deep)]"
                   >
                     {t('saved.viewGym')}
                   </Link>
