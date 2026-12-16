@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { defaultGymValues } from './data';
 import { gymSchema } from './schema';
-import { mapOsmElementToDraft, planOsmImport, type OsmElement } from './osm-import';
+import { mapOsmElementToDraft, parseOverpassBody, planOsmImport, type OsmElement } from './osm-import';
 
 const node: OsmElement = {
   type: 'node',
@@ -60,5 +60,19 @@ describe('planOsmImport', () => {
     const drafts = planOsmImport(elements, existing);
     // Two OSM gyms with the same name are kept (likely two branches) with unique slugs.
     expect(drafts.map((draft) => draft.slug)).toEqual(['all-in-fitness', 'all-in-fitness-2']);
+  });
+});
+
+describe('parseOverpassBody', () => {
+  it('rejects the HTML error pages some servers send with status 200', () => {
+    expect(parseOverpassBody('text/html; charset=utf-8', '<?xml version="1.0"?><html>Error: runtime error</html>')).toBe('server sent an error page instead of data');
+  });
+
+  it('rejects JSON that reports a runtime error', () => {
+    expect(parseOverpassBody('application/json', '{"elements":[],"remark":"runtime error: Query timed out"}')).toBe('runtime error: Query timed out');
+  });
+
+  it('accepts real Overpass JSON', () => {
+    expect(parseOverpassBody('application/json', '{"elements":[{"type":"node","id":1}]}')).toEqual({ elements: [{ type: 'node', id: 1 }] });
   });
 });

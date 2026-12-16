@@ -3,8 +3,10 @@ import { business } from '@/lib/business';
 import { slugify, uniqueSlug } from './slug';
 import type { Gym } from './types';
 
-// The main Overpass server is often overloaded (HTTP 429/502/504), so a public mirror is tried next.
+// Public Overpass servers are often overloaded (HTTP 429/502/504) and some report runtime
+// errors as an HTML page with status 200, so every answer is checked before it is used.
 const OVERPASS_URLS = ['https://overpass-api.de/api/interpreter', 'https://overpass.kumi.systems/api/interpreter'];
+const RETRY_DELAYS_MS = [0, 3_000, 8_000];
 
 const osmElementSchema = z.object({
   type: z.enum(['node', 'way', 'relation']),
@@ -25,27 +27,59 @@ export function buildOverpassQuery(bounds = business.bounds): string {
     + `);out center tags;`;
 }
 
-async function postOverpassQuery(): Promise<Response> {
+const overpassResponseSchema = z.object({
+  elements: z.array(z.unknown()),
+  remark: z.string().optional(),
+});
+
+const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+
+/** Returns the parsed body only if the server sent real Overpass JSON without a runtime error. */
+export function parseOverpassBody(contentType: string | null, text: string): z.infer<typeof overpassResponseSchema> | string {
+  if (!contentType?.includes('json')) {
+    return 'server sent an error page instead of data';
+  }
+  let json: unknown;
+  try {
+    json = JSON.parse(text);
+  } catch {
+    return 'server sent unreadable data';
+  }
+  const parsed = overpassResponseSchema.safeParse(json);
+  if (!parsed.success) return 'server sent unexpected data';
+  // A runtime error (e.g. timeout) comes back as a remark with partial or no elements.
+  if (parsed.data.remark && /error/i.test(parsed.data.remark)) return parsed.data.remark;
+  return parsed.data;
+}
+
+async function queryOverpass(): Promise<z.infer<typeof overpassResponseSchema>> {
   let lastFailure = '';
-  for (const url of OVERPASS_URLS) {
-    try {
-      const response = await fetch(url, {
-        method: 'POST',
-        body: new URLSearchParams({ data: buildOverpassQuery() }),
-        signal: AbortSignal.timeout(60_000),
-      });
-      if (response.ok) return response;
-      lastFailure = `HTTP ${response.status}`;
-    } catch (error) {
-      lastFailure = error instanceof Error ? error.message : String(error);
+  for (const delay of RETRY_DELAYS_MS) {
+    await wait(delay);
+    for (const url of OVERPASS_URLS) {
+      try {
+        const response = await fetch(url, {
+          method: 'POST',
+          body: new URLSearchParams({ data: buildOverpassQuery() }),
+          signal: AbortSignal.timeout(60_000),
+        });
+        if (!response.ok) {
+          lastFailure = `HTTP ${response.status}`;
+          continue;
+        }
+        const result = parseOverpassBody(response.headers.get('content-type'), await response.text());
+        if (typeof result !== 'string') return result;
+        lastFailure = result;
+      } catch (error) {
+        lastFailure = error instanceof Error ? error.message : String(error);
+      }
     }
   }
-  throw new Error(`OpenStreetMap did not respond (${lastFailure}). Try again in a minute.`);
+  throw new Error(`The OpenStreetMap servers are busy right now (${lastFailure}). Nothing was imported. Try again in a few minutes.`);
 }
 
 export async function fetchOsmGymElements(): Promise<OsmElement[]> {
-  const response = await postOverpassQuery();
-  const body = z.object({ elements: z.array(z.unknown()) }).parse(await response.json());
+  const body = await queryOverpass();
   return body.elements.flatMap((element) => {
     const parsed = osmElementSchema.safeParse(element);
     return parsed.success ? [parsed.data] : [];
