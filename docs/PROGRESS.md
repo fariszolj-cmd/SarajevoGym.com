@@ -45,6 +45,7 @@
 - Visual redesign applied with the owner-approved "Kazandžiluk" palette (slate #1C1B19, copper #C2581B with deep copper #8A3A0E for text and buttons, stone #F4EFE6): global zero border radius via Tailwind theme tokens, no shadows, gradients, blur or hover lifts, flat card headers with a copper rule, self-hosted Barlow Semi Condensed (headings) and Source Sans 3 (body), and a smaller heading scale. Unused Vite template files (App.css, template images) were removed. Not yet reviewed in a real browser.
 - Admin price-plan editor: add, edit and remove any of day/week/month/3-month/year/student plans with visitor labels. Previously, saving an edited gym kept only its first price plan and relabeled it monthly, deleting the others. Missing translations for the gym verification page and admin verification controls were added (they showed raw keys).
 - `public/_headers` adds Cloudflare security headers: a strict CSP limited to self, `*.supabase.co`, OpenStreetMap tiles, Nominatim and the two Overpass hosts, plus HSTS, nosniff, frame denial, referrer and permissions policies, and long caching for hashed assets. Map markers are now CSS-drawn (no unpkg CDN images, no marker shadow) and tiles use the current `tile.openstreetmap.org` host. The CSP has not yet been checked in a browser on the deployed site.
+- The admin OpenStreetMap import now reads a bundled snapshot (`src/features/gyms/osm-snapshot.json`, refreshed with `npm run osm:refresh`, which retries the public Overpass servers patiently) instead of querying Overpass live from the browser. Live queries failed whenever the public servers were overloaded, which was most of the time on 2026-12-16. Overpass hosts were removed from the CSP.
 
 ## Next step
 - After the first Cloudflare deploy with `_headers`, open the site with the browser console open and check for CSP violations (sign-in, map, photos, admin import). Once the Supabase project host is fixed, replace `*.supabase.co` in the CSP with it.
@@ -60,6 +61,7 @@
 - Continue final form, error-state, and mobile interaction checks without introducing paid services or external gym-image dependencies.
 
 ## Decisions
+- OpenStreetMap gym data is imported from a committed snapshot, not live from the browser. Refresh it with `npm run osm:refresh` and commit the diff.
 - Design palette approved by the owner on 2026-12-15: slate #1C1B19, copper #C2581B (fills and large elements only), deep copper #8A3A0E (text and buttons), stone #F4EFE6, defined as CSS variables in `src/index.css`. Fonts: Barlow Semi Condensed 600 and Source Sans 3 400/600 via Fontsource.
 - Gym data must not be scraped from Google Maps, Apple Maps or other sources whose terms forbid it. OpenStreetMap (ODbL, attribution required) is the only automated source; everything else is entered by the owner after verification.
 - Draft gyms use the existing `gyms.status` column and RLS policy (visitors read only `published`). The `source` column records provenance: `manual` or `osm:<type>/<id>`.

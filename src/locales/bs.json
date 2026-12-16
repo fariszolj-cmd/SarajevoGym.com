@@ -209,7 +209,7 @@
     "osmImportHelp": "Dodaje sarajevske teretane s OpenStreetMapa kao skrivene nacrte, sa podacima koje OpenStreetMap ima. Već uvezene teretane ili one dodane pod istim imenom se preskaču. Provjerite svaki nacrt i dodajte cijene prije objave.",
     "osmImportAction": "Uvezi teretane",
     "osmImporting": "Uvoz…",
-    "osmImportDone": "OpenStreetMap ima {{found}} teretana. Dodano je {{added}} novih nacrta.",
+    "osmImportDone": "OpenStreetMap podaci od {{date}} sadrže {{found}} teretana. Dodano je {{added}} novih nacrta.",
     "osmImportFailed": "Uvoz teretana s OpenStreetMapa nije uspio.",
     "geocodeAction": "Pronađi lokaciju po adresi",
     "geocodeSearching": "Pretraga OpenStreetMapa…",

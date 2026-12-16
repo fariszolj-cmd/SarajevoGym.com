@@ -12,7 +12,7 @@ The project is intended to use services with a free plan that does not require a
 ## Maps and data
 
 - **OpenStreetMap tiles**: public tile infrastructure is community-funded, has a usage policy, and is not a guaranteed free production tile CDN. Attribute OpenStreetMap and move to a suitable provider or self-hosted tiles if usage grows beyond policy limits.
-- **Overpass API**: public instances are shared and rate-limited. Used only by the admin "Import gyms" button (one query per click, browser-side, with a mirror fallback), which is far below the light-use guidance. Imported data is ODbL: keep the "© OpenStreetMap contributors" attribution on imported gyms.
+- **Overpass API**: public instances are shared, rate-limited and often overloaded. Only `npm run osm:refresh` queries them (run by hand, with retries and an identifying User-Agent); the app itself never does. Imported data is ODbL: keep the "© OpenStreetMap contributors" attribution on imported gyms.
 - **Nominatim**: public geocoding is limited to one request per second and requires caching. Do not send autocomplete keystrokes as separate live requests.
 
 ## Hosting and scheduled jobs

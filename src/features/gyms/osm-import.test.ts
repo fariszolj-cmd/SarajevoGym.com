@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { defaultGymValues } from './data';
 import { gymSchema } from './schema';
-import { mapOsmElementToDraft, parseOverpassBody, planOsmImport, type OsmElement } from './osm-import';
+import { loadOsmSnapshot, mapOsmElementToDraft, planOsmImport, type OsmElement } from './osm-import';
 
 const node: OsmElement = {
   type: 'node',
@@ -63,16 +63,13 @@ describe('planOsmImport', () => {
   });
 });
 
-describe('parseOverpassBody', () => {
-  it('rejects the HTML error pages some servers send with status 200', () => {
-    expect(parseOverpassBody('text/html; charset=utf-8', '<?xml version="1.0"?><html>Error: runtime error</html>')).toBe('server sent an error page instead of data');
-  });
-
-  it('rejects JSON that reports a runtime error', () => {
-    expect(parseOverpassBody('application/json', '{"elements":[],"remark":"runtime error: Query timed out"}')).toBe('runtime error: Query timed out');
-  });
-
-  it('accepts real Overpass JSON', () => {
-    expect(parseOverpassBody('application/json', '{"elements":[{"type":"node","id":1}]}')).toEqual({ elements: [{ type: 'node', id: 1 }] });
+describe('loadOsmSnapshot', () => {
+  it('turns every bundled snapshot entry into a valid draft', () => {
+    const { fetchedAt, elements } = loadOsmSnapshot();
+    expect(fetchedAt).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+    expect(elements.length).toBeGreaterThan(0);
+    const drafts = planOsmImport(elements, []);
+    expect(drafts).toHaveLength(elements.length);
+    for (const draft of drafts) expect(gymSchema.safeParse(draft).success).toBe(true);
   });
 });

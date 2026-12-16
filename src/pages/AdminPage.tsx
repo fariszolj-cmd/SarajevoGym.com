@@ -327,7 +327,7 @@ export function AdminPage() {
     setSuccess(null);
     try {
       const result = await importOsmMutation.mutateAsync();
-      setSuccess(t('admin.osmImportDone', { found: result.found, added: result.added }));
+      setSuccess(t('admin.osmImportDone', { found: result.found, added: result.added, date: result.fetchedAt }));
       gymListHeadingRef.current?.focus();
     } catch (importError) {
       setError(importError instanceof Error ? importError.message : t('admin.osmImportFailed'));

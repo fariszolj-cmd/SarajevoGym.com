@@ -102,7 +102,7 @@ export function useRequestGymVerificationMutation() {
   });
 }
 
-export type OsmImportResult = { found: number; added: number };
+export type OsmImportResult = { found: number; added: number; fetchedAt: string };
 
 export function useImportOsmGymsMutation() {
   const queryClient = useQueryClient();
@@ -110,8 +110,9 @@ export function useImportOsmGymsMutation() {
   return useMutation({
     mutationFn: async (): Promise<OsmImportResult> => {
       // Loaded on demand so the importer never ships in the visitor bundle.
-      const { fetchOsmGymElements, planOsmImport } = await import('./osm-import');
-      const [elements, existingGyms] = await Promise.all([fetchOsmGymElements(), repositories.gyms.getAll()]);
+      const { loadOsmSnapshot, planOsmImport } = await import('./osm-import');
+      const { fetchedAt, elements } = loadOsmSnapshot();
+      const existingGyms = await repositories.gyms.getAll();
       const drafts = planOsmImport(elements, existingGyms);
       let added = 0;
       try {
@@ -126,7 +127,7 @@ export function useImportOsmGymsMutation() {
       } finally {
         await queryClient.invalidateQueries({ queryKey: gymQueryKeys.all });
       }
-      return { found: elements.length, added };
+      return { found: elements.length, added, fetchedAt };
     },
   });
 }
