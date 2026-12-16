@@ -5,6 +5,7 @@ import { I18nextProvider } from 'react-i18next';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import App from './App';
 import i18n from './lib/i18n';
+import { reloadOnStaleChunk } from './lib/reload-on-stale-chunk';
 // Self-hosted OFL fonts (latin + latin-ext covers č ć đ š ž); index.css already imports Leaflet's CSS.
 import '@fontsource/source-sans-3/latin-400.css';
 import '@fontsource/source-sans-3/latin-ext-400.css';
@@ -13,6 +14,8 @@ import '@fontsource/source-sans-3/latin-ext-600.css';
 import '@fontsource/barlow-semi-condensed/latin-600.css';
 import '@fontsource/barlow-semi-condensed/latin-ext-600.css';
 import './index.css';
+
+reloadOnStaleChunk();
 
 const queryClient = new QueryClient({
   defaultOptions: {
