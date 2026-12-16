@@ -61,12 +61,11 @@ export function GymDetailPage() {
         <p className="mb-6 border-l-4 border-[var(--accent)] bg-[var(--accent-soft)] p-4 text-sm text-[var(--ink)]">{t('gym.draftNotice')}</p>
       ) : null}
       <div className="hero-panel mb-8 overflow-hidden">
-        <div className="relative flex h-72 items-center justify-center bg-[linear-gradient(135deg,#f5eee5,#f0e5dc)] text-4xl font-semibold text-stone-700">
+        <div className="relative flex h-72 items-center justify-center bg-[var(--panel)] text-4xl font-semibold text-stone-700">
           {gym.coverPhoto ? (
             <img src={gym.coverPhoto} alt={gym.name} className="absolute inset-0 h-full w-full object-cover" />
           ) : (
             <>
-              <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(184,98,29,0.12),transparent_35%)]" />
               <span className="relative">{gym.name.slice(0, 2).toUpperCase()}</span>
             </>
           )}

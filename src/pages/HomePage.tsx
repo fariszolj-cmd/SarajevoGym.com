@@ -366,12 +366,11 @@ export function HomePage() {
       <div className="grid gap-4">
         {filteredGyms.map((gym) => (
           <article key={gym.slug} className="result-card">
-            <div className="relative flex h-40 items-center justify-center border-b border-[var(--line)] bg-[linear-gradient(135deg,#f5eee5,#f0e5dc)] text-3xl font-semibold text-[var(--ink)]">
+            <div className="relative flex h-40 items-center justify-center border-b border-[var(--line)] bg-[var(--panel)] text-3xl font-semibold text-[var(--ink)]">
               {gym.coverPhoto ? (
                 <img src={gym.coverPhoto} alt={gym.name} loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
               ) : (
                 <>
-                  <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(184,98,29,0.08),transparent_45%)]" />
                   <span className="relative">{gym.name.slice(0, 2).toUpperCase()}</span>
                 </>
               )}
