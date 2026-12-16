@@ -110,14 +110,18 @@ export function useImportOsmGymsMutation() {
   return useMutation({
     mutationFn: async (): Promise<OsmImportResult> => {
       // Loaded on demand so the importer never ships in the visitor bundle.
-      const [{ loadOsmSnapshot, planOsmImport }, { planResearchImport, researchData }] = await Promise.all([
+      const [{ loadOsmSnapshot, planOsmImport }, { planResearchImport, planResearchUpdates, researchData }] = await Promise.all([
         import('./osm-import'),
         import('./research-import'),
       ]);
       const { fetchedAt, elements } = loadOsmSnapshot();
       const existingGyms = await repositories.gyms.getAll();
       const osmDrafts = planOsmImport(elements, existingGyms);
-      const drafts = [...osmDrafts, ...planResearchImport(researchData.gyms, [...existingGyms, ...osmDrafts])];
+      const drafts = [
+        ...osmDrafts,
+        ...planResearchImport(researchData.gyms, [...existingGyms, ...osmDrafts]),
+        ...planResearchUpdates(researchData.gyms, existingGyms),
+      ];
       let added = 0;
       try {
         // Sequential saves keep the error message tied to one gym; each save is atomic in the database.

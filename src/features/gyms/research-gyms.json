@@ -39,11 +39,15 @@
       "sources": [
         "https://btcfitness.ba/"
       ],
-      "note": "Details from the gym's own website (checked 2026-12-16).",
+      "note": "Details from the gym's own website (checked 2026-12-16). Group programs: BTC Camp 99 KM/month, Elite Group 129 KM/month.",
       "latitude": 43.848824,
       "longitude": 18.396449,
       "locationApproximate": false,
-      "bestFor": []
+      "bestFor": [],
+      "description": {
+        "bs": "BTC (Body Transformation Center) na Grbavici nudi teretanu, grupne treninge u manjim grupama, personalni trening i savjete o ishrani.",
+        "en": "BTC (Body Transformation Center) in Grbavica offers a gym, small-group training, personal training and nutrition coaching."
+      }
     },
     {
       "name": "Brick Fit Club",
@@ -60,17 +64,47 @@
         "saturday": "08:00 - 22:00",
         "sunday": "08:00 - 22:00"
       },
-      "prices": [],
-      "amenities": [],
+      "prices": [
+        {
+          "plan": "month",
+          "amount": 89
+        },
+        {
+          "plan": "day",
+          "amount": 18
+        },
+        {
+          "plan": "week",
+          "amount": 40
+        },
+        {
+          "plan": "3month",
+          "amount": 235
+        },
+        {
+          "plan": "year",
+          "amount": 770
+        }
+      ],
+      "amenities": [
+        "weights",
+        "group-classes",
+        "personal-training"
+      ],
       "confidence": "high",
       "sources": [
-        "https://brickfit.ba/"
+        "https://brickfit.ba/",
+        "https://brickfit.ba/cjenovnik"
       ],
-      "note": "Details from the gym's own website (checked 2026-12-16). Prices are on its Cjenovnik page. Your existing \"brickfit demo\" listing is probably this gym.",
+      "note": "Details and prices from the gym's own website (checked 2026-12-16). Your existing \"brickfit demo\" listing is probably this gym.",
       "latitude": 43.876139,
       "longitude": 18.404297,
       "locationApproximate": true,
-      "bestFor": []
+      "bestFor": [],
+      "description": {
+        "bs": "Brick Fit Club na Alipašinoj nudi teretanu, grupne treninge i personalni trening (1 na 1 do 4 na 1), uz porodične i poslovne članarine.",
+        "en": "Brick Fit Club on Alipašina street offers a gym, group training and personal training (one-to-one up to four people), plus family and business memberships."
+      }
     },
     {
       "name": "Oxide Gym",
@@ -87,57 +121,125 @@
         "saturday": "00:00 - 24:00",
         "sunday": "00:00 - 24:00"
       },
-      "prices": [],
-      "amenities": [],
+      "prices": [
+        {
+          "plan": "month",
+          "amount": 69
+        },
+        {
+          "plan": "student_month",
+          "amount": 59
+        }
+      ],
+      "amenities": [
+        "weights",
+        "group-classes",
+        "parking"
+      ],
       "confidence": "high",
       "sources": [
-        "https://www.oxidegym.ba/"
+        "https://www.oxidegym.ba/",
+        "https://www.oxidegym.ba/cjenovnik-1"
       ],
-      "note": "Details from the gym's own website (checked 2026-12-16): open non-stop. Prices are on its Cjenovnik page. Your ProGym listing links to this website, which looks like a mistake.",
+      "note": "Details and prices from the gym's own website (checked 2026-12-16). Monthly 69 KM is the men's basic plan; women 65 KM, students 59 KM, 06:00–15:00 plan 49 KM. Your ProGym listing links to this website and has the same 69 KM price, so it is probably this gym under a placeholder name.",
       "latitude": 43.843111,
       "longitude": 18.324026,
       "locationApproximate": true,
-      "bestFor": []
+      "bestFor": [],
+      "description": {
+        "bs": "Oxide Gym na Stupu radi non-stop. Nudi grupne treninge, solarij, protein bar i besplatan parking za članove.",
+        "en": "Oxide Gym in Stup is open around the clock. It offers group classes, a solarium, a protein bar and free parking for members."
+      }
     },
     {
       "name": "Body Art",
       "address": "Kolodvorska 12, Sarajevo",
-      "phone": "",
-      "website": "",
-      "instagram": "",
-      "openingHours": {},
-      "prices": [],
-      "amenities": [],
-      "confidence": "medium",
-      "sources": [
-        "https://www.cybo.com/BA/sarajevo/fitness-centers/",
-        "https://www.inyourpocket.com/bosnia-herzegovina/sarajevo/venues/categories/fitness-centres"
+      "phone": "+387 61 182 170",
+      "website": "https://www.bodyart.ba/",
+      "instagram": "@bodyart.ba",
+      "openingHours": {
+        "monday": "06:30 - 22:30",
+        "tuesday": "06:30 - 22:30",
+        "wednesday": "06:30 - 22:30",
+        "thursday": "06:30 - 22:30",
+        "friday": "06:30 - 22:30",
+        "saturday": "08:00 - 21:00",
+        "sunday": "08:00 - 21:00"
+      },
+      "prices": [
+        {
+          "plan": "month",
+          "amount": 80
+        },
+        {
+          "plan": "day",
+          "amount": 12
+        }
       ],
-      "note": "Listed in directories only. Confirm it is still open.",
+      "amenities": [
+        "weights",
+        "group-classes",
+        "personal-training",
+        "parking"
+      ],
+      "confidence": "high",
+      "sources": [
+        "https://www.bodyart.ba/",
+        "https://www.visitsarajevo.ba/fitness-centers/"
+      ],
+      "note": "Details and prices from the gym's own website (checked 2026-12-16). There is also a cheaper 06:30–15:00 monthly plan (68 KM).",
       "latitude": 43.85642,
       "longitude": 18.389171,
       "locationApproximate": false,
-      "bestFor": []
+      "bestFor": [],
+      "description": {
+        "bs": "Fitness centar Body Art u Kolodvorskoj ulici nudi teretanu, grupne treninge za sve nivoe i personalnog trenera. Individualni program treninga je besplatan, a parking je uključen u članarinu.",
+        "en": "Body Art fitness center on Kolodvorska street offers a gym, group classes for all levels and personal training. An individual training program is free, and parking is included with membership."
+      }
     },
     {
       "name": "Avalon Sports & Health Club",
       "address": "ALTA Shopping Center, Franca Lehara 2, Sarajevo",
-      "phone": "",
-      "website": "",
+      "phone": "033 553 300",
+      "website": "https://www.avalonfitness.ba/",
       "instagram": "",
-      "openingHours": {},
-      "prices": [],
-      "amenities": [],
-      "confidence": "medium",
-      "sources": [
-        "https://sarajevo.travel/en/text/avalon-sports-and-health-club-opens-in-sarajevo/168",
-        "https://www.cybo.com/BA/sarajevo/fitness-centers/"
+      "openingHours": {
+        "monday": "06:30 - 22:00",
+        "tuesday": "06:30 - 22:00",
+        "wednesday": "06:30 - 22:00",
+        "thursday": "06:30 - 22:00",
+        "friday": "06:30 - 22:00",
+        "saturday": "08:00 - 21:00"
+      },
+      "prices": [
+        {
+          "plan": "month",
+          "amount": 89
+        },
+        {
+          "plan": "year",
+          "amount": 779
+        }
       ],
-      "note": "Opening announced in 2015 by Sarajevo tourism; named again in a 2024 expat post. Confirm it is still open.",
+      "amenities": [
+        "weights",
+        "group-classes",
+        "personal-training"
+      ],
+      "confidence": "high",
+      "sources": [
+        "https://www.avalonfitness.ba/",
+        "https://www.visitsarajevo.ba/fitness-centers/"
+      ],
+      "note": "Details and prices from the club's own website (checked 2026-12-16). Its Sunday hours conflict (header says open 08:00–21:00, footer says closed), so Sunday is left empty: check it.",
       "latitude": 43.856456,
       "longitude": 18.405906,
       "locationApproximate": false,
-      "bestFor": []
+      "bestFor": [],
+      "description": {
+        "bs": "Avalon Sports & Health Club u Alta Shopping Centru nudi teretanu (open gym), grupne i personalne treninge te korporativne programe. Postoje porodični paket i članarina za starije od 60 godina.",
+        "en": "Avalon Sports & Health Club in Alta Shopping Center offers an open gym, group and personal training and corporate programs, with a family package and a 60+ senior membership."
+      }
     },
     {
       "name": "GymAlinar",
@@ -166,7 +268,11 @@
       "note": "Women-only gym. No street address found; the pin is only the Dobrinja area.",
       "latitude": 43.830729,
       "longitude": 18.346995,
-      "locationApproximate": true
+      "locationApproximate": true,
+      "description": {
+        "bs": "GymAlinar je ženska teretana na Dobrinji.",
+        "en": "GymAlinar is a women-only gym in Dobrinja."
+      }
     },
     {
       "name": "Terzo Gym",
@@ -185,7 +291,11 @@
       "latitude": 43.845177,
       "longitude": 18.346261,
       "locationApproximate": false,
-      "bestFor": []
+      "bestFor": [],
+      "description": {
+        "bs": "",
+        "en": ""
+      }
     },
     {
       "name": "Sport Life",
@@ -204,7 +314,11 @@
       "latitude": 43.860293,
       "longitude": 18.399526,
       "locationApproximate": false,
-      "bestFor": []
+      "bestFor": [],
+      "description": {
+        "bs": "",
+        "en": ""
+      }
     },
     {
       "name": "Centar za fizičku kulturu Hrasnica",
@@ -225,7 +339,11 @@
       "latitude": 43.812061,
       "longitude": 18.298688,
       "locationApproximate": true,
-      "bestFor": []
+      "bestFor": [],
+      "description": {
+        "bs": "Javni sportski centar u Hrasnici s teretanom.",
+        "en": "A public sports center in Hrasnica with a gym."
+      }
     }
   ],
   "leads": [
@@ -278,6 +396,16 @@
       "name": "CrossFit Sarajevo",
       "note": "Official CrossFit listing marks it as departed (closed or no longer affiliated).",
       "source": "https://games.crossfit.com/affiliate/18056"
+    },
+    {
+      "name": "Lifestyle Club",
+      "note": "Has its own website (personal training, Power Plate, group programs; Mon–Fri 09:00–21:00, Sun 15:00–21:00) but no address on it.",
+      "source": "https://www.lifestyleclub.ba/"
+    },
+    {
+      "name": "Fitness Universe",
+      "note": "Listed at Zmaja od Bosne 7-7A (Importanne centre), but its website no longer works: may be closed.",
+      "source": "https://www.visitsarajevo.ba/fitness-centers/"
     }
   ]
 }

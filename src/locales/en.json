@@ -213,7 +213,7 @@
     "osmImportHelp": "Adds Sarajevo gyms from OpenStreetMap and from our web research as hidden drafts. Gyms you already have (same name) are skipped. Review each one below, then publish it with one click.",
     "osmImportAction": "Import gyms",
     "osmImporting": "Importing…",
-    "osmImportDone": "Checked {{found}} gyms (OpenStreetMap data from {{date}} plus web research). {{added}} new drafts were added for review.",
+    "osmImportDone": "Checked {{found}} gyms (OpenStreetMap data from {{date}} plus web research). {{added}} drafts were added or filled in for review.",
     "osmImportFailed": "Could not import gyms from OpenStreetMap.",
     "geocodeAction": "Find location from address",
     "geocodeSearching": "Searching OpenStreetMap…",
