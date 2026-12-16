@@ -397,8 +397,26 @@ button {
 }
 
 .gym-marker {
-  border: 3px solid var(--ink);
-  background: var(--accent);
+  border: 0;
+  background: none;
+  transition: transform 0.15s ease;
+  transform-origin: bottom center;
+}
+
+.gym-marker:hover,
+.gym-marker:focus-visible {
+  z-index: 1000 !important;
+}
+
+.gym-marker svg {
+  display: block;
+  transition: transform 0.15s ease;
+  transform-origin: bottom center;
+}
+
+.gym-marker:hover svg,
+.gym-marker:focus-visible svg {
+  transform: scale(1.15);
 }
 
 .finder-step {
