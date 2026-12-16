@@ -11,9 +11,10 @@ import {
 } from '@/features/gyms/queries';
 import type { Gym, SortOption } from '@/features/gyms/types';
 import { business } from '@/lib/business';
-import { calculateDistanceKm, formatPrice, getDirectionsUrl, getFallbackCenter, getOpenStreetMapUrl } from '@/features/gyms/utils';
+import { calculateDistanceKm, formatPrice, getAppleMapsUrl, getFallbackCenter, getGoogleMapsUrl } from '@/features/gyms/utils';
 
 const defaultLocation = getFallbackCenter();
+const PRICE_LIMIT_MAX = 150;
 const emptyGyms: Gym[] = [];
 const emptyFavoriteSlugs: string[] = [];
 
@@ -42,7 +43,7 @@ export function HomePage() {
   const [query, setQuery] = useState('');
   const [recommendedOnly, setRecommendedOnly] = useState(false);
   const [favoritesOnly, setFavoritesOnly] = useState(false);
-  const [priceLimit, setPriceLimit] = useState(150);
+  const [priceLimit, setPriceLimit] = useState(PRICE_LIMIT_MAX);
   const [selectedFeatures, setSelectedFeatures] = useState<string[]>([]);
   const [selectedCompareSlugs, setSelectedCompareSlugs] = useState<string[]>([]);
   const [isCompareOpen, setIsCompareOpen] = useState(false);
@@ -110,7 +111,8 @@ export function HomePage() {
         gym.amenities.includes(feature) || gym.bestFor.includes(feature)
       ));
       const monthlyPrice = getMonthlyPrice(gym);
-      const matchesPrice = monthlyPrice <= priceLimit;
+      // Gyms without a listed price only show while the price filter is at its maximum.
+      const matchesPrice = monthlyPrice === null ? priceLimit >= PRICE_LIMIT_MAX : monthlyPrice <= priceLimit;
 
       return matchesQuery && matchesRecommended && matchesFavorites && matchesFeatures && matchesPrice;
     });
@@ -127,7 +129,7 @@ export function HomePage() {
 
     return withDistance.sort((left, right) => {
       if (activeSortBy === 'price') {
-        return getMonthlyPrice(left) - getMonthlyPrice(right);
+        return (getMonthlyPrice(left) ?? Infinity) - (getMonthlyPrice(right) ?? Infinity);
       }
 
       if (activeSortBy === 'recommended') {
@@ -141,6 +143,11 @@ export function HomePage() {
       return left.distanceKm - right.distanceKm;
     });
   }, [activeSortBy, favoritesOnly, favoriteSlugs, gyms, hasLocation, priceLimit, query, recommendedOnly, selectedFeatures, userLocation]);
+
+  const formatMonthly = (gym: Gym) => {
+    const price = getMonthlyPrice(gym);
+    return price === null ? t('gym.priceNotListed') : formatPrice(price);
+  };
 
   const handleToggleFavorite = (slug: string) => {
     const removing = favoriteSlugs.includes(slug);
@@ -209,7 +216,7 @@ export function HomePage() {
             className="border border-[var(--line)] bg-[var(--paper)] px-3 py-3 text-base text-[var(--ink)] outline-none transition focus:border-[var(--accent)]"
             aria-label={t('home.priceLimit')}
           >
-            {[50, 60, 70, 80, 90, 100, 110, 120, 130, 140, 150].map((amount) => (
+            {[50, 60, 70, 80, 90, 100, 110, 120, 130, 140, PRICE_LIMIT_MAX].map((amount) => (
               <option key={amount} value={amount}>
                 {formatPrice(amount)}
               </option>
@@ -400,8 +407,8 @@ export function HomePage() {
 
               <div className="mb-4 flex flex-wrap gap-2 text-sm">
                 {gym.phone ? <a href={`tel:${gym.phone.replace(/[^\d+]/g, '')}`} className="inline-flex min-h-11 items-center border border-[var(--line)] px-3 text-[var(--ink)] underline underline-offset-4 hover:border-[var(--accent)]">{t('gym.call')}</a> : null}
-                <a href={getDirectionsUrl(gym, hasLocation ? userLocation : undefined)} className="inline-flex min-h-11 items-center border border-[var(--line)] px-3 text-[var(--ink)] underline underline-offset-4 hover:border-[var(--accent)]">{t('gym.directions')}</a>
-                <a href={getOpenStreetMapUrl(gym)} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center px-3 text-[var(--accent-deep)] underline underline-offset-4">{t('gym.openMap')}</a>
+                <a href={getGoogleMapsUrl(gym)} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center border border-[var(--line)] px-3 text-[var(--ink)] underline underline-offset-4 hover:border-[var(--accent)]">{t('gym.googleMaps')}</a>
+                <a href={getAppleMapsUrl(gym)} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center border border-[var(--line)] px-3 text-[var(--ink)] underline underline-offset-4 hover:border-[var(--accent)]">{t('gym.appleMaps')}</a>
               </div>
 
               <div className="mb-4 flex flex-wrap gap-2 text-[10px] uppercase tracking-[0.12em] text-[var(--ink)]">
@@ -416,7 +423,7 @@ export function HomePage() {
               </div>
 
               <div className="mb-4 flex items-center justify-between text-sm text-[var(--muted)]">
-                <span className="font-medium text-[var(--ink)]">{formatPrice(getMonthlyPrice(gym))}</span>
+                <span className="font-medium text-[var(--ink)]">{formatMonthly(gym)}</span>
                 {gym.distanceKm !== null ? (
                   <span>{t('home.distanceAway', { distance: Math.round(gym.distanceKm) })}</span>
                 ) : null}
@@ -466,7 +473,7 @@ export function HomePage() {
                   <tbody>
                     <tr>
                       <th scope="row" className="sticky left-0 border-b border-[var(--line)] bg-[var(--paper)] p-3 text-xs uppercase text-[var(--muted)]">{t('home.price')}</th>
-                      {compareGyms.map((gym) => <td key={gym.slug} className="border-b border-[var(--line)] p-3 font-semibold text-[var(--ink)]">{formatPrice(getMonthlyPrice(gym))}</td>)}
+                      {compareGyms.map((gym) => <td key={gym.slug} className="border-b border-[var(--line)] p-3 font-semibold text-[var(--ink)]">{formatMonthly(gym)}</td>)}
                     </tr>
                     <tr>
                       <th scope="row" className="sticky left-0 border-b border-[var(--line)] bg-[var(--paper)] p-3 text-xs uppercase text-[var(--muted)]">{t('home.verifiedOn')}</th>

@@ -23,9 +23,11 @@ describe('gymSchema', () => {
     const result = gymSchema.safeParse({ ...draft, status: 'published' });
     expect(result.success).toBe(false);
     const failedPaths = result.error?.issues.map((issue) => issue.path.join('.'));
-    expect(failedPaths).toEqual(expect.arrayContaining([
-      'address', 'phone', 'lastVerified', 'description.bs', 'description.en', 'prices',
-    ]));
+    expect(failedPaths).toEqual(['address', 'lastVerified']);
+  });
+
+  it('publishes a confirmed gym without a price, phone or description', () => {
+    expect(gymSchema.safeParse({ ...draft, status: 'published', address: 'Ferhadija 1, Sarajevo', lastVerified: '2026-12-16' }).success).toBe(true);
   });
 
   it('accepts a complete published gym', () => {

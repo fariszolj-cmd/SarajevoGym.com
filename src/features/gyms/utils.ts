@@ -5,16 +5,16 @@ export type Coordinates = {
   longitude: number;
 };
 
-export function getOpenStreetMapUrl(destination: Coordinates): string {
-  return `https://www.openstreetmap.org/?mlat=${destination.latitude}&mlon=${destination.longitude}#map=16/${destination.latitude}/${destination.longitude}`;
+type MapPlace = Coordinates & { name: string; address: string };
+
+// Plain links that open the visitor's own maps app; no Google or Apple API or data is used.
+export function getGoogleMapsUrl(place: MapPlace): string {
+  const query = place.address ? `${place.name}, ${place.address}` : `${place.latitude},${place.longitude}`;
+  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
 }
 
-export function getDirectionsUrl(destination: Coordinates, origin?: Coordinates): string {
-  if (!origin) {
-    return `geo:${destination.latitude},${destination.longitude}?q=${destination.latitude},${destination.longitude}`;
-  }
-
-  return `https://www.openstreetmap.org/directions?engine=fossgis_osrm_car&route=${origin.latitude},${origin.longitude};${destination.latitude},${destination.longitude}`;
+export function getAppleMapsUrl(place: MapPlace): string {
+  return `https://maps.apple.com/?ll=${place.latitude},${place.longitude}&q=${encodeURIComponent(place.name)}`;
 }
 
 export function calculateDistanceKm(from: Coordinates, to: Coordinates): number {

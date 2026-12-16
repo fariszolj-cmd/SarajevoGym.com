@@ -145,7 +145,7 @@ export function GymFinder({ gyms, userLocation, onBrowseAll }: GymFinderProps) {
           <h2 id="finder-title" ref={headingRef} tabIndex={-1} className="text-2xl font-semibold text-[var(--ink)] outline-none sm:text-3xl">
             {t('finder.resultsTitle')}
           </h2>
-          {matches.some((match) => !match.withinBudget) ? (
+          {matches.some((match) => !match.withinBudget && match.priceKnown) ? (
             <p className="mt-2 border-l-4 border-[var(--accent)] pl-3 text-sm text-[var(--muted)]">{t('finder.overBudgetNote')}</p>
           ) : null}
           <ol className="mt-5 grid gap-4 lg:grid-cols-3">
@@ -166,7 +166,7 @@ export function GymFinder({ gyms, userLocation, onBrowseAll }: GymFinderProps) {
                     ))}
                   </ul>
                 ) : null}
-                {!match.withinBudget ? <p className="mt-3 text-xs text-[var(--accent-deep)]">{t('finder.overBudget')}</p> : null}
+                {!match.withinBudget ? <p className="mt-3 text-xs text-[var(--accent-deep)]">{match.priceKnown ? t('finder.overBudget') : t('gym.priceNotListed')}</p> : null}
                 <div className="mt-auto pt-5">
                   <Link to={`/gyms/${match.gym.slug}`} className="inline-flex min-h-11 w-full items-center justify-center bg-[var(--ink)] px-4 text-sm font-semibold text-[var(--paper)] hover:bg-[var(--accent-deep)]">
                     {t('finder.viewGym')}

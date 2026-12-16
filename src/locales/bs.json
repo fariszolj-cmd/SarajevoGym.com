@@ -169,7 +169,11 @@
     "cons": "Nedostaci",
     "nearbyCenter": "Koristi se fallback centar Sarajeva",
     "draftNotice": "Nacrt: ovu teretanu vide samo administratori. Objavite je na admin stranici kada provjerite podatke.",
-    "osmAttribution": "Podaci o lokaciji © OpenStreetMap saradnici"
+    "osmAttribution": "Podaci o lokaciji © OpenStreetMap saradnici",
+    "googleMaps": "Google Maps",
+    "appleMaps": "Apple Maps",
+    "priceNotListed": "Cijena nije navedena",
+    "pricesNotListed": "Ova teretana još nije objavila cijene. Kontaktirajte teretanu za aktuelne cijene."
   },
   "admin": {
     "title": "Admin prostor",
@@ -205,11 +209,11 @@
     "fromOpenStreetMap": "Uvezeno iz OpenStreetMapa, provjerite prije objave",
     "publishLabel": "Objavljeno (vidljivo posjetiocima)",
     "publishHelp": "Ostavite neoznačeno da teretana ostane skriveni nacrt. Za objavu su potrebni adresa, telefon, opisi, cijena i datum provjere.",
-    "osmImportTitle": "Uvoz iz OpenStreetMapa",
-    "osmImportHelp": "Dodaje sarajevske teretane s OpenStreetMapa kao skrivene nacrte, sa podacima koje OpenStreetMap ima. Već uvezene teretane ili one dodane pod istim imenom se preskaču. Provjerite svaki nacrt i dodajte cijene prije objave.",
+    "osmImportTitle": "Uvoz teretana",
+    "osmImportHelp": "Dodaje sarajevske teretane s OpenStreetMapa i iz našeg istraživanja na internetu kao skrivene nacrte. Teretane koje već imate (isto ime) se preskaču. Pregledajte svaku ispod i objavite je jednim klikom.",
     "osmImportAction": "Uvezi teretane",
     "osmImporting": "Uvoz…",
-    "osmImportDone": "OpenStreetMap podaci od {{date}} sadrže {{found}} teretana. Dodano je {{added}} novih nacrta.",
+    "osmImportDone": "Provjereno {{found}} teretana (OpenStreetMap podaci od {{date}} i istraživanje). Dodano je {{added}} novih nacrta za pregled.",
     "osmImportFailed": "Uvoz teretana s OpenStreetMapa nije uspio.",
     "geocodeAction": "Pronađi lokaciju po adresi",
     "geocodeSearching": "Pretraga OpenStreetMapa…",
@@ -245,6 +249,35 @@
       "3month": "3 mjeseca",
       "year": "Godišnje",
       "student_month": "Studentska mjesečna"
+    },
+    "review": {
+      "title": "Pregled nacrta ({{count}})",
+      "help": "Provjerite svaku teretanu prije objave: otvorite je u Google Maps ili Apple Maps i pogledajte izvore. Ako su podaci tačni, kliknite Potvrdi i objavi; dobit će današnji datum provjere. Uredi služi za ispravke i dopune, Obriši za zatvorene teretane ili one koje nisu otvorene za javnost.",
+      "publish": "Potvrdi i objavi",
+      "published": "{{name}} je sada objavljena.",
+      "noAddress": "Još nema adrese",
+      "needsAddress": "Dodajte adresu preko Uredi prije objave.",
+      "approximate": "Lokacija je približna: provjerite pin u Google Maps i ispravite ga preko Uredi ako treba.",
+      "hours": "Radno vrijeme",
+      "weekdays": "Pon–Pet",
+      "sources": "Izvori:",
+      "source": "izvor",
+      "missing": "Nedostaje:",
+      "field": {
+        "address": "adresa",
+        "phone": "telefon",
+        "price": "cijena",
+        "description": "opis",
+        "hours": "radno vrijeme",
+        "photos": "fotografije"
+      },
+      "confidence": {
+        "high": "Sa stranice teretane",
+        "medium": "Iz imenika",
+        "low": "Nepotvrđeno"
+      },
+      "leadsTitle": "Još tragova za provjeru ({{count}})",
+      "leadsHelp": "Teretane koje smo pronašli bez upotrebljive adrese. Potražite ih i dodajte one koje postoje preko Nova teretana."
     }
   },
   "privacy": {

@@ -169,7 +169,11 @@
     "cons": "Cons",
     "nearbyCenter": "Using Sarajevo city center fallback",
     "draftNotice": "Draft: only admins can see this gym. Publish it from the admin page when its details are verified.",
-    "osmAttribution": "Location data © OpenStreetMap contributors"
+    "osmAttribution": "Location data © OpenStreetMap contributors",
+    "googleMaps": "Google Maps",
+    "appleMaps": "Apple Maps",
+    "priceNotListed": "Price not listed",
+    "pricesNotListed": "This gym has not listed its prices yet. Contact the gym for current prices."
   },
   "admin": {
     "title": "Admin workspace",
@@ -205,11 +209,11 @@
     "fromOpenStreetMap": "Imported from OpenStreetMap, check before publishing",
     "publishLabel": "Published (visible to visitors)",
     "publishHelp": "Leave unticked to keep this gym as a hidden draft. Publishing requires address, phone, descriptions, a price and a verification date.",
-    "osmImportTitle": "Import from OpenStreetMap",
-    "osmImportHelp": "Adds Sarajevo gyms listed on OpenStreetMap as hidden drafts with whatever details OpenStreetMap has. Gyms already imported or already added under the same name are skipped. Check each draft and add prices before publishing.",
+    "osmImportTitle": "Import gyms",
+    "osmImportHelp": "Adds Sarajevo gyms from OpenStreetMap and from our web research as hidden drafts. Gyms you already have (same name) are skipped. Review each one below, then publish it with one click.",
     "osmImportAction": "Import gyms",
     "osmImporting": "Importing…",
-    "osmImportDone": "OpenStreetMap data from {{date}} lists {{found}} gyms. {{added}} new drafts were added.",
+    "osmImportDone": "Checked {{found}} gyms (OpenStreetMap data from {{date}} plus web research). {{added}} new drafts were added for review.",
     "osmImportFailed": "Could not import gyms from OpenStreetMap.",
     "geocodeAction": "Find location from address",
     "geocodeSearching": "Searching OpenStreetMap…",
@@ -245,6 +249,35 @@
       "3month": "3 months",
       "year": "Yearly",
       "student_month": "Student monthly"
+    },
+    "review": {
+      "title": "Review drafts ({{count}})",
+      "help": "Check each gym before it goes public: open it in Google Maps or Apple Maps and look at the sources. If the details are right, click Verify & publish; it gets today's verification date. Use Edit to fix or add details, Delete for gyms that are closed or not open to the public.",
+      "publish": "Verify & publish",
+      "published": "{{name}} is now published.",
+      "noAddress": "No address yet",
+      "needsAddress": "Add an address with Edit before publishing.",
+      "approximate": "Location approximate: check the pin in Google Maps and fix it with Edit if needed.",
+      "hours": "Hours",
+      "weekdays": "Mon–Fri",
+      "sources": "Sources:",
+      "source": "source",
+      "missing": "Missing:",
+      "field": {
+        "address": "address",
+        "phone": "phone",
+        "price": "price",
+        "description": "description",
+        "hours": "hours",
+        "photos": "photos"
+      },
+      "confidence": {
+        "high": "From gym's website",
+        "medium": "From directories",
+        "low": "Unconfirmed"
+      },
+      "leadsTitle": "More leads to check ({{count}})",
+      "leadsHelp": "Gyms our research found without a usable address. Look them up, and add the ones that exist with New gym."
     }
   },
   "privacy": {

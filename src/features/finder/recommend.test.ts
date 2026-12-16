@@ -41,6 +41,12 @@ describe('recommendGyms', () => {
     expect(first?.reasons.some((reason) => reason.kind === 'distance')).toBe(true);
   });
 
+  it('never counts a gym without a listed price as within budget', () => {
+    const results = recommendGyms([gym('no-price', { prices: [] }), cheapLift], { ...base, budget: 'low' }, null);
+    expect(results.map((match) => match.gym.slug)).toEqual(['cheap-lift', 'no-price']);
+    expect(results[1]).toMatchObject({ withinBudget: false, priceKnown: false });
+  });
+
   it('keeps match percentages between 0 and 100 and limits results', () => {
     const results = recommendGyms([ironClub, cheapLift, yoga, gym('empty', { prices: price(500) })], { ...base, budget: 'low', extras: ['parking'] }, null);
     expect(results).toHaveLength(3);

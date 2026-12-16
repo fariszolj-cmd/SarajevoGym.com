@@ -83,7 +83,7 @@ export function SavedPage() {
               </div>
 
               <div className="mb-4 flex items-center justify-between text-sm text-[var(--muted)]">
-                <span className="font-medium text-[var(--ink)]">{formatPrice(getMonthlyPrice(gym))}</span>
+                <span className="font-medium text-[var(--ink)]">{getMonthlyPrice(gym) === null ? t('gym.priceNotListed') : formatPrice(getMonthlyPrice(gym) ?? 0)}</span>
                 <span>{distance} km away</span>
               </div>
 

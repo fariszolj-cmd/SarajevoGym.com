@@ -1,0 +1,283 @@
+{
+  "researchedAt": "2026-12-16",
+  "gyms": [
+    {
+      "name": "BTC Fitness",
+      "address": "Grbavička 74, Sarajevo",
+      "phone": "+387 33 522 722",
+      "website": "https://btcfitness.ba/",
+      "instagram": "@btcfitnes",
+      "openingHours": {
+        "monday": "06:30 - 22:00",
+        "tuesday": "06:30 - 22:00",
+        "wednesday": "06:30 - 22:00",
+        "thursday": "06:30 - 22:00",
+        "friday": "06:30 - 22:00",
+        "saturday": "09:00 - 21:00",
+        "sunday": "10:00 - 21:00"
+      },
+      "prices": [
+        {
+          "plan": "month",
+          "amount": 79
+        },
+        {
+          "plan": "day",
+          "amount": 15
+        },
+        {
+          "plan": "week",
+          "amount": 40
+        }
+      ],
+      "amenities": [
+        "weights",
+        "group-classes",
+        "personal-training"
+      ],
+      "confidence": "high",
+      "sources": [
+        "https://btcfitness.ba/"
+      ],
+      "note": "Details from the gym's own website (checked 2026-12-16).",
+      "latitude": 43.848824,
+      "longitude": 18.396449,
+      "locationApproximate": false,
+      "bestFor": []
+    },
+    {
+      "name": "Brick Fit Club",
+      "address": "Alipašina 45a, Sarajevo",
+      "phone": "+387 33 616 932",
+      "website": "https://brickfit.ba/",
+      "instagram": "@brickfitclub",
+      "openingHours": {
+        "monday": "06:00 - 23:00",
+        "tuesday": "06:00 - 23:00",
+        "wednesday": "06:00 - 23:00",
+        "thursday": "06:00 - 23:00",
+        "friday": "06:00 - 23:00",
+        "saturday": "08:00 - 22:00",
+        "sunday": "08:00 - 22:00"
+      },
+      "prices": [],
+      "amenities": [],
+      "confidence": "high",
+      "sources": [
+        "https://brickfit.ba/"
+      ],
+      "note": "Details from the gym's own website (checked 2026-12-16). Prices are on its Cjenovnik page. Your existing \"brickfit demo\" listing is probably this gym.",
+      "latitude": 43.876139,
+      "longitude": 18.404297,
+      "locationApproximate": true,
+      "bestFor": []
+    },
+    {
+      "name": "Oxide Gym",
+      "address": "Nikole Šopa 13, Stup, Sarajevo",
+      "phone": "033 843 132",
+      "website": "https://www.oxidegym.ba/",
+      "instagram": "@oxidegym",
+      "openingHours": {
+        "monday": "00:00 - 24:00",
+        "tuesday": "00:00 - 24:00",
+        "wednesday": "00:00 - 24:00",
+        "thursday": "00:00 - 24:00",
+        "friday": "00:00 - 24:00",
+        "saturday": "00:00 - 24:00",
+        "sunday": "00:00 - 24:00"
+      },
+      "prices": [],
+      "amenities": [],
+      "confidence": "high",
+      "sources": [
+        "https://www.oxidegym.ba/"
+      ],
+      "note": "Details from the gym's own website (checked 2026-12-16): open non-stop. Prices are on its Cjenovnik page. Your ProGym listing links to this website, which looks like a mistake.",
+      "latitude": 43.843111,
+      "longitude": 18.324026,
+      "locationApproximate": true,
+      "bestFor": []
+    },
+    {
+      "name": "Body Art",
+      "address": "Kolodvorska 12, Sarajevo",
+      "phone": "",
+      "website": "",
+      "instagram": "",
+      "openingHours": {},
+      "prices": [],
+      "amenities": [],
+      "confidence": "medium",
+      "sources": [
+        "https://www.cybo.com/BA/sarajevo/fitness-centers/",
+        "https://www.inyourpocket.com/bosnia-herzegovina/sarajevo/venues/categories/fitness-centres"
+      ],
+      "note": "Listed in directories only. Confirm it is still open.",
+      "latitude": 43.85642,
+      "longitude": 18.389171,
+      "locationApproximate": false,
+      "bestFor": []
+    },
+    {
+      "name": "Avalon Sports & Health Club",
+      "address": "ALTA Shopping Center, Franca Lehara 2, Sarajevo",
+      "phone": "",
+      "website": "",
+      "instagram": "",
+      "openingHours": {},
+      "prices": [],
+      "amenities": [],
+      "confidence": "medium",
+      "sources": [
+        "https://sarajevo.travel/en/text/avalon-sports-and-health-club-opens-in-sarajevo/168",
+        "https://www.cybo.com/BA/sarajevo/fitness-centers/"
+      ],
+      "note": "Opening announced in 2015 by Sarajevo tourism; named again in a 2024 expat post. Confirm it is still open.",
+      "latitude": 43.856456,
+      "longitude": 18.405906,
+      "locationApproximate": false,
+      "bestFor": []
+    },
+    {
+      "name": "GymAlinar",
+      "address": "Dobrinja, Sarajevo",
+      "phone": "",
+      "website": "",
+      "instagram": "",
+      "openingHours": {
+        "monday": "07:00 - 23:00",
+        "tuesday": "07:00 - 23:00",
+        "wednesday": "07:00 - 23:00",
+        "thursday": "07:00 - 23:00",
+        "friday": "07:00 - 23:00",
+        "saturday": "07:00 - 23:00",
+        "sunday": "07:00 - 23:00"
+      },
+      "prices": [],
+      "amenities": [],
+      "bestFor": [
+        "women"
+      ],
+      "confidence": "medium",
+      "sources": [
+        "https://www.expat.com/en/business/141284_zenska-teretana-sarajevo-dobrinja-gymalinar.html"
+      ],
+      "note": "Women-only gym. No street address found; the pin is only the Dobrinja area.",
+      "latitude": 43.830729,
+      "longitude": 18.346995,
+      "locationApproximate": true
+    },
+    {
+      "name": "Terzo Gym",
+      "address": "Trg međunarodnog prijateljstva 2, Sarajevo",
+      "phone": "",
+      "website": "",
+      "instagram": "",
+      "openingHours": {},
+      "prices": [],
+      "amenities": [],
+      "confidence": "medium",
+      "sources": [
+        "https://najbolje.ba/recenzije/sarajevo/rekreacija-i-zabava/teretane/"
+      ],
+      "note": "Listed in a review directory (Alipašino polje, A phase). Confirm it is still open.",
+      "latitude": 43.845177,
+      "longitude": 18.346261,
+      "locationApproximate": false,
+      "bestFor": []
+    },
+    {
+      "name": "Sport Life",
+      "address": "Željeznička stanica, Sarajevo",
+      "phone": "",
+      "website": "",
+      "instagram": "",
+      "openingHours": {},
+      "prices": [],
+      "amenities": [],
+      "confidence": "low",
+      "sources": [
+        "https://najbolje.ba/recenzije/sarajevo/rekreacija-i-zabava/teretane/"
+      ],
+      "note": "A directory says it is in the railway station building. Not confirmed anywhere else.",
+      "latitude": 43.860293,
+      "longitude": 18.399526,
+      "locationApproximate": false,
+      "bestFor": []
+    },
+    {
+      "name": "Centar za fizičku kulturu Hrasnica",
+      "address": "Hrasnica, Ilidža",
+      "phone": "",
+      "website": "",
+      "instagram": "",
+      "openingHours": {},
+      "prices": [],
+      "amenities": [
+        "weights"
+      ],
+      "confidence": "medium",
+      "sources": [
+        "https://sarajevo.travel/en/things-to-do/sport-center-hrasnica/789"
+      ],
+      "note": "Public sports center with a gym, run by JU Hrasnica-Ilidža. The pin is only the Hrasnica area.",
+      "latitude": 43.812061,
+      "longitude": 18.298688,
+      "locationApproximate": true,
+      "bestFor": []
+    }
+  ],
+  "leads": [
+    {
+      "name": "L.A. Lifetime Fitness",
+      "note": "Named in In Your Pocket Sarajevo; no address found.",
+      "source": "https://www.inyourpocket.com/bosnia-herzegovina/sarajevo/venues/categories/fitness-centres"
+    },
+    {
+      "name": "MHB Fitness",
+      "note": "Near Džemala Bijedića (by ibis Styles); no exact address.",
+      "source": "https://www.hotelgyms.com/hotels/ba/sarajevo/ibis-styles-sarajevo/h41235"
+    },
+    {
+      "name": "Elite Fitness Sarajevo (Elite MMA)",
+      "note": "Sports association with MMA training; no address found.",
+      "source": "https://fmks.gov.ba/en/action-plan-of-visits-by-the-federal-ministry-of-culture-and-sports-association-for-sport-and-recreation-elite-fitness-sarajevo/"
+    },
+    {
+      "name": "KBS Gladijator",
+      "note": "Kickboxing club; no address found.",
+      "source": "https://scsport.ba/clanovi-sarajevskih-kick-box-klubova-briljirali-na-balkanijadi-u-baru"
+    },
+    {
+      "name": "MMA Fighter Academy",
+      "note": "MMA club; no address found.",
+      "source": "https://scsport.ba/sarajevo-fighting-challange-nadmasio-ocekivanja-publika-uzivala-u-odlicnim-borbama"
+    },
+    {
+      "name": "Fitness Club Shark (Vogošća)",
+      "note": "Only in a business directory; not confirmed.",
+      "source": "https://poidata.io/report/fitness-center/ba"
+    },
+    {
+      "name": "Fitness Centar 4 Life",
+      "note": "Listed as an EYCA discount partner; no address found.",
+      "source": "https://eyca.org/discounts/5f22b4e2526981405ca9b156"
+    },
+    {
+      "name": "Pilates Reformer Studio",
+      "note": "Website pilatesreformerstudio.ba; no address found.",
+      "source": "https://hey-honey.com/blogs/sportstudios/pilates-studios-in-sarajevo"
+    },
+    {
+      "name": "The Pilates Club Sarajevo, Lyvia Pilates Studio",
+      "note": "Pilates studios named in a blog; no addresses found.",
+      "source": "https://hey-honey.com/blogs/sportstudios/pilates-studios-in-sarajevo"
+    },
+    {
+      "name": "CrossFit Sarajevo",
+      "note": "Official CrossFit listing marks it as departed (closed or no longer affiliated).",
+      "source": "https://games.crossfit.com/affiliate/18056"
+    }
+  ]
+}

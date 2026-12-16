@@ -8,7 +8,8 @@ export const gymPriceSchema = z.object({
 });
 
 // Drafts (e.g. OpenStreetMap imports) are hidden from visitors by RLS, so they may be incomplete.
-// Everything a visitor relies on is required only once a gym is published.
+// Publishing needs only what proves the gym exists: a confirmed address and a verification date.
+// Price, phone and descriptions are shown as "not listed" when missing.
 const gymFieldsSchema = z.object({
   slug: z.string().min(2, 'Slug is required'),
   status: z.enum(['draft', 'published']).default('published'),
@@ -45,11 +46,7 @@ const gymFieldsSchema = z.object({
 
 const publishedRequirements: Array<{ path: (string | number)[]; isMissing: (gym: z.infer<typeof gymFieldsSchema>) => boolean; message: string }> = [
   { path: ['address'], isMissing: (gym) => gym.address.trim().length < 4, message: 'Address is required' },
-  { path: ['phone'], isMissing: (gym) => gym.phone.trim().length < 6, message: 'Phone is required' },
   { path: ['lastVerified'], isMissing: (gym) => !gym.lastVerified, message: 'Verification date is required' },
-  { path: ['description', 'bs'], isMissing: (gym) => gym.description.bs.trim().length < 3, message: 'Bosnian description is required' },
-  { path: ['description', 'en'], isMissing: (gym) => gym.description.en.trim().length < 3, message: 'English description is required' },
-  { path: ['prices'], isMissing: (gym) => gym.prices.length === 0, message: 'Add at least one price plan' },
 ];
 
 export const gymSchema = gymFieldsSchema.superRefine((gym, context) => {

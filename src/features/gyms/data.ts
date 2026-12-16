@@ -212,9 +212,9 @@ export function findGymBySlug(slug: string): Gym | undefined {
   return gyms.find((gym) => gym.slug === slug);
 }
 
-export function getMonthlyPrice(gym: Gym): number {
-  const monthOption = gym.prices.find((price) => price.plan === 'month') ?? gym.prices[0];
-  return monthOption?.amount ?? 0;
+/** The standard monthly membership, or null when the gym has not listed one. */
+export function getMonthlyPrice(gym: Gym): number | null {
+  return gym.prices.find((price) => price.plan === 'month')?.amount ?? null;
 }
 
 export const defaultGymValues: Gym = {

@@ -28,6 +28,7 @@ export type GymMatch = {
   percent: number;
   reasons: MatchReason[];
   withinBudget: boolean;
+  priceKnown: boolean;
 };
 
 // Each answer maps to amenity / best-for keys that admins set on a gym.
@@ -77,10 +78,11 @@ function scoreGym(gym: Gym, answers: FinderAnswers, location: Coordinates | null
   }
 
   const price = getMonthlyPrice(gym);
-  const withinBudget = answers.budget === 'any' || price <= budgetLimits[answers.budget];
+  // A gym without a listed price never counts as within a chosen budget.
+  const withinBudget = answers.budget === 'any' || (price !== null && price <= budgetLimits[answers.budget]);
   if (answers.budget !== 'any') {
     score += withinBudget ? BUDGET_POINTS : -BUDGET_POINTS;
-    if (withinBudget) reasons.push({ kind: 'budget', price });
+    if (withinBudget && price !== null) reasons.push({ kind: 'budget', price });
   }
 
   for (const extra of answers.extras) {
@@ -101,7 +103,7 @@ function scoreGym(gym: Gym, answers: FinderAnswers, location: Coordinates | null
     reasons.push({ kind: 'recommended' });
   }
 
-  return { score, reasons, withinBudget };
+  return { score, reasons, withinBudget, priceKnown: price !== null };
 }
 
 /**
@@ -112,10 +114,10 @@ export function recommendGyms(gyms: Gym[], answers: FinderAnswers, location: Coo
   const max = maxScore(answers, location !== null);
   return gyms
     .map((gym) => {
-      const { score, reasons, withinBudget } = scoreGym(gym, answers, location);
-      return { gym, reasons, withinBudget, score, percent: Math.round((100 * Math.max(0, score)) / max) };
+      const { score, reasons, withinBudget, priceKnown } = scoreGym(gym, answers, location);
+      return { gym, reasons, withinBudget, priceKnown, score, percent: Math.round((100 * Math.max(0, score)) / max) };
     })
     .sort((left, right) => Number(right.withinBudget) - Number(left.withinBudget) || right.score - left.score)
     .slice(0, limit)
-    .map(({ gym, reasons, withinBudget, percent }) => ({ gym, reasons, withinBudget, percent }));
+    .map(({ gym, reasons, withinBudget, priceKnown, percent }) => ({ gym, reasons, withinBudget, priceKnown, percent }));
 }

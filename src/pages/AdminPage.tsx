@@ -14,6 +14,9 @@ import { gymSchema } from '@/features/gyms/schema';
 import { fromPriceRows, newPriceRow, pricePlanLabels, toPriceRows, type PricePlan, type PriceRow } from '@/features/gyms/price-plans';
 import { uniqueSlug } from '@/features/gyms/slug';
 import type { Gym } from '@/features/gyms/types';
+import { DraftReviewQueue } from '@/features/admin/DraftReviewQueue';
+import { researchData } from '@/features/gyms/research-import';
+import { getGoogleMapsUrl } from '@/features/gyms/utils';
 import { business } from '@/lib/business';
 import { isSupabaseConfigured } from '@/lib/env';
 
@@ -56,6 +59,7 @@ export function AdminPage() {
   const currentGyms = gymsQuery.data ?? [];
   const sortedGyms = [...currentGyms].sort((left, right) => Number(left.status === 'published') - Number(right.status === 'published'));
   const isPublishing = form.status === 'published';
+  const drafts = currentGyms.filter((gym) => gym.status === 'draft');
   const verificationRequests = verificationRequestsQuery.data ?? [];
 
   useEffect(() => {
@@ -322,6 +326,23 @@ export function AdminPage() {
     }
   };
 
+  const handlePublishDraft = async (gym: Gym) => {
+    setError(null);
+    setSuccess(null);
+    const parsed = gymSchema.safeParse({ ...gym, status: 'published', lastVerified: new Date().toISOString().slice(0, 10) });
+    if (!parsed.success) {
+      const issue = parsed.error.issues[0];
+      setError(`${issue?.path.join('.') ?? ''}: ${issue?.message ?? ''}`);
+      return;
+    }
+    try {
+      await saveGymMutation.mutateAsync(parsed.data);
+      setSuccess(t('admin.review.published', { name: gym.name }));
+    } catch (publishError) {
+      setError(publishError instanceof Error ? publishError.message : 'Could not publish this gym.');
+    }
+  };
+
   const handleImportOsm = async () => {
     setError(null);
     setSuccess(null);
@@ -344,6 +365,18 @@ export function AdminPage() {
           {isSupabaseConfigured ? t('admin.databaseWarning') : t('admin.localWarning')}
         </p>
       </section>
+
+      {success || error ? (
+        <p role="status" className={`mb-6 border-l-4 p-3 text-sm ${error ? 'border-red-800 text-red-800' : 'border-green-800 text-green-800'}`}>{error ?? success}</p>
+      ) : null}
+
+      <DraftReviewQueue
+        drafts={drafts}
+        busy={saveGymMutation.isPending || removeGymMutation.isPending}
+        onPublish={(gym) => void handlePublishDraft(gym)}
+        onEdit={loadGym}
+        onDelete={(gym) => void handleDelete(gym)}
+      />
 
       <div className="grid gap-8 lg:grid-cols-[0.9fr_1.4fr]">
         <aside className="border border-[var(--line)] bg-[var(--paper)] p-6">
@@ -398,6 +431,19 @@ export function AdminPage() {
             <button type="button" onClick={() => void handleImportOsm()} disabled={importOsmMutation.isPending} className="mt-3 min-h-11 bg-[var(--ink)] px-4 text-sm font-semibold uppercase tracking-[0.12em] text-[var(--paper)] disabled:cursor-wait disabled:opacity-60">
               {importOsmMutation.isPending ? t('admin.osmImporting') : t('admin.osmImportAction')}
             </button>
+            <details className="mt-4 text-xs text-[var(--muted)]">
+              <summary className="min-h-11 cursor-pointer py-3 font-semibold text-[var(--ink)]">{t('admin.review.leadsTitle', { count: researchData.leads.length })}</summary>
+              <p className="mb-2">{t('admin.review.leadsHelp')}</p>
+              <ul className="space-y-2">
+                {researchData.leads.map((lead) => (
+                  <li key={lead.name}>
+                    <span className="font-semibold text-[var(--ink)]">{lead.name}</span>: {lead.note}{' '}
+                    <a href={getGoogleMapsUrl({ name: lead.name, address: business.city, ...business.fallbackCenter })} target="_blank" rel="noreferrer" className="text-[var(--accent-deep)] underline">{t('gym.googleMaps')}</a>{' · '}
+                    <a href={lead.source} target="_blank" rel="noreferrer" className="text-[var(--accent-deep)] underline">{t('admin.review.source')}</a>
+                  </li>
+                ))}
+              </ul>
+            </details>
           </div>
           <button type="button" onClick={resetForm} className="mt-5 border border-[var(--line)] bg-[var(--paper)] px-4 py-2 text-sm uppercase tracking-[0.12em] text-[var(--ink)]">
             {t('admin.newGym')}
